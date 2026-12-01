@@ -156,49 +156,93 @@ class SerializationScanner(BaseScanner):
         return self._inspect_pickle_opcodes(data, filename)
 
     def _inspect_pickle_opcodes(self, data: bytes, filename: str = "<bytes>") -> list[str]:
-        """Statically walk pickle opcodes (GLOBAL, INST, STACK_GLOBAL) for dangerous calls."""
+        """Statically simulate pickle VM stack (incl. MARK/POP_MARK) for dangerous calls."""
         dangerous_found: list[str] = []
-        string_stack: list[str] = []
+        stack: list[object] = []
         memo: dict[int, object] = {}
+        mark = object()
+        opaque = object()
+        string_ops = {
+            "SHORT_BINUNICODE",
+            "BINUNICODE",
+            "BINUNICODE8",
+            "SHORT_BINSTRING",
+            "BINSTRING",
+            "UNICODE",
+            "STRING",
+        }
 
         try:
             for opcode, arg, _pos in pickletools.genops(data):
                 op_name = opcode.name
+                stack_before = list(opcode.stack_before)
+                stack_after = list(opcode.stack_after)
 
-                # Track string operands pushed to stack for STACK_GLOBAL (proto >= 4)
-                if op_name in (
-                    "SHORT_BINUNICODE",
-                    "BINUNICODE",
-                    "BINUNICODE8",
-                    "SHORT_BINSTRING",
-                    "BINSTRING",
-                    "UNICODE",
-                    "STRING",
-                ) and isinstance(arg, str):
-                    string_stack.append(arg)
-                elif op_name in ("BINPUT", "LONG_BINPUT") and string_stack:
-                    memo[int(arg)] = string_stack[-1]
-                elif op_name == "MEMOIZE" and string_stack:
-                    memo[len(memo)] = string_stack[-1]
-                elif op_name in ("BINGET", "LONG_BINGET"):
-                    val = memo.get(int(arg))
-                    if isinstance(val, str):
-                        string_stack.append(val)
-                elif op_name in ("GLOBAL", "INST") and isinstance(arg, str):
-                    # Format is "module name" (space-separated)
+                if op_name == "MARK":
+                    stack.append(mark)
+                    continue
+
+                if op_name in ("BINPUT", "LONG_BINPUT", "PUT"):
+                    if stack and arg is not None:
+                        memo[int(arg)] = stack[-1]
+                    continue
+
+                if op_name == "MEMOIZE":
+                    if stack:
+                        memo[len(memo)] = stack[-1]
+                    continue
+
+                if op_name in ("BINGET", "LONG_BINGET", "GET"):
+                    val = memo.get(int(arg), opaque) if arg is not None else opaque
+                    stack.append(val)
+                    continue
+
+                if op_name == "DUP":
+                    if stack:
+                        stack.append(stack[-1])
+                    continue
+
+                if op_name in ("GLOBAL", "INST") and isinstance(arg, str):
                     parts = arg.split(" ", 1)
                     if len(parts) == 2:
                         self._check_global(parts[0], parts[1], dangerous_found)
-                elif op_name == "STACK_GLOBAL":
-                    if len(string_stack) >= 2:
-                        attr_name = string_stack.pop()
-                        mod_name = string_stack.pop()
-                        self._check_global(mod_name, attr_name, dangerous_found)
-                elif op_name in ("POP", "POP_MARK"):
-                    if string_stack:
-                        string_stack.pop()
-                elif op_name == "EMPTY_DICT":
-                    pass
+
+                if op_name == "STACK_GLOBAL":
+                    if len(stack) >= 2:
+                        attr_name = stack.pop()
+                        mod_name = stack.pop()
+                        if isinstance(mod_name, str) and isinstance(attr_name, str):
+                            self._check_global(mod_name, attr_name, dangerous_found)
+                    stack.append(opaque)
+                    continue
+
+                # Handle stackslice/MARK-consuming opcodes (POP_MARK, TUPLE, LIST, DICT, APPENDS, SETITEMS, INST, OBJ, etc.)
+                if pickletools.stackslice in stack_before:
+                    slice_idx = stack_before.index(pickletools.stackslice)
+                    mark_idx = max(0, slice_idx - 1)
+                    # Pop back to nearest MARK sentinel
+                    while stack:
+                        top = stack.pop()
+                        if top is mark:
+                            break
+                    # Pop any items expected before MARK (e.g. `list` in APPENDS, `dict` in SETITEMS)
+                    for _ in range(mark_idx):
+                        if stack:
+                            stack.pop()
+                    for _ in stack_after:
+                        stack.append(opaque)
+                    continue
+
+                # Standard fixed-arity stack transition
+                for _ in stack_before:
+                    if stack:
+                        stack.pop()
+
+                if op_name in string_ops and isinstance(arg, str):
+                    stack.append(arg)
+                else:
+                    for _ in stack_after:
+                        stack.append(opaque)
         except Exception as exc:
             logger.debug("Pickle opcode parse ended early on %s: %s", filename, exc)
 

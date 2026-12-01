@@ -85,6 +85,13 @@ def test_risk_scorer_and_verdict_thresholds():
     assert low_score < 3.5
     assert compute_model_risk([{"finding": low, "score": low_score}])["verdict"] == "APPROVE"
 
+    # HIGH finding with moderate normalized score (~2.9) must still bucket as HIGH and yield DENY (matching --fail-on HIGH)
+    high_moderate = {"severity": "HIGH", "confidence": 0.75}
+    high_score = score_finding(high_moderate)
+    high_risk = compute_model_risk([{"finding": high_moderate, "score": high_score}])
+    assert high_risk["by_severity"]["HIGH"] == 1
+    assert high_risk["verdict"] == "DENY"
+
 
 def test_compliance_prefix_and_exact_mapping():
     c1 = map_compliance({"rule_id": "LLMSEC-ART-002"})

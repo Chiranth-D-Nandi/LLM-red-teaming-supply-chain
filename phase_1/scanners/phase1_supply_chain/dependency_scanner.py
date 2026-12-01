@@ -1,14 +1,17 @@
 """
 llm-sec — Dependency Scanner (OSV.dev API, CWE-937).
 
-Parses requirements.txt (supporting extras, environment markers, comments, and
-version operators) and queries OSV.dev using querybatch + detailed lookup.
+Parses requirements.txt and pyproject.toml ([project.dependencies] via stdlib
+tomllib). Only exact/compatible pins (==, ~=) query OSV.dev single-version
+lookups; unpinned specs and unbounded >= ranges are flagged as LLMSEC-DEP-001.
 """
 
 from __future__ import annotations
 
 import logging
+import os
 import re
+import tomllib
 
 import requests
 
@@ -22,40 +25,55 @@ class DependencyScanner(BaseScanner):
 
     OSV_URL = "https://api.osv.dev/v1/query"
     OSV_BATCH_URL = "https://api.osv.dev/v1/querybatch"
+    PINNED_OPS = {"==", "~="}
 
     def scan(self, manifest) -> list[dict]:
         findings: list[dict] = []
+        raw_entries: list[tuple[str, str]] = []
 
-        if not manifest.requirements_lines:
+        if manifest.requirements_lines:
+            for line in manifest.requirements_lines:
+                raw_entries.append(("requirements.txt", line))
+
+        for af in getattr(manifest, "files", []) or []:
+            if os.path.basename(af.name.replace("\\", "/")).lower() == "pyproject.toml" and af.content:
+                for dep in self._parse_pyproject_deps(af.content, af.name):
+                    raw_entries.append((af.name, dep))
+
+        if not raw_entries:
             return findings
 
-        parsed_deps: list[tuple[str, str | None, str | None]] = []
-        for raw_line in manifest.requirements_lines:
+        pinned_deps: list[tuple[str, str, str, str]] = []
+        for source_file, raw_line in raw_entries:
             name, version, op = self._parse_dep_full(raw_line)
             if not name:
                 continue
-            if not version:
+            if not version or op not in self.PINNED_OPS:
+                reason = (
+                    f"Unbounded/range dependency ({name}{op}{version})"
+                    if version and op
+                    else f"Unpinned dependency: {name}"
+                )
                 findings.append(
                     self._make_finding(
                         "MEDIUM",
                         "LLMSEC-DEP-001",
-                        f"Unpinned dependency: {name}",
-                        "requirements.txt",
+                        reason,
+                        source_file,
                         owasp="LLM05",
                         cwe="CWE-937",
                     )
                 )
             else:
-                parsed_deps.append((name, version, op))
+                pinned_deps.append((source_file, name, version, op))
 
-        if not parsed_deps:
+        if not pinned_deps:
             return findings
 
-        vuln_hits = self._query_osv_batch(parsed_deps)
-        for (name, version, op), vulns in zip(parsed_deps, vuln_hits, strict=False):
+        vuln_hits = self._query_osv_batch([(n, v, o) for _, n, v, o in pinned_deps])
+        for (source_file, name, version, op), vulns in zip(pinned_deps, vuln_hits, strict=False):
             if not vulns:
                 continue
-            # Fetch full advisory details for packages with batch hits
             detailed = self._query_osv(name, version) or vulns
             seen_ids = set()
             for v in detailed:
@@ -68,8 +86,8 @@ class DependencyScanner(BaseScanner):
                     self._make_finding(
                         self._osv_severity(v),
                         "LLMSEC-DEP-002",
-                        f"{name}{op or '=='}{version} has {vid}: {summary[:100]}",
-                        "requirements.txt",
+                        f"{name}{op}{version} has {vid}: {summary[:100]}",
+                        source_file,
                         owasp="LLM05",
                         cwe="CWE-937",
                         cve_id=vid,
@@ -78,6 +96,22 @@ class DependencyScanner(BaseScanner):
 
         return findings
 
+    @staticmethod
+    def _parse_pyproject_deps(content: str, filename: str = "pyproject.toml") -> list[str]:
+        """Extract PEP 621 [project.dependencies] from pyproject.toml using tomllib."""
+        try:
+            data = tomllib.loads(content)
+        except tomllib.TOMLDecodeError as exc:
+            logger.warning("Malformed TOML in %s: %s", filename, exc)
+            return []
+        project = data.get("project")
+        if not isinstance(project, dict):
+            return []
+        deps = project.get("dependencies")
+        if not isinstance(deps, list):
+            return []
+        return [str(d).strip() for d in deps if isinstance(d, str) and d.strip()]
+
     def _parse_dep(self, line: str) -> tuple[str | None, str | None]:
         """Parse dependency line. Returns (name, version) or (name, None)."""
         name, version, _op = self._parse_dep_full(line)
@@ -85,24 +119,35 @@ class DependencyScanner(BaseScanner):
 
     @staticmethod
     def _parse_dep_full(line: str) -> tuple[str | None, str | None, str | None]:
-        """Parse PEP 508-like dependency line into (name, version, operator)."""
+        """Parse PEP 508 dependency line into (name, version, operator).
+
+        If multiple constraints exist (e.g. ``pkg>=1.0,==1.2.0``), prefers an
+        exact/compatible ``==`` or ``~=`` specifier if present.
+        """
         cleaned = line.split("#", 1)[0].split(";", 1)[0].strip()
         if not cleaned or cleaned.startswith(("-", "git+", "http://", "https://")):
             return None, None, None
 
-        # Match package name with optional [extras] and optional version specifier
-        m = re.match(
-            r"^([A-Za-z0-9_.\-]+)(?:\[[A-Za-z0-9_.,\-\s]+\])?\s*(==|~=|>=|<=|!=|>|<)\s*([A-Za-z0-9._\-]+)",
+        m_head = re.match(
+            r"^([A-Za-z0-9_.\-]+)(?:\[[A-Za-z0-9_.,\-\s]+\])?(.*)$",
             cleaned,
         )
-        if m:
-            return m.group(1), m.group(3), m.group(2)
+        if not m_head:
+            return None, None, None
 
-        m = re.match(r"^([A-Za-z0-9_.\-]+)(?:\[[A-Za-z0-9_.,\-\s]+\])?$", cleaned)
-        if m:
-            return m.group(1), None, None
+        name = m_head.group(1)
+        rest = m_head.group(2).strip()
+        if not rest:
+            return name, None, None
 
-        return None, None, None
+        specs = re.findall(r"(==|~=|>=|<=|!=|>|<)\s*([A-Za-z0-9._\-]+)", rest)
+        if not specs:
+            return None, None, None
+
+        for op, ver in specs:
+            if op in ("==", "~="):
+                return name, ver, op
+        return name, specs[0][1], specs[0][0]
 
     def _query_osv_batch(
         self, deps: list[tuple[str, str | None, str | None]]
@@ -166,6 +211,5 @@ class DependencyScanner(BaseScanner):
         for sev_entry in vuln.get("severity", []) or []:
             score_str = str(sev_entry.get("score", ""))
             if score_str.startswith("CVSS:"):
-                # Fall back conservatively when only vector string is given
                 return "HIGH"
         return "MEDIUM"

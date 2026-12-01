@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from unittest.mock import MagicMock, patch
 
-from phase_1.ingestion.artifact_manifest import ArtifactManifest
+from phase_1.ingestion.artifact_manifest import ArtifactFile, ArtifactManifest
 from phase_1.scanners.phase1_supply_chain.dependency_scanner import DependencyScanner
 
 
@@ -22,12 +22,43 @@ def test_parse_dep_full_handles_extras_markers_and_comments():
     assert scanner._parse_dep_full("git+https://github.com/org/repo.git") == (None, None, None)
 
 
-def test_flags_unpinned_dependency():
-    m = ArtifactManifest(model_id="t/dep", files=[], requirements_lines=["numpy"])
-    findings = DependencyScanner().scan(m)
-    assert len(findings) == 1
-    assert findings[0]["rule_id"] == "LLMSEC-DEP-001"
-    assert findings[0]["severity"] == "MEDIUM"
+def test_flags_unpinned_and_unbounded_range_without_querying_osv():
+    m = ArtifactManifest(
+        model_id="t/dep",
+        files=[],
+        requirements_lines=["numpy", "torch>=2.2.0"],
+    )
+    with patch("requests.post") as post_mock:
+        findings = DependencyScanner().scan(m)
+    post_mock.assert_not_called()
+    assert len(findings) == 2
+    assert all(f["rule_id"] == "LLMSEC-DEP-001" for f in findings)
+    assert all(f["severity"] == "MEDIUM" for f in findings)
+
+
+def test_parses_pyproject_toml_dependencies_via_tomllib():
+    pyproject_toml = (
+        '[project]\nname = "demo"\nversion = "0.1.0"\n'
+        'dependencies = ["requests==2.19.0", "torch>=2.2.0"]\n'
+    )
+    m = ArtifactManifest(
+        model_id="t/pyproject",
+        files=[ArtifactFile(name="pyproject.toml", size=len(pyproject_toml), file_type="toml", content=pyproject_toml)],
+    )
+    batch_resp = MagicMock(ok=True)
+    batch_resp.json.return_value = {"results": [{"vulns": [{"id": "GHSA-9999"}]}]}
+    detail_resp = MagicMock(ok=True)
+    detail_resp.json.return_value = {
+        "vulns": [{"id": "GHSA-9999", "summary": "Test advisory", "database_specific": {"severity": "HIGH"}}]
+    }
+    with patch("requests.post", side_effect=[batch_resp, detail_resp]) as post_mock:
+        findings = DependencyScanner().scan(m)
+
+    assert post_mock.call_count == 2
+    rule_ids = [f["rule_id"] for f in findings]
+    assert "LLMSEC-DEP-001" in rule_ids
+    assert "LLMSEC-DEP-002" in rule_ids
+    assert all(f["file"] == "pyproject.toml" for f in findings)
 
 
 def test_mocked_osv_batch_and_detail_parsing():

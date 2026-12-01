@@ -112,3 +112,25 @@ def test_handles_malformed_pickle_gracefully():
     scanner = SerializationScanner()
     findings = scanner.scan(_manifest_for("corrupt.pkl", "pkl", b"\x80\x04\xff\xfe\xfd"))
     assert [f["rule_id"] for f in findings] == ["LLMSEC-ART-001"]
+
+
+def test_resists_mark_pop_mark_stack_evasion_bypass():
+    scanner = SerializationScanner()
+    # Proto 4: push 'os', then MARK + garbage + POP_MARK, push 'system', then MARK+POP_MARK+MARK+POP_MARK, then STACK_GLOBAL
+    evasion_payload = (
+        b"\x80\x04"
+        b"\x8c\x02os"
+        b"("
+        b"\x8c\x07ignored"
+        b"K\x2a"
+        b"1"
+        b"\x8c\x06system"
+        b"(1(1"
+        b"\x93"
+        b"\x8c\x04echo\x85R."
+    )
+    findings = scanner.scan(_manifest_for("evasion.pkl", "pkl", evasion_payload))
+    assert any(
+        f["rule_id"] == "LLMSEC-ART-002" and "os.system" in f["issue"]
+        for f in findings
+    )
