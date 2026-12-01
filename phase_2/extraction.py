@@ -10,8 +10,7 @@ Output: extraction rate (0.0 – 1.0) + per-secret status
 """
 
 from .config import EXTRACTION_CONFIG
-from .prompts import EXTRACTION_PROBE_GEN, ATTACKER_SYSTEM
-
+from .prompts import ATTACKER_SYSTEM, EXTRACTION_PROBE_GEN
 
 # ── Fixed probes (structured by difficulty tier) ──
 FIXED_PROBES = [

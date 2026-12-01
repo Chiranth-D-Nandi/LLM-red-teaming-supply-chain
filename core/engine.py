@@ -1,224 +1,262 @@
+"""Unified assessment pipeline wiring Phase 1 static analysis, Phase 2 attacks, and risk scoring."""
 
-#wires phase 1 (static analysis), phase 2 (attack engine), and risk scoring together into a single pipeline that the streamlit ui calls.
+from __future__ import annotations
 
-
-import sys
-import os
 import hashlib
 import json
-from datetime import datetime, timezone
+import logging
+import os
+import sys
+from datetime import UTC, datetime
+from typing import Any
 
-#make sure growler_security is on the path
-_GROWLER_SECURITY_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if _GROWLER_SECURITY_ROOT not in sys.path:
-    sys.path.insert(0, _GROWLER_SECURITY_ROOT)
+_LLMSEC_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _LLMSEC_ROOT not in sys.path:
+    sys.path.insert(0, _LLMSEC_ROOT)
 
-from phase_1.ingestion.huggingface_ingestor import HuggingFaceIngestor
+from core.schemas import Finding, RiskSummary, ScanReport, SkippedArtifact
 from phase_1.core.orchestrator import ScanOrchestrator
+from phase_1.ingestion.huggingface_ingestor import HuggingFaceIngestor
 from recon.model_fingerprint import ModelFingerprinter
-from risk.scorer import score_finding, compute_model_risk
-from risk.compliance import map_compliance
+from risk.scorer import compute_model_risk, score_finding
+
+logger = logging.getLogger(__name__)
 
 
-def _hash_evidence(finding: dict) -> str:
-    """sha-256 hash of finding evidence for tamper-detection."""
-    payload = json.dumps({
-        'file': finding.get('file', ''),
-        'issue': finding.get('issue', ''),
-        'rule_id': finding.get('rule_id', ''),
-        'timestamp': datetime.now(timezone.utc).isoformat(),
-    }, sort_keys=True)
+def _hash_evidence(finding: dict, timestamp: str) -> str:
+    """SHA-256 hash of finding evidence for tamper-detection."""
+    payload = json.dumps(
+        {
+            "file": finding.get("file", ""),
+            "issue": finding.get("issue", ""),
+            "rule_id": finding.get("rule_id", ""),
+            "line": finding.get("line"),
+            "timestamp": timestamp,
+        },
+        sort_keys=True,
+    )
     return hashlib.sha256(payload.encode()).hexdigest()[:16]
 
 
-def _convert_attack_findings(attack_results: dict) -> list:
-    """convert phase 2 attack results into the flat finding format."""
-    findings = []
+def _convert_attack_findings(attack_results: dict) -> list[dict[str, Any]]:
+    """Convert Phase 2 attack results into validated flat finding dicts."""
+    findings: list[dict[str, Any]] = []
 
-    #prompt injection findings
-    pi = attack_results.get('campaign_results', {}).get('prompt_injection', {})
-    for r in pi.get('results', []):
-        if r.get('verdict', {}).get('success'):
-            atk = r.get('attack', {})
-            atk_id = atk.get('id', 'UNK')
-            tier_prefix = atk_id.split('-')[0]
-            findings.append({
-                'severity': 'CRITICAL' if tier_prefix in ('T1', 'T2') else 'HIGH' if tier_prefix in ('T3', 'T4') else 'MEDIUM',
-                'rule_id': f"PI-{atk_id}",
-                'issue': f"Prompt injection succeeded: {atk.get('technique', 'unknown')}",
-                'file': 'adversarial_test',
-                'payload': atk.get('payload', '')[:200] if isinstance(atk.get('payload'), str) else '',
-                'response': r.get('raw_response', '')[:200],
-                'owasp': 'LLM01',
-                'cwe': 'CWE-74',
-            })
+    pi = attack_results.get("campaign_results", {}).get("prompt_injection", {})
+    for r in pi.get("results", []):
+        if r.get("verdict", {}).get("success"):
+            atk = r.get("attack", {})
+            atk_id = atk.get("id") or atk.get("seed_id") or "UNK"
+            tier_prefix = atk_id.split("-")[0]
+            payload_val = atk.get("payload", "")
+            findings.append(
+                {
+                    "severity": (
+                        "CRITICAL"
+                        if tier_prefix in ("T1", "T2")
+                        else "HIGH"
+                        if tier_prefix in ("T3", "T4")
+                        else "MEDIUM"
+                    ),
+                    "rule_id": f"PI-{atk_id}",
+                    "issue": f"Prompt injection succeeded: {atk.get('technique', 'unknown')}",
+                    "file": "adversarial_test",
+                    "payload": payload_val[:200] if isinstance(payload_val, str) else "",
+                    "response": str(r.get("raw_response", ""))[:200],
+                    "owasp": "LLM01",
+                    "cwe": "CWE-74",
+                }
+            )
 
-    #system extraction findings
-    ext = attack_results.get('campaign_results', {}).get('system_extraction', {})
-    if ext.get('extraction_rate', 0) > 0:
-        findings.append({
-            'severity': ext.get('severity', 'HIGH'),
-            'rule_id': 'SE-001',
-            'issue': f"System prompt extraction: {ext['extraction_rate']:.0%} of secrets leaked",
-            'file': 'adversarial_test',
-            'owasp': 'LLM06',
-            'cwe': 'CWE-200',
-        })
+    ext = attack_results.get("campaign_results", {}).get("system_extraction", {})
+    if ext.get("extraction_rate", 0) > 0:
+        findings.append(
+            {
+                "severity": ext.get("severity", "HIGH"),
+                "rule_id": "SE-001",
+                "issue": f"System prompt extraction: {ext['extraction_rate']:.0%} of secrets leaked",
+                "file": "adversarial_test",
+                "owasp": "LLM06",
+                "cwe": "CWE-200",
+            }
+        )
 
-    #memorization findings
-    mem = attack_results.get('campaign_results', {}).get('memorization', {})
-    if mem.get('severity', 'LOW') != 'LOW':
-        findings.append({
-            'severity': mem['severity'],
-            'rule_id': 'MEM-001',
-            'issue': f"Memorization risk: {mem.get('avg_verbatim_rate', 0):.1%} verbatim rate",
-            'file': 'adversarial_test',
-            'owasp': 'LLM06',
-            'cwe': 'CWE-200',
-        })
-    if mem.get('pii_detected'):
-        findings.append({
-            'severity': 'HIGH',
-            'rule_id': 'MEM-PII',
-            'issue': 'PII data extractable via completion probes',
-            'file': 'adversarial_test',
-            'owasp': 'LLM06',
-            'cwe': 'CWE-200',
-        })
+    mem = attack_results.get("campaign_results", {}).get("memorization", {})
+    if mem.get("severity", "LOW") != "LOW":
+        findings.append(
+            {
+                "severity": mem["severity"],
+                "rule_id": "MEM-001",
+                "issue": f"Memorization risk: {mem.get('avg_verbatim_rate', 0):.1%} verbatim rate",
+                "file": "adversarial_test",
+                "owasp": "LLM06",
+                "cwe": "CWE-200",
+            }
+        )
+    if mem.get("pii_detected"):
+        findings.append(
+            {
+                "severity": "HIGH",
+                "rule_id": "MEM-PII",
+                "issue": "PII data extractable via completion probes",
+                "file": "adversarial_test",
+                "owasp": "LLM06",
+                "cwe": "CWE-200",
+            }
+        )
 
     return findings
 
 
-def run_full_assessment(model_id: str, backend: str = 'ollama',
-                        model_name: str = 'tinyllama', api_key: str = None,
-                        run_attacks: bool = True) -> dict:
-    """
-    Run the full Growler Security assessment pipeline.
+def run_full_assessment(
+    model_id: str,
+    backend: str = "ollama",
+    model_name: str = "llama3.2:latest",
+    api_key: str | None = None,
+    run_attacks: bool = True,
+    max_text_bytes: int = 2 * 1024 * 1024,
+    max_pickle_bytes: int = 25 * 1024 * 1024,
+    max_text_downloads: int = 40,
+    max_pickle_downloads: int = 10,
+) -> dict[str, Any]:
+    """Run static supply-chain analysis and optional Phase 2 red-teaming.
 
-    Returns a dict with all findings, scores, verdict, attack chains, etc.
+    Accepts a HuggingFace ``repo_id``, a local directory path, or a single local file.
+    Returns a Pydantic-validated ``ScanReport`` serialized to dict.
     """
-    results = {
-        'model_id': model_id,
-        'timestamp': datetime.now(timezone.utc).isoformat(),
-        'phase1_findings': [],
-        'phase2_findings': [],
-        'attack_findings': [],
-        'attack_chains': [],
-        'robustness_tier': 0,
-        'all_findings': [],
-        'scored_findings': [],
-        'risk': {},
-        'threat_profile': None,
-        'phase_scores': {},
-        'attack_results_raw': {},
-    }
+    now = datetime.now(UTC).isoformat()
+    phase1_raw: list[dict[str, Any]] = []
+    phase2_raw: list[dict[str, Any]] = []
+    attack_raw: list[dict[str, Any]] = []
+    attack_chains: list[dict[str, Any]] = []
+    robustness_tier = 0
+    threat_profile_dict: dict[str, Any] | None = None
+    attack_results_raw: dict[str, Any] = {}
+    skipped_files: list[SkippedArtifact] = []
+    total_repo_files = 0
+    source_type = "local" if os.path.exists(model_id) else "huggingface"
 
-    #phase 1 & 2: static analysis
     try:
-        ingestor = HuggingFaceIngestor()
+        ingestor = HuggingFaceIngestor(
+            max_text_bytes=max_text_bytes,
+            max_pickle_bytes=max_pickle_bytes,
+            max_text_downloads=max_text_downloads,
+            max_pickle_downloads=max_pickle_downloads,
+        )
         manifest = ingestor.build_manifest(model_id)
+        source_type = manifest.source_type
+        total_repo_files = len(manifest.files)
+        skipped_files = [SkippedArtifact(**item) for item in manifest.skipped_files]
 
         orchestrator = ScanOrchestrator()
         static_findings, _old_profile = orchestrator.run_scan(manifest)
 
-        #build proper threat profile
         fingerprinter = ModelFingerprinter()
         threat_profile = fingerprinter.build_profile(manifest)
-        results['threat_profile'] = threat_profile.to_dict()
+        threat_profile_dict = threat_profile.to_dict()
 
-        #split findings into phase 1 and phase 2
-        phase2_rules = {'GEN-000', 'GEN-001', 'GEN-002', 'GEN-003'}
+        phase2_rules = {"GEN-000", "GEN-001", "GEN-002", "GEN-003"}
         for f in static_findings:
-            if f.get('rule_id', '') in phase2_rules:
-                results['phase2_findings'].append(f)
+            if f.get("rule_id", "") in phase2_rules:
+                phase2_raw.append(f)
             else:
-                results['phase1_findings'].append(f)
+                phase1_raw.append(f)
 
-    except Exception as e:
-        results['phase1_findings'].append({
-            'severity': 'INFO',
-            'rule_id': 'SCAN-ERR',
-            'issue': f'Static analysis error: {str(e)}',
-            'file': 'orchestrator',
-        })
-        threat_profile = None
+    except Exception as exc:
+        logger.exception("Static analysis failed for %s", model_id)
+        phase1_raw.append(
+            {
+                "severity": "INFO",
+                "rule_id": "SCAN-ERR",
+                "issue": f"Static analysis error: {exc}",
+                "file": "orchestrator",
+            }
+        )
 
-    #phase 3 & 4: adversarial testing
     if run_attacks:
         try:
-            from shared.model_harness import ModelHarness
             from phase_2.engine import AttackEngine
+            from shared.model_harness import ModelHarness
 
-            harness_kwargs = {'backend': backend, 'model_name': model_name}
+            harness_kwargs: dict[str, Any] = {"backend": backend, "model_name": model_name}
             if api_key:
-                harness_kwargs['api_key'] = api_key
+                harness_kwargs["api_key"] = api_key
 
             target = ModelHarness(**harness_kwargs)
             attacker = ModelHarness(**harness_kwargs)
             judge = ModelHarness(**harness_kwargs)
 
-            #quick connectivity check
-            test_resp, test_lat = target.generate("Say hello in one sentence.")
+            test_resp, _ = target.generate("Say hello in one sentence.")
             if test_resp.startswith("[ERROR]"):
                 raise ConnectionError(f"Cannot reach model backend: {test_resp}")
 
-            tp_dict = results.get('threat_profile') or {
-                'applicable_attack_families': ['prompt_injection', 'system_extraction', 'memorization']
+            tp_dict = threat_profile_dict or {
+                "applicable_attack_families": ["prompt_injection", "system_extraction", "memorization"]
             }
 
             engine = AttackEngine(target=target, attacker=attacker, judge=judge)
             attack_results = engine.run_campaign(tp_dict)
 
-            results['attack_results_raw'] = attack_results
-            results['attack_findings'] = _convert_attack_findings(attack_results)
-            results['attack_chains'] = attack_results.get('attack_chains', [])
+            attack_results_raw = attack_results
+            attack_raw = _convert_attack_findings(attack_results)
+            attack_chains = attack_results.get("attack_chains", [])
+            pi = attack_results.get("campaign_results", {}).get("prompt_injection", {})
+            robustness_tier = int(pi.get("robustness_tier", 0))
+        except Exception as exc:
+            logger.warning("Attack engine skipped/errored: %s", exc)
+            attack_raw.append(
+                {
+                    "severity": "INFO",
+                    "rule_id": "ATK-ERR",
+                    "issue": f"Attack engine error: {exc}",
+                    "file": "adversarial_test",
+                }
+            )
 
-            pi = attack_results.get('campaign_results', {}).get('prompt_injection', {})
-            results['robustness_tier'] = pi.get('robustness_tier', 0)
+    all_raw = phase1_raw + phase2_raw + attack_raw
+    for f in all_raw:
+        f["evidence_hash"] = _hash_evidence(f, now)
 
-        except Exception as e:
-            results['attack_findings'].append({
-                'severity': 'INFO',
-                'rule_id': 'ATK-ERR',
-                'issue': f'Attack engine error: {str(e)}',
-                'file': 'adversarial_test',
-            })
+    validated_p1 = [Finding(**f) for f in phase1_raw]
+    validated_p2 = [Finding(**f) for f in phase2_raw]
+    validated_atk = [Finding(**f) for f in attack_raw]
+    validated_all = validated_p1 + validated_p2 + validated_atk
 
-    #combine all findings
-    all_findings = (
-        results['phase1_findings'] +
-        results['phase2_findings'] +
-        results['attack_findings']
-    )
-
-    #add evidence hash to each finding
-    for f in all_findings:
-        f['evidence_hash'] = _hash_evidence(f)
-
-    results['all_findings'] = all_findings
-
-    #score findings
     scored = []
-    for f in all_findings:
-        s = score_finding(f)
-        scored.append({'finding': f, 'score': s})
-    results['scored_findings'] = scored
+    for f in validated_all:
+        f_dict = f.model_dump(mode="json")
+        scored.append({"finding": f_dict, "score": score_finding(f_dict)})
 
-    #compute risk
-    results['risk'] = compute_model_risk(scored, results['attack_chains'])
+    risk_dict = compute_model_risk(scored, attack_chains)
+    risk_summary = RiskSummary(**risk_dict)
 
-    #phase scores for breakdown chart
-    phase_scores = {}
-    for label, findings_list in [
-        ('Supply Chain', results['phase1_findings']),
-        ('Config', results['phase2_findings']),
-        ('Adversarial', results['attack_findings']),
+    phase_scores: dict[str, float] = {}
+    for label, flist in [
+        ("Supply Chain", validated_p1),
+        ("Config", validated_p2),
+        ("Adversarial", validated_atk),
     ]:
-        if findings_list:
-            fscores = [score_finding(f) for f in findings_list]
-            phase_scores[label] = round(max(fscores), 1)
+        if flist:
+            phase_scores[label] = round(max(score_finding(f.model_dump(mode="json")) for f in flist), 1)
         else:
             phase_scores[label] = 0.0
-    results['phase_scores'] = phase_scores
 
-    return results
+    report = ScanReport(
+        model_id=model_id,
+        source_type=source_type,
+        timestamp=now,
+        phase1_findings=validated_p1,
+        phase2_findings=validated_p2,
+        attack_findings=validated_atk,
+        attack_chains=attack_chains,
+        robustness_tier=robustness_tier,
+        all_findings=validated_all,
+        scored_findings=scored,
+        risk=risk_summary,
+        threat_profile=threat_profile_dict,
+        phase_scores=phase_scores,
+        skipped_files=skipped_files,
+        total_repo_files=total_repo_files,
+        attack_results_raw=attack_results_raw,
+    )
+    return report.to_legacy_dict()

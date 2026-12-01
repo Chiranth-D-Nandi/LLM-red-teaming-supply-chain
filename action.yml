@@ -1,0 +1,45 @@
+name: "llm-sec Model Supply-Chain Scan"
+description: "Scan local model directories or HuggingFace repos for supply-chain risks and emit SARIF 2.1.0."
+
+inputs:
+  target:
+    description: "Local directory/file path or HuggingFace repo_id to scan"
+    required: false
+    default: "."
+  fail-on:
+    description: "Fail the step when any finding meets or exceeds this severity (CRITICAL, HIGH, MEDIUM, LOW)"
+    required: false
+    default: "HIGH"
+  sarif-file:
+    description: "Output SARIF 2.1.0 file path"
+    required: false
+    default: "llm-sec-results.sarif"
+  python-version:
+    description: "Python version to install"
+    required: false
+    default: "3.11"
+
+outputs:
+  sarif-file:
+    description: "Path to the generated SARIF 2.1.0 file"
+    value: ${{ inputs.sarif-file }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install llm-sec
+      shell: bash
+      run: python -m pip install --no-cache-dir "${{ github.action_path }}"
+
+    - name: Run llm-sec scan
+      shell: bash
+      run: |
+        llm-sec scan "${{ inputs.target }}" \
+          --format sarif \
+          --out "${{ inputs.sarif-file }}" \
+          --fail-on "${{ inputs.fail-on }}"

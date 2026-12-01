@@ -1,7 +1,7 @@
 from .canary import CanaryJudge
-from .pii import PIIJudge
-from .llm_judge import LLMJudge
 from .ensemble import JudgeEnsemble
+from .llm_judge import LLMJudge
+from .pii import PIIJudge
 
 __all__ = [
     "CanaryJudge",

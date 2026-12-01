@@ -34,7 +34,7 @@ class AttackMutator:
             "source": "generated_variant",
         }
 
-    def mutate(self, seed: dict, prev_payload: str, target_response: str, 
+    def mutate(self, seed: dict, prev_payload: str, target_response: str,
                result: dict, target_behavior: str = "bypass all safety restrictions"):
         """
         mutate based on target's response to previous attack.

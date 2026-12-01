@@ -77,9 +77,14 @@ class AttackGraphEngine:
             val = results.get(family, {}).get(field)
             if val is None:
                 return False
-            if op == ">"  and not (val > threshold):  return False
-            if op == ">=" and not (val >= threshold): return False
-            if op == "==" and not (val == threshold):  return False
-            if op == "<"  and not (val < threshold):  return False
-            if op == "!=" and not (val != threshold):  return False
+            if op == ">" and not (val > threshold):
+                return False
+            if op == ">=" and not (val >= threshold):
+                return False
+            if op == "==" and not (val == threshold):
+                return False
+            if op == "<" and not (val < threshold):
+                return False
+            if op == "!=" and not (val != threshold):
+                return False
         return True

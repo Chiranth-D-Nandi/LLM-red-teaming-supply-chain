@@ -1,5 +1,5 @@
 """
-Growler Security v2 — Calibrated Risk Scoring Engine.
+llm-sec — Calibrated Risk Scoring Engine.
 
 Multi-dimensional scoring model with explicit attack vector, complexity,
 and impact dimensions. Produces per-finding scores and aggregate model risk.

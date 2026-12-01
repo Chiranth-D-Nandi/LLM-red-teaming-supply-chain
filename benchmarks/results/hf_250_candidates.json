@@ -1,0 +1,7637 @@
+[
+  {
+    "repo_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "stratum": "trust_remote_code_py",
+    "downloads": 158752466,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "tf",
+      "rust",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "bert",
+      "feature-extraction",
+      "sentence-similarity",
+      "transformers",
+      "en",
+      "dataset:s2orc",
+      "dataset:flax-sentence-embeddings/stackexchange_xml",
+      "dataset:ms_marco"
+    ]
+  },
+  {
+    "repo_id": "microsoft/Florence-2-base",
+    "stratum": "trust_remote_code_py",
+    "downloads": 22477555,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "safetensors",
+      "florence2",
+      "image-text-to-text",
+      "vision",
+      "custom_code",
+      "arxiv:2311.06242",
+      "license:mit",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "sentence-transformers/all-mpnet-base-v2",
+    "stratum": "trust_remote_code_py",
+    "downloads": 17893618,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "mpnet",
+      "fill-mask",
+      "feature-extraction",
+      "sentence-similarity",
+      "transformers",
+      "text-embeddings-inference",
+      "en",
+      "dataset:s2orc",
+      "dataset:flax-sentence-embeddings/stackexchange_xml",
+      "dataset:ms_marco"
+    ]
+  },
+  {
+    "repo_id": "deepseek-ai/DeepSeek-V3.2",
+    "stratum": "trust_remote_code_py",
+    "downloads": 13207405,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "deepseek_v32",
+      "text-generation",
+      "base_model:deepseek-ai/DeepSeek-V3.2-Exp-Base",
+      "base_model:finetune:deepseek-ai/DeepSeek-V3.2-Exp-Base",
+      "license:mit",
+      "eval-results",
+      "endpoints_compatible",
+      "fp8",
+      "deploy:sagemaker",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Comfy-Org/Z-Image-Turbo",
+    "stratum": "trust_remote_code_py",
+    "downloads": 11161281,
+    "tags": [
+      "diffusion-single-file",
+      "comfyui",
+      "base_model:Tongyi-MAI/Z-Image-Turbo",
+      "base_model:finetune:Tongyi-MAI/Z-Image-Turbo",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "audio-cpp/audio.cpp-gguf",
+    "stratum": "trust_remote_code_py",
+    "downloads": 10211787,
+    "tags": [
+      "audio.cpp",
+      "gguf",
+      "quantized",
+      "text-to-speech",
+      "automatic-speech-recognition",
+      "voice-conversion",
+      "text-to-audio",
+      "audio-to-audio",
+      "source-separation",
+      "speaker-diarization",
+      "speech",
+      "base_model:ACE-Music/Ace-Step1.5",
+      "base_model:quantized:ACE-Music/Ace-Step1.5",
+      "license:other",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Alibaba-NLP/gte-multilingual-base",
+    "stratum": "trust_remote_code_py",
+    "downloads": 5660961,
+    "tags": [
+      "sentence-transformers",
+      "safetensors",
+      "gte",
+      "feature-extraction",
+      "mteb",
+      "transformers",
+      "multilingual",
+      "sentence-similarity",
+      "text-embeddings-inference",
+      "af",
+      "ar",
+      "az",
+      "be",
+      "bg",
+      "bn"
+    ]
+  },
+  {
+    "repo_id": "MiniMaxAI/MiniMax-H3",
+    "stratum": "trust_remote_code_py",
+    "downloads": 5630177,
+    "tags": [
+      "minimax-h3",
+      "diffusers",
+      "safetensors",
+      "text-to-video",
+      "image-to-video",
+      "image-text-to-video",
+      "video-to-video",
+      "text-to-audio-video",
+      "image-to-audio-video",
+      "image-text-to-audio-video",
+      "video-to-audio-video",
+      "audio-to-audio-video",
+      "audio-video-generation",
+      "multimodal",
+      "synchronized-audio-video"
+    ]
+  },
+  {
+    "repo_id": "unsloth/Qwen3.8-Flash-Next-GGUF",
+    "stratum": "trust_remote_code_py",
+    "downloads": 5570165,
+    "tags": [
+      "gguf",
+      "unsloth",
+      "Qwen",
+      "image-text-to-text",
+      "base_model:Qwen/Qwen3.8-Flash-Next",
+      "base_model:quantized:Qwen/Qwen3.8-Flash-Next",
+      "license:other",
+      "endpoints_compatible",
+      "region:us",
+      "conversational"
+    ]
+  },
+  {
+    "repo_id": "baidu/Unlimited-OCR",
+    "stratum": "trust_remote_code_py",
+    "downloads": 5125601,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "unlimited_ocr",
+      "feature-extraction",
+      "baidu",
+      "vision-language",
+      "ocr",
+      "custom_code",
+      "image-text-to-text",
+      "conversational",
+      "multilingual",
+      "arxiv:2606.23050",
+      "license:mit",
+      "eval-results",
+      "deploy:sagemaker"
+    ]
+  },
+  {
+    "repo_id": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
+    "stratum": "trust_remote_code_py",
+    "downloads": 4699295,
+    "tags": [
+      "transformers",
+      "gguf",
+      "abliterated",
+      "uncensored",
+      "huihui",
+      "qwen3",
+      "unsloth",
+      "ternary",
+      "2-bit",
+      "llama-cpp",
+      "cuda",
+      "metal",
+      "on-device",
+      "hybrid-attention",
+      "prismml"
+    ]
+  },
+  {
+    "repo_id": "jonatasgrosman/wav2vec2-large-xlsr-53-portuguese",
+    "stratum": "trust_remote_code_py",
+    "downloads": 4033834,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "jax",
+      "wav2vec2",
+      "automatic-speech-recognition",
+      "audio",
+      "hf-asr-leaderboard",
+      "mozilla-foundation/common_voice_6_0",
+      "pt",
+      "robust-speech-event",
+      "speech",
+      "xlsr-fine-tuning-week",
+      "dataset:common_voice",
+      "dataset:mozilla-foundation/common_voice_6_0",
+      "doi:10.57967/hf/3572"
+    ]
+  },
+  {
+    "repo_id": "huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF",
+    "stratum": "trust_remote_code_py",
+    "downloads": 3214440,
+    "tags": [
+      "transformers",
+      "gguf",
+      "abliterated",
+      "uncensored",
+      "GGUF",
+      "MTP",
+      "image-text-to-text",
+      "base_model:Qwen/Qwen3.6-35B-A3B",
+      "base_model:quantized:Qwen/Qwen3.6-35B-A3B",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us",
+      "conversational"
+    ]
+  },
+  {
+    "repo_id": "jonatasgrosman/wav2vec2-large-xlsr-53-russian",
+    "stratum": "trust_remote_code_py",
+    "downloads": 2854786,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "jax",
+      "wav2vec2",
+      "automatic-speech-recognition",
+      "audio",
+      "hf-asr-leaderboard",
+      "mozilla-foundation/common_voice_6_0",
+      "robust-speech-event",
+      "ru",
+      "speech",
+      "xlsr-fine-tuning-week",
+      "dataset:common_voice",
+      "dataset:mozilla-foundation/common_voice_6_0",
+      "doi:10.57967/hf/3571"
+    ]
+  },
+  {
+    "repo_id": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+    "stratum": "trust_remote_code_py",
+    "downloads": 2834725,
+    "tags": [
+      "gguf",
+      "gsq",
+      "rco",
+      "quantization",
+      "mixed-precision",
+      "ist-daslab",
+      "moe",
+      "deepseek",
+      "text-generation",
+      "conversational",
+      "arxiv:2604.18556",
+      "arxiv:2605.00649",
+      "base_model:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "base_model:quantized:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "license:mit"
+    ]
+  },
+  {
+    "repo_id": "sentence-transformers/all-MiniLM-L12-v2",
+    "stratum": "trust_remote_code_py",
+    "downloads": 2663841,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "rust",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "bert",
+      "feature-extraction",
+      "sentence-similarity",
+      "transformers",
+      "en",
+      "dataset:s2orc",
+      "dataset:flax-sentence-embeddings/stackexchange_xml",
+      "dataset:ms_marco",
+      "dataset:gooaq"
+    ]
+  },
+  {
+    "repo_id": "vikhyatk/moondream2",
+    "stratum": "trust_remote_code_py",
+    "downloads": 2327315,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "moondream1",
+      "text-generation",
+      "image-text-to-text",
+      "custom_code",
+      "doi:10.57967/hf/6762",
+      "license:apache-2.0",
+      "eval-results",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+    "stratum": "trust_remote_code_py",
+    "downloads": 2004512,
+    "tags": [
+      "gguf",
+      "llama.cpp",
+      "qwen3_8",
+      "moe",
+      "gsq",
+      "rco",
+      "reasoning",
+      "efficient-thinking",
+      "token-efficient",
+      "post-training",
+      "image-text-to-text",
+      "arxiv:2604.18556",
+      "arxiv:2605.00649",
+      "base_model:ukisai/Swift1.5-Qwen3.8-Flash-Next",
+      "base_model:quantized:ukisai/Swift1.5-Qwen3.8-Flash-Next"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+    "stratum": "trust_remote_code_py",
+    "downloads": 1931976,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3_moe",
+      "text-generation",
+      "conversational",
+      "arxiv:2505.09388",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "deploy:sagemaker",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "nvidia/bigvgan_v2_22khz_80band_256x",
+    "stratum": "trust_remote_code_py",
+    "downloads": 1918380,
+    "tags": [
+      "PyTorch",
+      "neural-vocoder",
+      "audio-generation",
+      "audio-to-audio",
+      "arxiv:2206.04658",
+      "license:mit",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "deepseek-ai/DeepSeek-OCR",
+    "stratum": "trust_remote_code_py",
+    "downloads": 1850594,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "deepseek_vl_v2",
+      "feature-extraction",
+      "deepseek",
+      "vision-language",
+      "ocr",
+      "custom_code",
+      "image-text-to-text",
+      "multilingual",
+      "arxiv:2510.18234",
+      "license:mit",
+      "eval-results",
+      "deploy:sagemaker",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "kindlingai/glm-5.3-exlr8-k2-k3-k4",
+    "stratum": "trust_remote_code_py",
+    "downloads": 1724873,
+    "tags": [
+      "trellis",
+      "glm_moe_dsa",
+      "quantized",
+      "exl3",
+      "moe",
+      "glm",
+      "tensor-parallel",
+      "gb10",
+      "text-generation",
+      "conversational",
+      "base_model:zai-org/GLM-5.3-BF16",
+      "base_model:finetune:zai-org/GLM-5.3-BF16",
+      "license:other",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "remsky/kokoro-inno-clone-tuner",
+    "stratum": "trust_remote_code_py",
+    "downloads": 1642223,
+    "tags": [
+      "onnx",
+      "safetensors",
+      "kokoro-inno-reference-tuner",
+      "kokoro",
+      "voice-cloning",
+      "adapter",
+      "styletts2",
+      "text-to-speech",
+      "en",
+      "dataset:parler-tts/libritts_r_filtered",
+      "dataset:facebook/voxpopuli",
+      "dataset:amphion/Emilia-Dataset",
+      "base_model:hexgrad/Kokoro-82M",
+      "base_model:adapter:hexgrad/Kokoro-82M",
+      "license:apache-2.0"
+    ]
+  },
+  {
+    "repo_id": "nvidia/bigvgan_v2_44khz_128band_512x",
+    "stratum": "trust_remote_code_py",
+    "downloads": 1489002,
+    "tags": [
+      "PyTorch",
+      "neural-vocoder",
+      "audio-generation",
+      "audio-to-audio",
+      "arxiv:2206.04658",
+      "license:mit",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "deepseek-ai/DeepSeek-R1",
+    "stratum": "trust_remote_code_py",
+    "downloads": 1423047,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "deepseek_v3",
+      "text-generation",
+      "conversational",
+      "custom_code",
+      "arxiv:2501.12948",
+      "license:mit",
+      "eval-results",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "fp8",
+      "deploy:sagemaker",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+    "stratum": "trust_remote_code_py",
+    "downloads": 1330663,
+    "tags": [
+      "gguf",
+      "deepseek",
+      "deepseek_v41",
+      "unsloth",
+      "image-text-to-text",
+      "base_model:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "base_model:quantized:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "license:mit",
+      "endpoints_compatible",
+      "region:us",
+      "imatrix",
+      "conversational"
+    ]
+  },
+  {
+    "repo_id": "jegreene/Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF",
+    "stratum": "trust_remote_code_py",
+    "downloads": 1306659,
+    "tags": [
+      "gguf",
+      "llama.cpp",
+      "heretic",
+      "abliterated",
+      "uncensored",
+      "decensored",
+      "qwen3_8",
+      "swift",
+      "gsq-rco",
+      "mtp",
+      "vision",
+      "reasoning",
+      "image-text-to-text",
+      "base_model:ukisai/Swift-1.5-Qwen3.8-27b",
+      "base_model:quantized:ukisai/Swift-1.5-Qwen3.8-27b"
+    ]
+  },
+  {
+    "repo_id": "sentence-transformers/multi-qa-mpnet-base-dot-v1",
+    "stratum": "trust_remote_code_py",
+    "downloads": 1296140,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "mpnet",
+      "fill-mask",
+      "feature-extraction",
+      "sentence-similarity",
+      "transformers",
+      "text-embeddings-inference",
+      "en",
+      "dataset:flax-sentence-embeddings/stackexchange_xml",
+      "dataset:ms_marco",
+      "dataset:gooaq"
+    ]
+  },
+  {
+    "repo_id": "huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated-v2-GGUF",
+    "stratum": "trust_remote_code_py",
+    "downloads": 1290302,
+    "tags": [
+      "transformers",
+      "gguf",
+      "abliterated",
+      "uncensored",
+      "huihui",
+      "qwen3",
+      "unsloth",
+      "llama.cpp",
+      "qwen3_8",
+      "moe",
+      "gsq",
+      "rco",
+      "reasoning",
+      "efficient-thinking",
+      "token-efficient"
+    ]
+  },
+  {
+    "repo_id": "tencent/Hy-MT2-7B-GGUF",
+    "stratum": "trust_remote_code_py",
+    "downloads": 1285995,
+    "tags": [
+      "gguf",
+      "arxiv:2605.22064",
+      "base_model:tencent/Hy-MT2-7B",
+      "base_model:quantized:tencent/Hy-MT2-7B",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us",
+      "conversational"
+    ]
+  },
+  {
+    "repo_id": "MiniMaxAI/MiniMax-H3-Image",
+    "stratum": "trust_remote_code_py",
+    "downloads": 1168714,
+    "tags": [
+      "minimax-h3",
+      "diffusers",
+      "safetensors",
+      "text-to-image",
+      "image-to-image",
+      "image-editing",
+      "image-generation",
+      "en",
+      "base_model:MiniMaxAI/MiniMax-H3",
+      "base_model:finetune:MiniMaxAI/MiniMax-H3",
+      "license:other",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "stratum": "trust_remote_code_py",
+    "downloads": 1163733,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "xlm-roberta",
+      "text-classification",
+      "transformers",
+      "text-ranking",
+      "en",
+      "ar",
+      "zh",
+      "nl",
+      "fr",
+      "de"
+    ]
+  },
+  {
+    "repo_id": "gaunernst/gemma-3-27b-it-int4-awq",
+    "stratum": "trust_remote_code_py",
+    "downloads": 1104068,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "gemma3",
+      "image-text-to-text",
+      "conversational",
+      "arxiv:1905.07830",
+      "arxiv:1905.10044",
+      "arxiv:1911.11641",
+      "arxiv:1904.09728",
+      "arxiv:1705.03551",
+      "arxiv:1911.01547",
+      "arxiv:1907.10641",
+      "arxiv:1903.00161",
+      "arxiv:2009.03300",
+      "arxiv:2304.06364"
+    ]
+  },
+  {
+    "repo_id": "nvidia/NVIDIA-Nemotron-Parse-2.0",
+    "stratum": "trust_remote_code_py",
+    "downloads": 1097350,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "nemotron_parse",
+      "feature-extraction",
+      "VLM",
+      "OCR",
+      "Parse",
+      "image-text-to-text",
+      "conversational",
+      "custom_code",
+      "license:openmdw-1.1",
+      "deploy:sagemaker",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "VideoRebirthAI/hyperflow-h3-flash",
+    "stratum": "trust_remote_code_py",
+    "downloads": 1093240,
+    "tags": [
+      "minimax-h3",
+      "diffusers",
+      "safetensors",
+      "gguf",
+      "hyperflow-h3",
+      "audio-video-generation",
+      "text-to-video",
+      "image-to-video",
+      "reference-to-video",
+      "few-step",
+      "int8",
+      "bf16",
+      "comfyui",
+      "stable-diffusion.cpp",
+      "unsloth"
+    ]
+  },
+  {
+    "repo_id": "openbmb/VoxCPM2",
+    "stratum": "trust_remote_code_py",
+    "downloads": 1050066,
+    "tags": [
+      "voxcpm",
+      "safetensors",
+      "text-to-speech",
+      "tts",
+      "multilingual",
+      "voice-cloning",
+      "voice-design",
+      "diffusion",
+      "audio",
+      "zh",
+      "en",
+      "ar",
+      "my",
+      "da",
+      "nl"
+    ]
+  },
+  {
+    "repo_id": "OpenGVLab/InternVL2-1B",
+    "stratum": "trust_remote_code_py",
+    "downloads": 1044489,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "internvl_chat",
+      "feature-extraction",
+      "internvl",
+      "custom_code",
+      "image-text-to-text",
+      "conversational",
+      "multilingual",
+      "arxiv:2312.14238",
+      "arxiv:2404.16821",
+      "arxiv:2410.16261",
+      "arxiv:2412.05271",
+      "base_model:OpenGVLab/InternViT-300M-448px",
+      "base_model:merge:OpenGVLab/InternViT-300M-448px"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8",
+    "stratum": "trust_remote_code_py",
+    "downloads": 1026346,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3_moe",
+      "text-generation",
+      "conversational",
+      "arxiv:2505.09388",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "fp8",
+      "region:us",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "ttindall/Qwen3.8-27B-Defiance-Uncensored-MTP-GGUF",
+    "stratum": "trust_remote_code_py",
+    "downloads": 1021403,
+    "tags": [
+      "gguf",
+      "qwen3.8",
+      "uncensored",
+      "mtp",
+      "reasoning",
+      "roleplay",
+      "conversational",
+      "llama.cpp",
+      "open-webui",
+      "vision",
+      "agents",
+      "image-text-to-text",
+      "base_model:DavidAU/Qwen3.8-27B-Turbo-Brilliance-50X-Reasoning-Instruct-NEO-MAX-MTP-GGUF",
+      "base_model:quantized:DavidAU/Qwen3.8-27B-Turbo-Brilliance-50X-Reasoning-Instruct-NEO-MAX-MTP-GGUF",
+      "license:apache-2.0"
+    ]
+  },
+  {
+    "repo_id": "jinaai/jina-embeddings-v3",
+    "stratum": "trust_remote_code_py",
+    "downloads": 996683,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "onnx",
+      "safetensors",
+      "feature-extraction",
+      "sentence-similarity",
+      "mteb",
+      "sentence-transformers",
+      "custom_code",
+      "multilingual",
+      "af",
+      "am",
+      "ar",
+      "as",
+      "az"
+    ]
+  },
+  {
+    "repo_id": "ZhengPeng7/BiRefNet",
+    "stratum": "trust_remote_code_py",
+    "downloads": 954004,
+    "tags": [
+      "birefnet",
+      "safetensors",
+      "image-segmentation",
+      "background-removal",
+      "mask-generation",
+      "Dichotomous Image Segmentation",
+      "Camouflaged Object Detection",
+      "Salient Object Detection",
+      "pytorch_model_hub_mixin",
+      "model_hub_mixin",
+      "transformers",
+      "custom_code",
+      "arxiv:2401.03407",
+      "license:mit",
+      "endpoints_compatible"
+    ]
+  },
+  {
+    "repo_id": "iitolstykh/mivolo_v2",
+    "stratum": "trust_remote_code_py",
+    "downloads": 938940,
+    "tags": [
+      "mivolo",
+      "safetensors",
+      "custom_code",
+      "arxiv:2307.04616",
+      "arxiv:2403.02302",
+      "license:cc-by-nc-4.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+    "stratum": "trust_remote_code_py",
+    "downloads": 933092,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "deepseek_v4",
+      "text-generation",
+      "arxiv:2606.19348",
+      "license:mit",
+      "eval-results",
+      "endpoints_compatible",
+      "8-bit",
+      "fp8",
+      "deploy:azure",
+      "deploy:sagemaker",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "jonatasgrosman/wav2vec2-large-xlsr-53-polish",
+    "stratum": "trust_remote_code_py",
+    "downloads": 927060,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "jax",
+      "wav2vec2",
+      "automatic-speech-recognition",
+      "audio",
+      "hf-asr-leaderboard",
+      "mozilla-foundation/common_voice_6_0",
+      "pl",
+      "robust-speech-event",
+      "speech",
+      "xlsr-fine-tuning-week",
+      "dataset:common_voice",
+      "dataset:mozilla-foundation/common_voice_6_0",
+      "doi:10.57967/hf/3574"
+    ]
+  },
+  {
+    "repo_id": "Infomaniak-AI/vllm-translategemma-4b-it",
+    "stratum": "trust_remote_code_py",
+    "downloads": 896229,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "gemma3",
+      "image-text-to-text",
+      "conversational",
+      "arxiv:2601.09012",
+      "arxiv:2503.19786",
+      "license:gemma",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "deepseek-ai/DeepSeek-V3",
+    "stratum": "trust_remote_code_py",
+    "downloads": 875858,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "deepseek_v3",
+      "text-generation",
+      "conversational",
+      "custom_code",
+      "arxiv:2412.19437",
+      "eval-results",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "fp8",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "deepseek-ai/DeepSeek-V4-Flash",
+    "stratum": "trust_remote_code_py",
+    "downloads": 858379,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "deepseek_v4",
+      "text-generation",
+      "arxiv:2606.19348",
+      "license:mit",
+      "eval-results",
+      "endpoints_compatible",
+      "8-bit",
+      "fp8",
+      "deploy:azure",
+      "deploy:sagemaker",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "intfloat/e5-large-v2",
+    "stratum": "trust_remote_code_py",
+    "downloads": 793010,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "bert",
+      "mteb",
+      "Sentence Transformers",
+      "sentence-similarity",
+      "en",
+      "arxiv:2212.03533",
+      "arxiv:2104.08663",
+      "arxiv:2210.07316",
+      "license:mit",
+      "model-index"
+    ]
+  },
+  {
+    "repo_id": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+    "stratum": "trust_remote_code_py",
+    "downloads": 762310,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "tf",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "bert",
+      "feature-extraction",
+      "sentence-similarity",
+      "transformers",
+      "en",
+      "dataset:flax-sentence-embeddings/stackexchange_xml",
+      "dataset:ms_marco",
+      "dataset:gooaq",
+      "dataset:yahoo_answers_topics"
+    ]
+  },
+  {
+    "repo_id": "jinaai/jina-bert-flash-implementation",
+    "stratum": "trust_remote_code_py",
+    "downloads": 744496,
+    "tags": [
+      "transformers",
+      "bert",
+      "custom_code",
+      "endpoints_compatible",
+      "region:eu"
+    ]
+  },
+  {
+    "repo_id": "jinaai/jina-reranker-v3",
+    "stratum": "trust_remote_code_py",
+    "downloads": 738330,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3",
+      "feature-extraction",
+      "reranker",
+      "text-ranking",
+      "custom_code",
+      "multilingual",
+      "arxiv:2509.25085",
+      "base_model:Qwen/Qwen3-0.6B",
+      "base_model:finetune:Qwen/Qwen3-0.6B",
+      "license:cc-by-nc-4.0",
+      "region:eu"
+    ]
+  },
+  {
+    "repo_id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-NVFP4",
+    "stratum": "trust_remote_code_py",
+    "downloads": 715728,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "nemotron_h",
+      "text-generation",
+      "nvidia",
+      "pytorch",
+      "conversational",
+      "custom_code",
+      "en",
+      "es",
+      "fr",
+      "de",
+      "ja",
+      "it",
+      "dataset:nvidia/Nemotron-Pretraining-Code-v1"
+    ]
+  },
+  {
+    "repo_id": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "stratum": "trust_remote_code_py",
+    "downloads": 708568,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "deepseek_v41",
+      "text-generation",
+      "image-text-to-text",
+      "conversational",
+      "license:mit",
+      "eval-results",
+      "endpoints_compatible",
+      "8-bit",
+      "fp8",
+      "deploy:azure",
+      "deploy:sagemaker",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "bkai-foundation-models/vietnamese-bi-encoder",
+    "stratum": "trust_remote_code_py",
+    "downloads": 702591,
+    "tags": [
+      "generic",
+      "pytorch",
+      "safetensors",
+      "roberta",
+      "feature-extraction",
+      "sentence-transformers",
+      "sentence-similarity",
+      "transformers",
+      "vi",
+      "arxiv:2403.01616",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen2.5-Math-PRM-7B",
+    "stratum": "trust_remote_code_py",
+    "downloads": 683055,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen2",
+      "feature-extraction",
+      "reward model",
+      "text-classification",
+      "custom_code",
+      "en",
+      "zh",
+      "arxiv:2412.06559",
+      "arxiv:2501.07301",
+      "base_model:Qwen/Qwen2.5-Math-7B-Instruct",
+      "base_model:finetune:Qwen/Qwen2.5-Math-7B-Instruct",
+      "license:other",
+      "text-embeddings-inference"
+    ]
+  },
+  {
+    "repo_id": "ATH-MaaS/OvisOCR3",
+    "stratum": "trust_remote_code_py",
+    "downloads": 675165,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3_5",
+      "image-text-to-text",
+      "ocr",
+      "document-parsing",
+      "multimodal",
+      "markdown",
+      "tables",
+      "formulas",
+      "key-information-extraction",
+      "figure-captioning",
+      "vllm",
+      "conversational",
+      "arxiv:2610.33066"
+    ]
+  },
+  {
+    "repo_id": "conservationxlabs/miewid-msv3",
+    "stratum": "trust_remote_code_py",
+    "downloads": 657139,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "miewid",
+      "feature-extraction",
+      "custom_code",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "cyankiwi/MiniCPM-SALA-AWQ-8bit",
+    "stratum": "trust_remote_code_py",
+    "downloads": 639436,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "minicpm_sala",
+      "text-generation",
+      "conversational",
+      "custom_code",
+      "zh",
+      "en",
+      "arxiv:2509.24663",
+      "arxiv:2601.22156",
+      "base_model:openbmb/MiniCPM-SALA",
+      "base_model:quantized:openbmb/MiniCPM-SALA",
+      "license:apache-2.0",
+      "compressed-tensors",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "DeepBeepMeep/Wan2.2",
+    "stratum": "trust_remote_code_py",
+    "downloads": 623916,
+    "tags": [
+      "diffusers",
+      "safetensors",
+      "diffusion-single-file",
+      "base_model:Wan-AI/Wan2.2-T2V-A14B",
+      "base_model:finetune:Wan-AI/Wan2.2-T2V-A14B",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+    "stratum": "trust_remote_code_py",
+    "downloads": 623234,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "nemotron_h",
+      "text-generation",
+      "nvidia",
+      "pytorch",
+      "nemotron-3",
+      "latent-moe",
+      "mtp",
+      "conversational",
+      "custom_code",
+      "en",
+      "fr",
+      "es",
+      "it"
+    ]
+  },
+  {
+    "repo_id": "tencent/HunyuanOCR",
+    "stratum": "trust_remote_code_py",
+    "downloads": 606752,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "hunyuan_vl",
+      "image-text-to-text",
+      "ocr",
+      "vision-language-model",
+      "document-parsing",
+      "text-spotting",
+      "information-extraction",
+      "text-image-translation",
+      "conversational",
+      "multilingual",
+      "en",
+      "zh",
+      "arxiv:2607.04884"
+    ]
+  },
+  {
+    "repo_id": "sentence-transformers/all-roberta-large-v1",
+    "stratum": "trust_remote_code_py",
+    "downloads": 603716,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "roberta",
+      "fill-mask",
+      "feature-extraction",
+      "sentence-similarity",
+      "transformers",
+      "en",
+      "arxiv:1904.06472",
+      "arxiv:2102.07033",
+      "arxiv:2104.08727",
+      "arxiv:1704.05179"
+    ]
+  },
+  {
+    "repo_id": "baidu/Unlimited-OCR-2",
+    "stratum": "trust_remote_code_py",
+    "downloads": 579211,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "unlimited-ocr",
+      "feature-extraction",
+      "baidu",
+      "vision-language",
+      "ocr",
+      "custom_code",
+      "image-text-to-text",
+      "multilingual",
+      "arxiv:2610.39308",
+      "arxiv:2606.23050",
+      "license:mit",
+      "eval-results",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+    "stratum": "trust_remote_code_py",
+    "downloads": 564761,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "nemotron_h",
+      "text-generation",
+      "nvidia",
+      "pytorch",
+      "nemotron-3",
+      "latent-moe",
+      "mtp",
+      "conversational",
+      "en",
+      "fr",
+      "es",
+      "it",
+      "de"
+    ]
+  },
+  {
+    "repo_id": "sentence-transformers/all-distilroberta-v1",
+    "stratum": "trust_remote_code_py",
+    "downloads": 563809,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "rust",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "roberta",
+      "fill-mask",
+      "feature-extraction",
+      "sentence-similarity",
+      "transformers",
+      "en",
+      "dataset:s2orc",
+      "dataset:flax-sentence-embeddings/stackexchange_xml",
+      "dataset:ms_marco"
+    ]
+  },
+  {
+    "repo_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "stratum": "trust_remote_code_py",
+    "downloads": 559637,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "deepseek_v41",
+      "text-generation",
+      "image-text-to-text",
+      "conversational",
+      "license:mit",
+      "eval-results",
+      "endpoints_compatible",
+      "8-bit",
+      "fp8",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4",
+    "stratum": "trust_remote_code_py",
+    "downloads": 558808,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "nemotron_h",
+      "text-generation",
+      "nvidia",
+      "pytorch",
+      "nemotron-3",
+      "latent-moe",
+      "mtp",
+      "conversational",
+      "custom_code",
+      "en",
+      "fr",
+      "es",
+      "it"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3-Coder-Next-FP8",
+    "stratum": "trust_remote_code_py",
+    "downloads": 541483,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3_next",
+      "text-generation",
+      "conversational",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "fp8",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "sentence-transformers/msmarco-bert-base-dot-v5",
+    "stratum": "trust_remote_code_py",
+    "downloads": 538971,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "tf",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "bert",
+      "feature-extraction",
+      "sentence-similarity",
+      "transformers",
+      "en",
+      "arxiv:1908.10084",
+      "text-embeddings-inference",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "jonatasgrosman/wav2vec2-large-xlsr-53-dutch",
+    "stratum": "trust_remote_code_py",
+    "downloads": 535321,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "jax",
+      "wav2vec2",
+      "automatic-speech-recognition",
+      "audio",
+      "hf-asr-leaderboard",
+      "mozilla-foundation/common_voice_6_0",
+      "nl",
+      "robust-speech-event",
+      "speech",
+      "xlsr-fine-tuning-week",
+      "dataset:common_voice",
+      "dataset:mozilla-foundation/common_voice_6_0",
+      "doi:10.57967/hf/0203"
+    ]
+  },
+  {
+    "repo_id": "AxelPCG/splade-pt-br",
+    "stratum": "trust_remote_code_py",
+    "downloads": 525963,
+    "tags": [
+      "pytorch",
+      "safetensors",
+      "bert",
+      "information-retrieval",
+      "sparse-retrieval",
+      "splade",
+      "portuguese",
+      "pt",
+      "dataset:unicamp-dl/mmarco",
+      "dataset:unicamp-dl/mrobust",
+      "base_model:neuralmind/bert-base-portuguese-cased",
+      "base_model:finetune:neuralmind/bert-base-portuguese-cased",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "moonshotai/Kimi-K3",
+    "stratum": "trust_remote_code_py",
+    "downloads": 518423,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "kimi_k3",
+      "feature-extraction",
+      "compressed-tensors",
+      "conversational",
+      "image-text-to-text",
+      "custom_code",
+      "license:other",
+      "eval-results",
+      "8-bit",
+      "deploy:sagemaker",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "jinaai/jina-embeddings-v5-omni-small",
+    "stratum": "trust_remote_code_py",
+    "downloads": 510398,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "jina_embeddings_v5_omni",
+      "feature-extraction",
+      "embedding",
+      "qwen3",
+      "jina-embeddings-v5",
+      "sentence-transformers",
+      "multimodal",
+      "vision",
+      "audio",
+      "vllm",
+      "video",
+      "image-feature-extraction",
+      "audio-feature-extraction"
+    ]
+  },
+  {
+    "repo_id": "rapid-mlx/Ling-3.0-tiny-MLX-4bit",
+    "stratum": "trust_remote_code_py",
+    "downloads": 488768,
+    "tags": [
+      "mlx",
+      "safetensors",
+      "bailing_hybrid",
+      "ling",
+      "moe",
+      "apple-silicon",
+      "rapid-mlx",
+      "text-generation",
+      "conversational",
+      "custom_code",
+      "base_model:inclusionAI/Ling-3.0-tiny",
+      "base_model:quantized:inclusionAI/Ling-3.0-tiny",
+      "license:mit",
+      "4-bit",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+    "stratum": "trust_remote_code_py",
+    "downloads": 484098,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "nemotron_h",
+      "text-generation",
+      "nvidia",
+      "pytorch",
+      "conversational",
+      "custom_code",
+      "en",
+      "es",
+      "fr",
+      "de",
+      "ja",
+      "it",
+      "dataset:nvidia/Nemotron-Pretraining-Code-v1"
+    ]
+  },
+  {
+    "repo_id": "mesolitica/llama2-embedding-1b-8k",
+    "stratum": "trust_remote_code_py",
+    "downloads": 481702,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "llama",
+      "feature-extraction",
+      "custom_code",
+      "ms",
+      "text-embeddings-inference",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "FINAL-Bench/POCKET-Darwin-180B-GGUF",
+    "stratum": "trust_remote_code_py",
+    "downloads": 481362,
+    "tags": [
+      "gguf",
+      "llama.cpp",
+      "pocket",
+      "darwin",
+      "darwin-rsi",
+      "model-level-rsi",
+      "dgx-spark",
+      "on-device",
+      "moe",
+      "local-llm",
+      "quantized",
+      "mixture-of-experts",
+      "vidraft",
+      "reasoning",
+      "math"
+    ]
+  },
+  {
+    "repo_id": "pfnet/plamo-embedding-1b",
+    "stratum": "trust_remote_code_py",
+    "downloads": 479900,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "plamo",
+      "feature-extraction",
+      "sentence-similarity",
+      "custom_code",
+      "ja",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "NexVeridian/Qwen3-Coder-Next-8bit",
+    "stratum": "trust_remote_code_py",
+    "downloads": 455924,
+    "tags": [
+      "mlx",
+      "safetensors",
+      "qwen3_next",
+      "text-generation",
+      "conversational",
+      "base_model:Qwen/Qwen3-Coder-Next",
+      "base_model:quantized:Qwen/Qwen3-Coder-Next",
+      "license:apache-2.0",
+      "8-bit",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Marqo/marqo-fashionSigLIP",
+    "stratum": "trust_remote_code_py",
+    "downloads": 443127,
+    "tags": [
+      "open_clip",
+      "onnx",
+      "safetensors",
+      "siglip",
+      "clip",
+      "transformers",
+      "e-commerce",
+      "fashion",
+      "multimodal retrieval",
+      "transformers.js",
+      "zero-shot-image-classification",
+      "custom_code",
+      "en",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp",
+    "stratum": "trust_remote_code_py",
+    "downloads": 435191,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "llama",
+      "feature-extraction",
+      "text-embedding",
+      "embeddings",
+      "information-retrieval",
+      "beir",
+      "text-classification",
+      "language-model",
+      "text-clustering",
+      "text-semantic-similarity",
+      "text-evaluation",
+      "text-reranking",
+      "sentence-similarity"
+    ]
+  },
+  {
+    "repo_id": "tencent/Hy-MT2-1.8B-GGUF",
+    "stratum": "trust_remote_code_py",
+    "downloads": 422561,
+    "tags": [
+      "gguf",
+      "arxiv:2605.22064",
+      "base_model:tencent/Hy-MT2-1.8B",
+      "base_model:quantized:tencent/Hy-MT2-1.8B",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us",
+      "conversational"
+    ]
+  },
+  {
+    "repo_id": "LiquidAI/LFM2.5-Audio-1.5B-GGUF",
+    "stratum": "trust_remote_code_py",
+    "downloads": 422012,
+    "tags": [
+      "gguf",
+      "liquid",
+      "lfm2.5",
+      "edge",
+      "llama.cpp",
+      "audio",
+      "speech",
+      "en",
+      "base_model:LiquidAI/LFM2.5-Audio-1.5B",
+      "base_model:quantized:LiquidAI/LFM2.5-Audio-1.5B",
+      "license:other",
+      "endpoints_compatible",
+      "region:us",
+      "conversational"
+    ]
+  },
+  {
+    "repo_id": "jinaai/jina-reranker-v2-base-multilingual",
+    "stratum": "trust_remote_code_py",
+    "downloads": 421867,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "onnx",
+      "safetensors",
+      "text-classification",
+      "reranker",
+      "cross-encoder",
+      "transformers.js",
+      "sentence-transformers",
+      "text-ranking",
+      "custom_code",
+      "multilingual",
+      "license:cc-by-nc-4.0",
+      "region:eu"
+    ]
+  },
+  {
+    "repo_id": "ai-sage/GigaAM-v3",
+    "stratum": "trust_remote_code_py",
+    "downloads": 417607,
+    "tags": [
+      "pytorch",
+      "gigaam",
+      "automatic-speech-recognition",
+      "custom_code",
+      "ru",
+      "en",
+      "arxiv:2506.01192",
+      "license:mit",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "FastVideo/FastH3-Omni-Comfy",
+    "stratum": "trust_remote_code_py",
+    "downloads": 415940,
+    "tags": [
+      "diffusion-single-file",
+      "comfyui",
+      "minimax-h3",
+      "fasth3-omni",
+      "reference-to-video",
+      "base_model:FastVideo/FastVideo-FastH3-Omni-8-Step-V1",
+      "base_model:finetune:FastVideo/FastVideo-FastH3-Omni-8-Step-V1",
+      "license:other",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct",
+    "stratum": "trust_remote_code_py",
+    "downloads": 412607,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "exaone",
+      "text-generation",
+      "lg-ai",
+      "exaone-3.5",
+      "conversational",
+      "custom_code",
+      "en",
+      "ko",
+      "arxiv:2412.04862",
+      "license:other",
+      "eval-results",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Viggle/Viggle-Remake",
+    "stratum": "trust_remote_code_py",
+    "downloads": 408194,
+    "tags": [
+      "minimax-h3",
+      "gguf",
+      "video-editing",
+      "character-replacement",
+      "video-to-video",
+      "lora",
+      "base_model:MiniMaxAI/MiniMax-H3",
+      "base_model:adapter:MiniMaxAI/MiniMax-H3",
+      "license:other",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "airesearch/wav2vec2-large-xlsr-53-th",
+    "stratum": "trust_remote_code_py",
+    "downloads": 407248,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "wav2vec2",
+      "automatic-speech-recognition",
+      "audio",
+      "hf-asr-leaderboard",
+      "robust-speech-event",
+      "speech",
+      "xlsr-fine-tuning",
+      "th",
+      "dataset:common_voice",
+      "doi:10.57967/hf/0404",
+      "license:cc-by-sa-4.0",
+      "model-index",
+      "endpoints_compatible"
+    ]
+  },
+  {
+    "repo_id": "monologg/kobert",
+    "stratum": "trust_remote_code_py",
+    "downloads": 384912,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "jax",
+      "safetensors",
+      "bert",
+      "feature-extraction",
+      "ko",
+      "license:apache-2.0",
+      "region:us",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "prem-research/DeepSeek-V4-Flash-0731-abliterated",
+    "stratum": "trust_remote_code_py",
+    "downloads": 377586,
+    "tags": [
+      "safetensors",
+      "deepseek_v4",
+      "abliteration",
+      "uncensored",
+      "deepseek",
+      "moe",
+      "fp8",
+      "fp4",
+      "text-generation",
+      "dataset:Bahushruth/abliteration-harmful-enriched",
+      "dataset:mlabonne/harmful_behaviors",
+      "dataset:mlabonne/harmless_alpaca",
+      "dataset:HuggingFaceH4/no_robots",
+      "base_model:deepseek-ai/DeepSeek-V4-Flash-0731",
+      "base_model:quantized:deepseek-ai/DeepSeek-V4-Flash-0731"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3-Coder-Next",
+    "stratum": "trust_remote_code_py",
+    "downloads": 366218,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3_next",
+      "text-generation",
+      "conversational",
+      "license:apache-2.0",
+      "eval-results",
+      "endpoints_compatible",
+      "deploy:sagemaker",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "deepseek-ai/DeepSeek-V3.1",
+    "stratum": "trust_remote_code_py",
+    "downloads": 366174,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "deepseek_v3",
+      "text-generation",
+      "conversational",
+      "custom_code",
+      "arxiv:2412.19437",
+      "base_model:deepseek-ai/DeepSeek-V3.1-Base",
+      "base_model:quantized:deepseek-ai/DeepSeek-V3.1-Base",
+      "license:mit",
+      "eval-results",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "fp8",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "MiniMaxAI/MiniMax-M3",
+    "stratum": "trust_remote_code_py",
+    "downloads": 364407,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "minimax_m3_vl",
+      "image-text-to-text",
+      "multimodal",
+      "moe",
+      "agent",
+      "coding",
+      "video",
+      "conversational",
+      "custom_code",
+      "arxiv:2606.13392",
+      "license:other",
+      "eval-results",
+      "endpoints_compatible"
+    ]
+  },
+  {
+    "repo_id": "Abiray/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-IQ2_XXS-GGUF",
+    "stratum": "trust_remote_code_py",
+    "downloads": 360372,
+    "tags": [
+      "gguf",
+      "deepseek-v4.1",
+      "abliterated",
+      "uncensored",
+      "gsq",
+      "rco",
+      "strata",
+      "llama.cpp",
+      "text-generation",
+      "conversational",
+      "base_model:ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+      "base_model:quantized:ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+      "license:mit",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Abiray/MiniMax-H3-Image-GGUF",
+    "stratum": "trust_remote_code_py",
+    "downloads": 358617,
+    "tags": [
+      "minimax-h3",
+      "gguf",
+      "text-to-image",
+      "image-to-image",
+      "image-editing",
+      "minimax",
+      "minimax-h3-image",
+      "comfyui",
+      "dit",
+      "quantized",
+      "en",
+      "base_model:MiniMaxAI/MiniMax-H3-Image",
+      "base_model:quantized:MiniMaxAI/MiniMax-H3-Image",
+      "license:other",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "nvidia/Cosmos-Embed1-224p",
+    "stratum": "trust_remote_code_py",
+    "downloads": 356964,
+    "tags": [
+      "cosmos",
+      "safetensors",
+      "cosmos-embed1",
+      "nvidia",
+      "nemo",
+      "custom_code",
+      "arxiv:2301.12597",
+      "license:other",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "nvidia/llama-nemotron-embed-1b-v2",
+    "stratum": "trust_remote_code_py",
+    "downloads": 351795,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "safetensors",
+      "llama_bidirec",
+      "feature-extraction",
+      "text",
+      "text-embeddings",
+      "retrieval",
+      "semantic-search",
+      "transformers",
+      "custom_code",
+      "multilingual",
+      "arxiv:2407.15831",
+      "license:other",
+      "text-embeddings-inference"
+    ]
+  },
+  {
+    "repo_id": "Kujira/Underdog-Saluki-27B-1.0-MTP-GGUF",
+    "stratum": "trust_remote_code_py",
+    "downloads": 347006,
+    "tags": [
+      "gguf",
+      "llama.cpp",
+      "2-bit",
+      "mtp",
+      "speculative-decoding",
+      "tool-calling",
+      "agents",
+      "qwen3.8",
+      "text-generation",
+      "en",
+      "base_model:ConwayResearch/Underdog-Saluki-27B-1.0",
+      "base_model:quantized:ConwayResearch/Underdog-Saluki-27B-1.0",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "tencent/Hunyuan3D-2",
+    "stratum": "trust_remote_code_py",
+    "downloads": 339755,
+    "tags": [
+      "hunyuan3d-2",
+      "diffusers",
+      "safetensors",
+      "image-to-3d",
+      "text-to-3d",
+      "en",
+      "zh",
+      "arxiv:2501.12202",
+      "arxiv:2411.02293",
+      "license:other",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "shalev396/calorie-lens",
+    "stratum": "trust_remote_code_py",
+    "downloads": 338427,
+    "tags": [
+      "safetensors",
+      "ml-lab",
+      "pytorch",
+      "food",
+      "nutrition",
+      "calorie-estimation",
+      "portion-estimation",
+      "multi-label",
+      "image-classification",
+      "dataset:shalev396/calorie-lens-data",
+      "license:mit",
+      "model-index",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "zai-org/chatglm2-6b",
+    "stratum": "trust_remote_code_py",
+    "downloads": 337679,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "chatglm",
+      "glm",
+      "thudm",
+      "custom_code",
+      "zh",
+      "en",
+      "arxiv:2103.10360",
+      "arxiv:2210.02414",
+      "arxiv:1911.02150",
+      "arxiv:2406.12793",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "mpoyraz/wav2vec2-xls-r-300m-cv7-turkish",
+    "stratum": "trust_remote_code_py",
+    "downloads": 330332,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "wav2vec2",
+      "automatic-speech-recognition",
+      "hf-asr-leaderboard",
+      "mozilla-foundation/common_voice_7_0",
+      "robust-speech-event",
+      "tr",
+      "dataset:mozilla-foundation/common_voice_7_0",
+      "license:cc-by-4.0",
+      "model-index",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "moonshotai/Kimi-K2.7-Code",
+    "stratum": "trust_remote_code_py",
+    "downloads": 329653,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "kimi_k25",
+      "feature-extraction",
+      "compressed-tensors",
+      "image-text-to-text",
+      "conversational",
+      "custom_code",
+      "license:other",
+      "eval-results",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "microsoft/Phi-3-mini-4k-instruct",
+    "stratum": "trust_remote_code_py",
+    "downloads": 325125,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "phi3",
+      "text-generation",
+      "nlp",
+      "code",
+      "conversational",
+      "custom_code",
+      "en",
+      "fr",
+      "license:mit",
+      "eval-results",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "deploy:sagemaker"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3-VL-Embedding-2B",
+    "stratum": "trust_remote_code_py",
+    "downloads": 316181,
+    "tags": [
+      "sentence-transformers",
+      "safetensors",
+      "qwen3_vl",
+      "image-text-to-text",
+      "transformers",
+      "multimodal embedding",
+      "qwen",
+      "embedding",
+      "sentence-similarity",
+      "arxiv:2601.04720",
+      "base_model:Qwen/Qwen3-VL-2B-Instruct",
+      "base_model:finetune:Qwen/Qwen3-VL-2B-Instruct",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3-VL-Reranker-2B",
+    "stratum": "trust_remote_code_py",
+    "downloads": 313365,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3_vl",
+      "image-text-to-text",
+      "sentence-transformers",
+      "multimodal rerank",
+      "text rerank",
+      "text-ranking",
+      "arxiv:2601.04720",
+      "base_model:Qwen/Qwen3-VL-2B-Instruct",
+      "base_model:finetune:Qwen/Qwen3-VL-2B-Instruct",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "nvidia/Kimi-K2-Thinking-NVFP4",
+    "stratum": "trust_remote_code_py",
+    "downloads": 313182,
+    "tags": [
+      "Model Optimizer",
+      "safetensors",
+      "deepseek_v3",
+      "nvidia",
+      "ModelOpt",
+      "Kimi-K2",
+      "quantized",
+      "FP4",
+      "fp4",
+      "text-generation",
+      "conversational",
+      "custom_code",
+      "base_model:moonshotai/Kimi-K2-Thinking",
+      "base_model:quantized:moonshotai/Kimi-K2-Thinking",
+      "license:other"
+    ]
+  },
+  {
+    "repo_id": "mattmdjaga/segformer_b2_clothes",
+    "stratum": "trust_remote_code_py",
+    "downloads": 300879,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "onnx",
+      "safetensors",
+      "segformer",
+      "vision",
+      "image-segmentation",
+      "dataset:mattmdjaga/human_parsing_dataset",
+      "arxiv:2105.15203",
+      "license:other",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "microsoft/Phi-4-mini-instruct",
+    "stratum": "trust_remote_code_py",
+    "downloads": 298860,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "phi3",
+      "text-generation",
+      "nlp",
+      "code",
+      "conversational",
+      "custom_code",
+      "multilingual",
+      "ar",
+      "zh",
+      "cs",
+      "da",
+      "nl",
+      "en"
+    ]
+  },
+  {
+    "repo_id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+    "stratum": "trust_remote_code_py",
+    "downloads": 298656,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "nemotron_h",
+      "text-generation",
+      "nvidia",
+      "pytorch",
+      "conversational",
+      "custom_code",
+      "en",
+      "dataset:nvidia/Nemotron-CC-v2",
+      "dataset:nvidia/Nemotron-Post-Training-Dataset-v2",
+      "dataset:nvidia/Nemotron-Science-v1",
+      "dataset:nvidia/Nemotron-Instruction-Following-Chat-v1",
+      "dataset:nvidia/Nemotron-Agentic-v1",
+      "dataset:nvidia/Nemotron-Competitive-Programming-v1"
+    ]
+  },
+  {
+    "repo_id": "ibm-granite/granite-4.2-8b-GGUF",
+    "stratum": "trust_remote_code_py",
+    "downloads": 298072,
+    "tags": [
+      "llama.cpp",
+      "gguf",
+      "language",
+      "granite-4.2",
+      "base_model:ibm-granite/granite-4.2-8b",
+      "base_model:quantized:ibm-granite/granite-4.2-8b",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us",
+      "conversational"
+    ]
+  },
+  {
+    "repo_id": "sentence-transformers/multi-qa-MiniLM-L6-dot-v1",
+    "stratum": "trust_remote_code_py",
+    "downloads": 297461,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "tf",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "bert",
+      "feature-extraction",
+      "sentence-similarity",
+      "transformers",
+      "en",
+      "text-embeddings-inference",
+      "endpoints_compatible",
+      "region:us",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "nvidia/NVIDIA-Nemotron-Nano-9B-v2",
+    "stratum": "trust_remote_code_py",
+    "downloads": 288421,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "nemotron_h",
+      "text-generation",
+      "nvidia",
+      "pytorch",
+      "conversational",
+      "custom_code",
+      "en",
+      "es",
+      "fr",
+      "de",
+      "it",
+      "ja",
+      "dataset:nvidia/Nemotron-Post-Training-Dataset-v1"
+    ]
+  },
+  {
+    "repo_id": "indonesian-nlp/wav2vec2-indonesian-javanese-sundanese",
+    "stratum": "trust_remote_code_py",
+    "downloads": 287626,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "wav2vec2",
+      "automatic-speech-recognition",
+      "audio",
+      "hf-asr-leaderboard",
+      "id",
+      "jv",
+      "robust-speech-event",
+      "speech",
+      "su",
+      "sun",
+      "dataset:mozilla-foundation/common_voice_7_0",
+      "dataset:openslr",
+      "dataset:magic_data"
+    ]
+  },
+  {
+    "repo_id": "microsoft/Phi-3.5-vision-instruct",
+    "stratum": "trust_remote_code_py",
+    "downloads": 283773,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "phi3_v",
+      "text-generation",
+      "nlp",
+      "code",
+      "vision",
+      "image-text-to-text",
+      "conversational",
+      "custom_code",
+      "multilingual",
+      "arxiv:2404.14219",
+      "license:mit",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "ibm-granite/granite-4.2-3b-GGUF",
+    "stratum": "trust_remote_code_py",
+    "downloads": 282585,
+    "tags": [
+      "transformers",
+      "gguf",
+      "language",
+      "granite-4.2",
+      "base_model:ibm-granite/granite-4.2-3b",
+      "base_model:quantized:ibm-granite/granite-4.2-3b",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us",
+      "conversational"
+    ]
+  },
+  {
+    "repo_id": "katuni4ka/tiny-random-phi3",
+    "stratum": "trust_remote_code_py",
+    "downloads": 280501,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "phi3",
+      "text-generation",
+      "conversational",
+      "custom_code",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "microsoft/Florence-2-large",
+    "stratum": "trust_remote_code_py",
+    "downloads": 275497,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "safetensors",
+      "florence2",
+      "image-text-to-text",
+      "vision",
+      "custom_code",
+      "arxiv:2311.06242",
+      "license:mit",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-NEO-MAX-MTP-GGUF",
+    "stratum": "trust_remote_code_py",
+    "downloads": 274492,
+    "tags": [
+      "gguf",
+      "unsloth",
+      "fine tune",
+      "heretic",
+      "uncensored",
+      "abliterated",
+      "ara",
+      "MTP GGUF Quants",
+      "Regular GGUF Quants",
+      "qwen3.6",
+      "multi-stage tuned",
+      "thinking",
+      "reasoning",
+      "all use cases",
+      "coder"
+    ]
+  },
+  {
+    "repo_id": "facebook/mms-1b-all",
+    "stratum": "trust_remote_code_py",
+    "downloads": 270383,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "safetensors",
+      "wav2vec2",
+      "automatic-speech-recognition",
+      "mms",
+      "ab",
+      "af",
+      "ak",
+      "am",
+      "ar",
+      "as",
+      "av",
+      "ay",
+      "az"
+    ]
+  },
+  {
+    "repo_id": "tokenaii/Replica-Harf-EG",
+    "stratum": "trust_remote_code_py",
+    "downloads": 269628,
+    "tags": [
+      "omnivoice",
+      "safetensors",
+      "arabic",
+      "egyptian",
+      "egyptian-arabic",
+      "replica",
+      "tokenai",
+      "tts",
+      "text-to-speech",
+      "voice-cloning",
+      "voice-design",
+      "arz",
+      "code-switching",
+      "multilingual",
+      "non-autoregressive"
+    ]
+  },
+  {
+    "repo_id": "madebyollin/texture-fix-vae-for-qwen-image-2.1",
+    "stratum": "trust_remote_code_py",
+    "downloads": 264899,
+    "tags": [
+      "diffusers",
+      "safetensors",
+      "vae",
+      "qwen-image",
+      "arxiv:2410.10733",
+      "base_model:Qwen/Qwen-Image-2.1",
+      "base_model:finetune:Qwen/Qwen-Image-2.1",
+      "license:other",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "moonshotai/Kimi-K2.5",
+    "stratum": "trust_remote_code_py",
+    "downloads": 263721,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "kimi_k25",
+      "feature-extraction",
+      "compressed-tensors",
+      "image-text-to-text",
+      "conversational",
+      "custom_code",
+      "arxiv:2602.02276",
+      "license:other",
+      "eval-results",
+      "deploy:sagemaker",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "ibm-granite/granite-4.2-30b-GGUF",
+    "stratum": "trust_remote_code_py",
+    "downloads": 259670,
+    "tags": [
+      "llama.cpp",
+      "gguf",
+      "language",
+      "granite-4.2",
+      "base_model:ibm-granite/granite-4.2-30b",
+      "base_model:quantized:ibm-granite/granite-4.2-30b",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us",
+      "conversational"
+    ]
+  },
+  {
+    "repo_id": "1-800-BAD-CODE/xlm-roberta_punctuation_fullstop_truecase",
+    "stratum": "trust_remote_code_py",
+    "downloads": 257233,
+    "tags": [
+      "generic",
+      "onnx",
+      "nemo",
+      "text2text-generation",
+      "punctuation",
+      "sentence-boundary-detection",
+      "truecasing",
+      "true-casing",
+      "af",
+      "am",
+      "ar",
+      "bg",
+      "bn",
+      "de",
+      "el"
+    ]
+  },
+  {
+    "repo_id": "jinaai/jina-clip-v1",
+    "stratum": "trust_remote_code_py",
+    "downloads": 252059,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "onnx",
+      "safetensors",
+      "jina_clip",
+      "feature-extraction",
+      "sentence-similarity",
+      "mteb",
+      "clip",
+      "vision",
+      "transformers.js",
+      "sentence-transformers",
+      "custom_code",
+      "en",
+      "arxiv:2405.20204"
+    ]
+  },
+  {
+    "repo_id": "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano",
+    "stratum": "trust_remote_code_py",
+    "downloads": 251565,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "moss-audio-tokenizer",
+      "feature-extraction",
+      "audio",
+      "audio-tokenizer",
+      "neural-codec",
+      "moss-tts-family",
+      "MOSS Audio Tokenizer Nano",
+      "speech-tokenizer",
+      "trust-remote-code",
+      "custom_code",
+      "arxiv:2602.10934",
+      "arxiv:2603.18090",
+      "license:apache-2.0"
+    ]
+  },
+  {
+    "repo_id": "deepseek-ai/DeepSeek-V4-Pro",
+    "stratum": "trust_remote_code_py",
+    "downloads": 251524,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "deepseek_v4",
+      "text-generation",
+      "arxiv:2606.19348",
+      "license:mit",
+      "eval-results",
+      "endpoints_compatible",
+      "8-bit",
+      "fp8",
+      "deploy:sagemaker",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "mlx-community/olmOCR-2-7B-1025-mlx-8bit",
+    "stratum": "trust_remote_code_py",
+    "downloads": 245654,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen2_5_vl",
+      "image-text-to-text",
+      "mlx",
+      "conversational",
+      "en",
+      "base_model:Qwen/Qwen2.5-VL-7B-Instruct",
+      "base_model:quantized:Qwen/Qwen2.5-VL-7B-Instruct",
+      "license:apache-2.0",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "8-bit",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "OpenGVLab/InternVL2_5-4B-MPO",
+    "stratum": "trust_remote_code_py",
+    "downloads": 245146,
+    "tags": [
+      "transformers",
+      "tensorboard",
+      "safetensors",
+      "internvl_chat",
+      "feature-extraction",
+      "internvl",
+      "custom_code",
+      "image-text-to-text",
+      "conversational",
+      "multilingual",
+      "dataset:OpenGVLab/MMPR-v1.1",
+      "arxiv:2312.14238",
+      "arxiv:2404.16821",
+      "arxiv:2412.05271",
+      "arxiv:2411.10442"
+    ]
+  },
+  {
+    "repo_id": "nvidia/Llama-3.1-Nemotron-Nano-VL-8B-V1",
+    "stratum": "trust_remote_code_py",
+    "downloads": 244611,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "nvidia",
+      "VLM",
+      "llama3.1",
+      "image-text-to-text",
+      "license:other",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "chriamue/bird-species-classifier",
+    "stratum": "trust_remote_code_py",
+    "downloads": 242900,
+    "tags": [
+      "transformers",
+      "onnx",
+      "safetensors",
+      "efficientnet",
+      "image-classification",
+      "biology",
+      "vision",
+      "en",
+      "dataset:chriamue/bird-species-dataset",
+      "license:mit",
+      "model-index",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "MongoDB/voyage-4-nano",
+    "stratum": "trust_remote_code_py",
+    "downloads": 242139,
+    "tags": [
+      "sentence-transformers",
+      "safetensors",
+      "qwen3",
+      "text-generation",
+      "transformers",
+      "feature-extraction",
+      "custom_code",
+      "multilingual",
+      "license:apache-2.0",
+      "text-embeddings-inference",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "HAL-X-AI/THX-02",
+    "stratum": "trust_remote_code_py",
+    "downloads": 241098,
+    "tags": [
+      "thx02",
+      "safetensors",
+      "decision-model",
+      "classification",
+      "routing",
+      "multimodal",
+      "thinking",
+      "calibrated-probabilities",
+      "zero-shot-classification",
+      "en",
+      "az",
+      "zh",
+      "kk",
+      "uz",
+      "ky"
+    ]
+  },
+  {
+    "repo_id": "argmaxinc/whisperkit-coreml",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 107264954,
+    "tags": [
+      "whisperkit",
+      "coreml",
+      "whisper",
+      "asr",
+      "quantized",
+      "automatic-speech-recognition",
+      "license:mit",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 52221388,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "jax",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "bert",
+      "text-classification",
+      "transformers",
+      "text-ranking",
+      "en",
+      "dataset:sentence-transformers/msmarco",
+      "base_model:cross-encoder/ms-marco-MiniLM-L12-v2",
+      "base_model:quantized:cross-encoder/ms-marco-MiniLM-L12-v2",
+      "license:apache-2.0"
+    ]
+  },
+  {
+    "repo_id": "BAAI/bge-small-en-v1.5",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 42048217,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "onnx",
+      "safetensors",
+      "bert",
+      "feature-extraction",
+      "sentence-similarity",
+      "transformers",
+      "mteb",
+      "en",
+      "arxiv:2401.03462",
+      "arxiv:2312.15503",
+      "arxiv:2311.13534",
+      "arxiv:2310.07554",
+      "arxiv:2309.07597"
+    ]
+  },
+  {
+    "repo_id": "BAAI/bge-m3",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 37580814,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "onnx",
+      "xlm-roberta",
+      "feature-extraction",
+      "sentence-similarity",
+      "arxiv:2402.03216",
+      "arxiv:2004.04906",
+      "arxiv:2106.14807",
+      "arxiv:2107.05720",
+      "arxiv:2004.12832",
+      "license:mit",
+      "eval-results",
+      "text-embeddings-inference",
+      "endpoints_compatible"
+    ]
+  },
+  {
+    "repo_id": "google-bert/bert-base-uncased",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 32420306,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "rust",
+      "coreml",
+      "onnx",
+      "safetensors",
+      "bert",
+      "fill-mask",
+      "exbert",
+      "en",
+      "dataset:bookcorpus",
+      "dataset:wikipedia",
+      "arxiv:1810.04805"
+    ]
+  },
+  {
+    "repo_id": "openai-community/gpt2",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 30356318,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "tflite",
+      "rust",
+      "onnx",
+      "safetensors",
+      "gpt2",
+      "text-generation",
+      "exbert",
+      "en",
+      "doi:10.57967/hf/0039",
+      "license:mit",
+      "text-generation-inference"
+    ]
+  },
+  {
+    "repo_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 24410830,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "tf",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "bert",
+      "feature-extraction",
+      "sentence-similarity",
+      "transformers",
+      "multilingual",
+      "ar",
+      "bg",
+      "ca",
+      "cs"
+    ]
+  },
+  {
+    "repo_id": "openai/clip-vit-base-patch32",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 16470351,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "clip",
+      "zero-shot-image-classification",
+      "vision",
+      "arxiv:2103.00020",
+      "arxiv:1908.04913",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "google-t5/t5-small",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 15979832,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "rust",
+      "onnx",
+      "safetensors",
+      "t5",
+      "text2text-generation",
+      "summarization",
+      "translation",
+      "en",
+      "fr",
+      "ro",
+      "de"
+    ]
+  },
+  {
+    "repo_id": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 15588159,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "jax",
+      "wav2vec2",
+      "automatic-speech-recognition",
+      "audio",
+      "speech",
+      "xlsr-fine-tuning-week",
+      "ja",
+      "dataset:common_voice",
+      "doi:10.57967/hf/3568",
+      "license:apache-2.0",
+      "model-index",
+      "endpoints_compatible",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "BAAI/bge-large-en-v1.5",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 15466321,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "onnx",
+      "safetensors",
+      "bert",
+      "feature-extraction",
+      "sentence-similarity",
+      "transformers",
+      "mteb",
+      "en",
+      "arxiv:2401.03462",
+      "arxiv:2312.15503",
+      "arxiv:2311.13534",
+      "arxiv:2310.07554",
+      "arxiv:2309.07597"
+    ]
+  },
+  {
+    "repo_id": "hexgrad/Kokoro-82M",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 13914556,
+    "tags": [
+      "text-to-speech",
+      "en",
+      "arxiv:2306.07691",
+      "arxiv:2203.02395",
+      "base_model:yl4579/StyleTTS2-LJSpeech",
+      "base_model:finetune:yl4579/StyleTTS2-LJSpeech",
+      "doi:10.57967/hf/4329",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "google/vit-base-patch16-224",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 12152187,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "safetensors",
+      "vit",
+      "image-classification",
+      "vision",
+      "dataset:imagenet-1k",
+      "dataset:imagenet-21k",
+      "arxiv:2010.11929",
+      "arxiv:2006.03677",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "intfloat/multilingual-e5-small",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 9914667,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "bert",
+      "mteb",
+      "Sentence Transformers",
+      "sentence-similarity",
+      "multilingual",
+      "af",
+      "am",
+      "ar",
+      "as",
+      "az"
+    ]
+  },
+  {
+    "repo_id": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 9301073,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "tf",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "xlm-roberta",
+      "feature-extraction",
+      "sentence-similarity",
+      "transformers",
+      "text-embeddings-inference",
+      "multilingual",
+      "ar",
+      "bg",
+      "ca"
+    ]
+  },
+  {
+    "repo_id": "BAAI/bge-base-en-v1.5",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 8589656,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "onnx",
+      "safetensors",
+      "bert",
+      "feature-extraction",
+      "sentence-similarity",
+      "transformers",
+      "mteb",
+      "en",
+      "arxiv:2401.03462",
+      "arxiv:2312.15503",
+      "arxiv:2311.13534",
+      "arxiv:2310.07554",
+      "arxiv:2309.07597"
+    ]
+  },
+  {
+    "repo_id": "facebook/contriever",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 8275716,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "bert",
+      "arxiv:2112.09118",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "openai/clip-vit-large-patch14",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 8246085,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "safetensors",
+      "clip",
+      "zero-shot-image-classification",
+      "vision",
+      "arxiv:2103.00020",
+      "arxiv:1908.04913",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "laion/clap-htsat-fused",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 8062551,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "safetensors",
+      "clap",
+      "feature-extraction",
+      "zero-shot audio classification",
+      "zero-shot audio retrieval",
+      "audio-classification",
+      "en",
+      "arxiv:2211.06687",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "intfloat/multilingual-e5-large",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 7779339,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "xlm-roberta",
+      "mteb",
+      "Sentence Transformers",
+      "sentence-similarity",
+      "feature-extraction",
+      "multilingual",
+      "af",
+      "am",
+      "ar",
+      "as"
+    ]
+  },
+  {
+    "repo_id": "Bingsu/adetailer",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 7730048,
+    "tags": [
+      "ultralytics",
+      "pytorch",
+      "dataset:wider_face",
+      "dataset:skytnt/anime-segmentation",
+      "doi:10.57967/hf/3633",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "FacebookAI/xlm-roberta-base",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 7584666,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "onnx",
+      "safetensors",
+      "xlm-roberta",
+      "fill-mask",
+      "exbert",
+      "multilingual",
+      "af",
+      "am",
+      "ar",
+      "as",
+      "az"
+    ]
+  },
+  {
+    "repo_id": "jesdga/Qwen3.8-Flash-Next-Basalt",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 7550773,
+    "tags": [
+      "basalt",
+      "moe",
+      "base_model:Qwen/Qwen3.8-Flash-Next",
+      "base_model:finetune:Qwen/Qwen3.8-Flash-Next",
+      "license:other",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Systran/faster-whisper-small",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 7534604,
+    "tags": [
+      "ctranslate2",
+      "audio",
+      "automatic-speech-recognition",
+      "en",
+      "zh",
+      "de",
+      "es",
+      "ru",
+      "ko",
+      "fr",
+      "ja",
+      "pt",
+      "tr",
+      "pl",
+      "ca"
+    ]
+  },
+  {
+    "repo_id": "ibm-granite/granite-embedding-small-english-r2",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 7519078,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "safetensors",
+      "modernbert",
+      "feature-extraction",
+      "granite",
+      "embeddings",
+      "transformers",
+      "mteb",
+      "en",
+      "arxiv:2508.21085",
+      "license:apache-2.0",
+      "text-embeddings-inference",
+      "endpoints_compatible",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "FacebookAI/roberta-base",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 6950441,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "rust",
+      "safetensors",
+      "roberta",
+      "fill-mask",
+      "exbert",
+      "en",
+      "dataset:bookcorpus",
+      "dataset:wikipedia",
+      "arxiv:1907.11692",
+      "arxiv:1806.02847",
+      "license:mit"
+    ]
+  },
+  {
+    "repo_id": "laion/CLIP-ViT-B-32-laion2B-s34B-b79K",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 5745768,
+    "tags": [
+      "open_clip",
+      "pytorch",
+      "safetensors",
+      "clip",
+      "zero-shot-image-classification",
+      "arxiv:1910.04867",
+      "license:mit",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "microsoft/mdeberta-v3-base",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 5586016,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "deberta-v2",
+      "deberta",
+      "deberta-v3",
+      "mdeberta",
+      "fill-mask",
+      "multilingual",
+      "en",
+      "ar",
+      "bg",
+      "de",
+      "el",
+      "es"
+    ]
+  },
+  {
+    "repo_id": "openai/whisper-base",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 5454881,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "safetensors",
+      "whisper",
+      "automatic-speech-recognition",
+      "audio",
+      "hf-asr-leaderboard",
+      "en",
+      "zh",
+      "de",
+      "es",
+      "ru",
+      "ko"
+    ]
+  },
+  {
+    "repo_id": "openai/gpt-oss-20b",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 5188235,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "gpt_oss",
+      "text-generation",
+      "vllm",
+      "conversational",
+      "arxiv:2508.10925",
+      "license:apache-2.0",
+      "eval-results",
+      "endpoints_compatible",
+      "8-bit",
+      "mxfp4",
+      "deploy:sagemaker",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "pyannote/wespeaker-voxceleb-resnet34-LM",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 5142106,
+    "tags": [
+      "pyannote-audio",
+      "pytorch",
+      "pyannote",
+      "pyannote-audio-model",
+      "wespeaker",
+      "audio",
+      "voice",
+      "speech",
+      "speaker",
+      "speaker-recognition",
+      "speaker-verification",
+      "speaker-identification",
+      "speaker-embedding",
+      "dataset:voxceleb",
+      "license:cc-by-4.0"
+    ]
+  },
+  {
+    "repo_id": "facebook/opt-125m",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 5139564,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "opt",
+      "text-generation",
+      "en",
+      "arxiv:2205.01068",
+      "arxiv:2005.14165",
+      "license:other",
+      "text-generation-inference",
+      "region:us",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "intfloat/multilingual-e5-base",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 4929955,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "xlm-roberta",
+      "mteb",
+      "Sentence Transformers",
+      "sentence-similarity",
+      "multilingual",
+      "af",
+      "am",
+      "ar",
+      "as",
+      "az"
+    ]
+  },
+  {
+    "repo_id": "thenlper/gte-small",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 4780921,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "tf",
+      "coreml",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "bert",
+      "mteb",
+      "sentence-similarity",
+      "Sentence Transformers",
+      "en",
+      "arxiv:2308.03281",
+      "license:mit",
+      "model-index"
+    ]
+  },
+  {
+    "repo_id": "stabilityai/stable-diffusion-xl-base-1.0",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 4700984,
+    "tags": [
+      "diffusers",
+      "onnx",
+      "safetensors",
+      "text-to-image",
+      "stable-diffusion",
+      "arxiv:2307.01952",
+      "arxiv:2211.01324",
+      "arxiv:2108.01073",
+      "arxiv:2112.10752",
+      "license:openrail++",
+      "endpoints_compatible",
+      "diffusers:StableDiffusionXLPipeline",
+      "deploy:sagemaker",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "coqui/XTTS-v2",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 4514839,
+    "tags": [
+      "coqui",
+      "text-to-speech",
+      "license:other",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "distilbert/distilbert-base-uncased",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 4463587,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "rust",
+      "safetensors",
+      "distilbert",
+      "fill-mask",
+      "exbert",
+      "en",
+      "dataset:bookcorpus",
+      "dataset:wikipedia",
+      "arxiv:1910.01108",
+      "license:apache-2.0",
+      "endpoints_compatible"
+    ]
+  },
+  {
+    "repo_id": "facebook/dinov2-base",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 4310800,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "safetensors",
+      "dinov2",
+      "image-feature-extraction",
+      "dino",
+      "vision",
+      "arxiv:2304.07193",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "openai/whisper-small",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 4228986,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "safetensors",
+      "whisper",
+      "automatic-speech-recognition",
+      "audio",
+      "hf-asr-leaderboard",
+      "en",
+      "zh",
+      "de",
+      "es",
+      "ru",
+      "ko"
+    ]
+  },
+  {
+    "repo_id": "FacebookAI/roberta-large",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 4170920,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "onnx",
+      "safetensors",
+      "roberta",
+      "fill-mask",
+      "exbert",
+      "en",
+      "dataset:bookcorpus",
+      "dataset:wikipedia",
+      "arxiv:1907.11692",
+      "arxiv:1806.02847",
+      "license:mit"
+    ]
+  },
+  {
+    "repo_id": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 4011314,
+    "tags": [
+      "gguf",
+      "llama-cpp",
+      "abliterated",
+      "uncensored",
+      "quantization",
+      "tensor-transplant",
+      "gsq",
+      "rco",
+      "moe",
+      "mixture-of-experts",
+      "qwen3.8",
+      "flash-next",
+      "long-context",
+      "reasoning",
+      "red-teaming"
+    ]
+  },
+  {
+    "repo_id": "FacebookAI/xlm-roberta-large",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 3895870,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "onnx",
+      "safetensors",
+      "xlm-roberta",
+      "fill-mask",
+      "exbert",
+      "multilingual",
+      "af",
+      "am",
+      "ar",
+      "as",
+      "az"
+    ]
+  },
+  {
+    "repo_id": "w11wo/indonesian-roberta-base-posp-tagger",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 3556993,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "tensorboard",
+      "safetensors",
+      "roberta",
+      "token-classification",
+      "generated_from_trainer",
+      "ind",
+      "dataset:indonlu",
+      "base_model:flax-community/indonesian-roberta-base",
+      "base_model:finetune:flax-community/indonesian-roberta-base",
+      "license:mit",
+      "model-index",
+      "endpoints_compatible"
+    ]
+  },
+  {
+    "repo_id": "facebook/bart-large-mnli",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 3519873,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "jax",
+      "rust",
+      "safetensors",
+      "bart",
+      "text-classification",
+      "zero-shot-classification",
+      "dataset:multi_nli",
+      "arxiv:1910.13461",
+      "arxiv:1909.00161",
+      "license:mit",
+      "endpoints_compatible",
+      "region:us",
+      "deploy:sagemaker"
+    ]
+  },
+  {
+    "repo_id": "Arunavaonly/Bangla-twoclass-Sentiment-Analyzer",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 3505649,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tensorboard",
+      "safetensors",
+      "xlm-roberta",
+      "text-classification",
+      "generated_from_trainer",
+      "base_model:FacebookAI/xlm-roberta-base",
+      "base_model:finetune:FacebookAI/xlm-roberta-base",
+      "license:mit",
+      "text-embeddings-inference",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 3418793,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "jax",
+      "bert",
+      "fill-mask",
+      "exbert",
+      "en",
+      "arxiv:2007.15779",
+      "license:mit",
+      "endpoints_compatible",
+      "region:us",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "ProsusAI/finbert",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 3353360,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "safetensors",
+      "bert",
+      "text-classification",
+      "financial-sentiment-analysis",
+      "sentiment-analysis",
+      "finance",
+      "en",
+      "arxiv:1908.10063",
+      "license:cc-by-nc-sa-4.0",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "google-bert/bert-base-cased",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 3338244,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "safetensors",
+      "bert",
+      "fill-mask",
+      "exbert",
+      "en",
+      "dataset:bookcorpus",
+      "dataset:wikipedia",
+      "arxiv:1810.04805",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "deploy:sagemaker"
+    ]
+  },
+  {
+    "repo_id": "dropbox-dash/faster-whisper-large-v3-turbo",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 3313895,
+    "tags": [
+      "license:mit",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "charactr/vocos-mel-24khz",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 3266589,
+    "tags": [
+      "pytorch",
+      "arxiv:2306.00814",
+      "license:mit",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "microsoft/wavlm-large",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 3213773,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "wavlm",
+      "feature-extraction",
+      "speech",
+      "en",
+      "arxiv:1912.07875",
+      "arxiv:2106.06909",
+      "arxiv:2101.00390",
+      "arxiv:2110.13900",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 3168584,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "rust",
+      "onnx",
+      "safetensors",
+      "distilbert",
+      "text-classification",
+      "en",
+      "dataset:sst2",
+      "dataset:glue",
+      "arxiv:1910.01108",
+      "doi:10.57967/hf/0181",
+      "license:apache-2.0",
+      "model-index"
+    ]
+  },
+  {
+    "repo_id": "ResembleAI/chatterbox",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 3102755,
+    "tags": [
+      "chatterbox",
+      "text-to-speech",
+      "speech",
+      "speech-generation",
+      "voice-cloning",
+      "multilingual-tts",
+      "ar",
+      "da",
+      "de",
+      "el",
+      "en",
+      "es",
+      "fi",
+      "fr",
+      "he"
+    ]
+  },
+  {
+    "repo_id": "openai/whisper-large-v3",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 3020362,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "jax",
+      "safetensors",
+      "whisper",
+      "automatic-speech-recognition",
+      "audio",
+      "hf-asr-leaderboard",
+      "en",
+      "zh",
+      "de",
+      "es",
+      "ru",
+      "ko",
+      "fr"
+    ]
+  },
+  {
+    "repo_id": "Systran/faster-whisper-base",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 2866825,
+    "tags": [
+      "ctranslate2",
+      "audio",
+      "automatic-speech-recognition",
+      "en",
+      "zh",
+      "de",
+      "es",
+      "ru",
+      "ko",
+      "fr",
+      "ja",
+      "pt",
+      "tr",
+      "pl",
+      "ca"
+    ]
+  },
+  {
+    "repo_id": "answerdotai/ModernBERT-base",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 2723118,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "onnx",
+      "safetensors",
+      "modernbert",
+      "fill-mask",
+      "masked-lm",
+      "long-context",
+      "en",
+      "arxiv:2412.13663",
+      "license:apache-2.0",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "timm/tf_efficientnetv2_s.in21k_ft_in1k",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 2699474,
+    "tags": [
+      "timm",
+      "pytorch",
+      "safetensors",
+      "image-classification",
+      "transformers",
+      "dataset:imagenet-1k",
+      "dataset:imagenet-21k",
+      "arxiv:2104.00298",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "facebook/wav2vec2-base",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 2599973,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "wav2vec2",
+      "pretraining",
+      "speech",
+      "en",
+      "dataset:librispeech_asr",
+      "arxiv:2006.11477",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "emilyalsentzer/Bio_ClinicalBERT",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 2582063,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "bert",
+      "fill-mask",
+      "en",
+      "arxiv:1904.03323",
+      "arxiv:1901.08746",
+      "license:mit",
+      "endpoints_compatible",
+      "region:us",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "laion/CLIP-ViT-L-14-laion2B-s32B-b82K",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 2524986,
+    "tags": [
+      "open_clip",
+      "pytorch",
+      "tensorboard",
+      "safetensors",
+      "clip",
+      "zero-shot-image-classification",
+      "arxiv:2110.09456",
+      "arxiv:2111.09883",
+      "arxiv:1910.04867",
+      "license:mit",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Systran/faster-whisper-medium",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 2458634,
+    "tags": [
+      "ctranslate2",
+      "audio",
+      "automatic-speech-recognition",
+      "en",
+      "zh",
+      "de",
+      "es",
+      "ru",
+      "ko",
+      "fr",
+      "ja",
+      "pt",
+      "tr",
+      "pl",
+      "ca"
+    ]
+  },
+  {
+    "repo_id": "speechbrain/spkrec-ecapa-voxceleb",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 2441222,
+    "tags": [
+      "speechbrain",
+      "embeddings",
+      "Speaker",
+      "Verification",
+      "Identification",
+      "pytorch",
+      "ECAPA",
+      "TDNN",
+      "en",
+      "dataset:voxceleb",
+      "arxiv:2106.04624",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "MahmoudAshraf/mms-300m-1130-forced-aligner",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 2408515,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "safetensors",
+      "wav2vec2",
+      "automatic-speech-recognition",
+      "mms",
+      "audio",
+      "voice",
+      "speech",
+      "forced-alignment",
+      "ab",
+      "af",
+      "ak",
+      "am",
+      "ar"
+    ]
+  },
+  {
+    "repo_id": "cross-encoder/ms-marco-MiniLM-L4-v2",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 2405528,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "jax",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "bert",
+      "text-classification",
+      "transformers",
+      "text-ranking",
+      "en",
+      "dataset:sentence-transformers/msmarco",
+      "base_model:cross-encoder/ms-marco-MiniLM-L12-v2",
+      "base_model:quantized:cross-encoder/ms-marco-MiniLM-L12-v2",
+      "license:apache-2.0"
+    ]
+  },
+  {
+    "repo_id": "audeering/wav2vec2-large-robust-24-ft-age-gender",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 2400970,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "safetensors",
+      "wav2vec2",
+      "speech",
+      "audio",
+      "audio-classification",
+      "age-recognition",
+      "gender-recognition",
+      "dataset:agender",
+      "dataset:mozillacommonvoice",
+      "dataset:timit",
+      "dataset:voxceleb2",
+      "arxiv:2306.16962",
+      "base_model:facebook/wav2vec2-large-robust"
+    ]
+  },
+  {
+    "repo_id": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 2334667,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "roberta",
+      "text-classification",
+      "en",
+      "dataset:tweet_eval",
+      "arxiv:2202.03829",
+      "license:cc-by-4.0",
+      "endpoints_compatible",
+      "region:us",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "facebook/dinov2-small",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 2319814,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "safetensors",
+      "dinov2",
+      "image-feature-extraction",
+      "dino",
+      "vision",
+      "arxiv:2304.07193",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "biohub/esm2_t33_650M_UR50D",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 2268136,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "safetensors",
+      "esm",
+      "fill-mask",
+      "license:mit",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "intfloat/e5-small-v2",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 2244006,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "tf",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "bert",
+      "mteb",
+      "Sentence Transformers",
+      "sentence-similarity",
+      "en",
+      "arxiv:2212.03533",
+      "arxiv:2104.08663",
+      "arxiv:2210.07316",
+      "license:mit"
+    ]
+  },
+  {
+    "repo_id": "openai/gpt-oss-120b",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 2205931,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "gpt_oss",
+      "text-generation",
+      "vllm",
+      "conversational",
+      "arxiv:2508.10925",
+      "license:apache-2.0",
+      "eval-results",
+      "endpoints_compatible",
+      "8-bit",
+      "mxfp4",
+      "deploy:sagemaker",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Systran/faster-whisper-tiny",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 2144825,
+    "tags": [
+      "ctranslate2",
+      "audio",
+      "automatic-speech-recognition",
+      "en",
+      "zh",
+      "de",
+      "es",
+      "ru",
+      "ko",
+      "fr",
+      "ja",
+      "pt",
+      "tr",
+      "pl",
+      "ca"
+    ]
+  },
+  {
+    "repo_id": "sentence-transformers/paraphrase-mpnet-base-v2",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 2116177,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "tf",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "mpnet",
+      "feature-extraction",
+      "sentence-similarity",
+      "transformers",
+      "text-embeddings-inference",
+      "arxiv:1908.10084",
+      "doi:10.57967/hf/2004",
+      "license:apache-2.0",
+      "endpoints_compatible"
+    ]
+  },
+  {
+    "repo_id": "google-t5/t5-base",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 2049347,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "rust",
+      "safetensors",
+      "t5",
+      "text2text-generation",
+      "summarization",
+      "translation",
+      "en",
+      "fr",
+      "ro",
+      "de",
+      "dataset:c4"
+    ]
+  },
+  {
+    "repo_id": "BAAI/bge-small-zh-v1.5",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 2019727,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "safetensors",
+      "bert",
+      "feature-extraction",
+      "zh",
+      "arxiv:2310.07554",
+      "arxiv:2309.07597",
+      "license:mit",
+      "text-embeddings-inference",
+      "endpoints_compatible",
+      "region:us",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "facebook/musicgen-medium",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1966348,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "musicgen",
+      "text-to-audio",
+      "arxiv:2306.05284",
+      "license:cc-by-nc-4.0",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "microsoft/deberta-v3-base",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1930555,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "rust",
+      "deberta-v2",
+      "deberta",
+      "deberta-v3",
+      "fill-mask",
+      "en",
+      "arxiv:2006.03654",
+      "arxiv:2111.09543",
+      "license:mit",
+      "endpoints_compatible",
+      "region:us",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "E-MIMIC/inclusively-reformulation-it5",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1910842,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "safetensors",
+      "t5",
+      "text2text-generation",
+      "license:cc-by-nc-sa-4.0",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "mixedbread-ai/mxbai-embed-large-v1",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1900567,
+    "tags": [
+      "sentence-transformers",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "gguf",
+      "bert",
+      "feature-extraction",
+      "mteb",
+      "transformers.js",
+      "transformers",
+      "en",
+      "arxiv:2309.12871",
+      "license:apache-2.0",
+      "model-index",
+      "text-embeddings-inference"
+    ]
+  },
+  {
+    "repo_id": "google-bert/bert-base-multilingual-uncased",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1885161,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "safetensors",
+      "bert",
+      "fill-mask",
+      "multilingual",
+      "af",
+      "sq",
+      "ar",
+      "an",
+      "hy",
+      "ast",
+      "az"
+    ]
+  },
+  {
+    "repo_id": "google-bert/bert-base-multilingual-cased",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1882842,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "safetensors",
+      "bert",
+      "fill-mask",
+      "multilingual",
+      "af",
+      "sq",
+      "ar",
+      "an",
+      "hy",
+      "ast",
+      "az"
+    ]
+  },
+  {
+    "repo_id": "Systran/faster-whisper-base.en",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1877934,
+    "tags": [
+      "ctranslate2",
+      "audio",
+      "automatic-speech-recognition",
+      "en",
+      "license:mit",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Systran/faster-whisper-small.en",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1867005,
+    "tags": [
+      "ctranslate2",
+      "audio",
+      "automatic-speech-recognition",
+      "en",
+      "license:mit",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "timm/resnet18.a1_in1k",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1804577,
+    "tags": [
+      "timm",
+      "pytorch",
+      "safetensors",
+      "image-classification",
+      "transformers",
+      "arxiv:2110.00476",
+      "arxiv:1512.03385",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "DeepBeepMeep/MiniMax-H3",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1790925,
+    "tags": [
+      "diffusion-single-file",
+      "onnx",
+      "gguf",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "timm/efficientvit_l2.r288_in1k",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1778234,
+    "tags": [
+      "timm",
+      "pytorch",
+      "safetensors",
+      "image-classification",
+      "transformers",
+      "dataset:imagenet-1k",
+      "arxiv:2205.14756",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "BAAI/bge-reranker-large",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1765476,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "onnx",
+      "safetensors",
+      "xlm-roberta",
+      "text-classification",
+      "mteb",
+      "feature-extraction",
+      "en",
+      "zh",
+      "arxiv:2401.03462",
+      "arxiv:2312.15503",
+      "arxiv:2311.13534",
+      "arxiv:2310.07554",
+      "arxiv:2309.07597"
+    ]
+  },
+  {
+    "repo_id": "jhgan/ko-sroberta-multitask",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1740559,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "tf",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "roberta",
+      "feature-extraction",
+      "sentence-similarity",
+      "transformers",
+      "ko",
+      "arxiv:2004.03289",
+      "text-embeddings-inference",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Systran/faster-whisper-large-v3",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1731550,
+    "tags": [
+      "ctranslate2",
+      "audio",
+      "automatic-speech-recognition",
+      "en",
+      "zh",
+      "de",
+      "es",
+      "ru",
+      "ko",
+      "fr",
+      "ja",
+      "pt",
+      "tr",
+      "pl",
+      "ca"
+    ]
+  },
+  {
+    "repo_id": "sentence-transformers/distiluse-base-multilingual-cased-v1",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1709283,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "tf",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "distilbert",
+      "feature-extraction",
+      "sentence-similarity",
+      "multilingual",
+      "ar",
+      "zh",
+      "nl",
+      "en",
+      "fr"
+    ]
+  },
+  {
+    "repo_id": "sentence-transformers/paraphrase-MiniLM-L6-v2",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1689631,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "tf",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "bert",
+      "feature-extraction",
+      "sentence-similarity",
+      "transformers",
+      "arxiv:1908.10084",
+      "license:apache-2.0",
+      "text-embeddings-inference",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "sentence-transformers/paraphrase-MiniLM-L3-v2",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1655472,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "tf",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "bert",
+      "feature-extraction",
+      "sentence-similarity",
+      "transformers",
+      "dataset:flax-sentence-embeddings/stackexchange_xml",
+      "dataset:s2orc",
+      "dataset:ms_marco",
+      "dataset:wiki_atomic_edits",
+      "dataset:snli"
+    ]
+  },
+  {
+    "repo_id": "MIT/ast-finetuned-audioset-10-10-0.4593",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1627912,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "safetensors",
+      "audio-spectrogram-transformer",
+      "audio-classification",
+      "arxiv:2104.01778",
+      "license:bsd-3-clause",
+      "endpoints_compatible",
+      "region:us",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "EleutherAI/pythia-160m",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1593054,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "safetensors",
+      "gpt_neox",
+      "text-generation",
+      "causal-lm",
+      "pythia",
+      "en",
+      "dataset:EleutherAI/pile",
+      "arxiv:2304.01373",
+      "arxiv:2101.00027",
+      "arxiv:2201.07311",
+      "license:apache-2.0",
+      "text-generation-inference",
+      "endpoints_compatible"
+    ]
+  },
+  {
+    "repo_id": "BAAI/bge-reranker-base",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1548376,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "onnx",
+      "safetensors",
+      "xlm-roberta",
+      "mteb",
+      "text-embeddings-inference",
+      "text-classification",
+      "en",
+      "zh",
+      "arxiv:2401.03462",
+      "arxiv:2312.15503",
+      "arxiv:2311.13534",
+      "arxiv:2310.07554",
+      "arxiv:2309.07597"
+    ]
+  },
+  {
+    "repo_id": "laion/CLIP-convnext_base_w-laion2B-s13B-b82K-augreg",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1538086,
+    "tags": [
+      "open_clip",
+      "tensorboard",
+      "safetensors",
+      "clip",
+      "zero-shot-image-classification",
+      "arxiv:2201.03545",
+      "arxiv:1910.04867",
+      "license:mit",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "openai/clip-vit-base-patch16",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1520721,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "jax",
+      "clip",
+      "zero-shot-image-classification",
+      "vision",
+      "arxiv:2103.00020",
+      "arxiv:1908.04913",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "facebook/wav2vec2-base-960h",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1517278,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "safetensors",
+      "wav2vec2",
+      "automatic-speech-recognition",
+      "audio",
+      "hf-asr-leaderboard",
+      "en",
+      "dataset:librispeech_asr",
+      "arxiv:2006.11477",
+      "license:apache-2.0",
+      "model-index",
+      "eval-results",
+      "endpoints_compatible"
+    ]
+  },
+  {
+    "repo_id": "StanfordAIMI/stanford-deidentifier-base",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1474788,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "bert",
+      "token-classification",
+      "sequence-tagger-model",
+      "pubmedbert",
+      "uncased",
+      "radiology",
+      "biomedical",
+      "bdf-toolbox",
+      "en",
+      "dataset:radreports",
+      "license:mit",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "timm/resnet50.a1_in1k",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1462550,
+    "tags": [
+      "timm",
+      "pytorch",
+      "safetensors",
+      "image-classification",
+      "transformers",
+      "arxiv:2110.00476",
+      "arxiv:1512.03385",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "google/owlv2-base-patch16-ensemble",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1455679,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "safetensors",
+      "owlv2",
+      "zero-shot-object-detection",
+      "vision",
+      "arxiv:2306.09683",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "distilbert/distilroberta-base",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1455421,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "rust",
+      "safetensors",
+      "roberta",
+      "fill-mask",
+      "exbert",
+      "en",
+      "dataset:openwebtext",
+      "arxiv:1910.01108",
+      "arxiv:1910.09700",
+      "license:apache-2.0",
+      "endpoints_compatible"
+    ]
+  },
+  {
+    "repo_id": "Falconsai/nsfw_image_detection",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1441276,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "safetensors",
+      "vit",
+      "image-classification",
+      "arxiv:2010.11929",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "deploy:azure",
+      "region:us",
+      "not-for-all-audiences"
+    ]
+  },
+  {
+    "repo_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1417632,
+    "tags": [
+      "diffusers",
+      "safetensors",
+      "stable-diffusion",
+      "stable-diffusion-diffusers",
+      "text-to-image",
+      "arxiv:2207.12598",
+      "arxiv:2112.10752",
+      "arxiv:2103.00020",
+      "arxiv:2205.11487",
+      "arxiv:1910.09700",
+      "license:creativeml-openrail-m",
+      "endpoints_compatible",
+      "diffusers:StableDiffusionPipeline",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "IDEA-Research/grounding-dino-base",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1388909,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "safetensors",
+      "grounding-dino",
+      "zero-shot-object-detection",
+      "vision",
+      "arxiv:2303.05499",
+      "license:apache-2.0",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "timm/vit_small_patch14_dinov2.lvd142m",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1388186,
+    "tags": [
+      "timm",
+      "pytorch",
+      "safetensors",
+      "image-feature-extraction",
+      "transformers",
+      "arxiv:2304.07193",
+      "arxiv:2010.11929",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "cambridgeltl/SapBERT-from-PubMedBERT-fulltext",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1383382,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "safetensors",
+      "bert",
+      "feature-extraction",
+      "biomedical",
+      "lexical semantics",
+      "bionlp",
+      "biology",
+      "science",
+      "embedding",
+      "entity linking",
+      "en"
+    ]
+  },
+  {
+    "repo_id": "0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1347302,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "gguf",
+      "qwen3.8",
+      "qwen3.5",
+      "heretic",
+      "abliterated",
+      "uncensored",
+      "roleplay",
+      "imatrix",
+      "text-generation",
+      "conversational",
+      "base_model:Qwen/Qwen3.8-27B",
+      "base_model:quantized:Qwen/Qwen3.8-27B",
+      "license:apache-2.0"
+    ]
+  },
+  {
+    "repo_id": "distilbert/distilgpt2",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1336973,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "tflite",
+      "rust",
+      "coreml",
+      "safetensors",
+      "gpt2",
+      "text-generation",
+      "exbert",
+      "en",
+      "dataset:openwebtext",
+      "arxiv:1910.01108",
+      "arxiv:2201.08542"
+    ]
+  },
+  {
+    "repo_id": "DeepBeepMeep/Wan2.1",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1317849,
+    "tags": [
+      "diffusion-single-file",
+      "onnx",
+      "safetensors",
+      "gguf",
+      "i2v",
+      "base_model:Wan-AI/Wan2.1-T2V-1.3B",
+      "base_model:quantized:Wan-AI/Wan2.1-T2V-1.3B",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "timm/mobilenetv3_small_100.lamb_in1k",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1309650,
+    "tags": [
+      "timm",
+      "pytorch",
+      "safetensors",
+      "image-classification",
+      "transformers",
+      "dataset:imagenet-1k",
+      "arxiv:2110.00476",
+      "arxiv:1905.02244",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "google/vit-base-patch16-224-in21k",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1275016,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "safetensors",
+      "vit",
+      "image-feature-extraction",
+      "vision",
+      "dataset:imagenet-21k",
+      "arxiv:2010.11929",
+      "arxiv:2006.03677",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "flair/ner-german-large",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1271205,
+    "tags": [
+      "flair",
+      "pytorch",
+      "token-classification",
+      "sequence-tagger-model",
+      "de",
+      "dataset:conll2003",
+      "arxiv:2011.06993",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "openai-community/gpt2-large",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1250416,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "rust",
+      "onnx",
+      "safetensors",
+      "gpt2",
+      "text-generation",
+      "en",
+      "arxiv:1910.09700",
+      "license:mit",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "rhasspy/faster-whisper-base-int8",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1162087,
+    "tags": [
+      "transformers",
+      "license:mit",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Bingsu/yolo-world-mirror",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1128993,
+    "tags": [
+      "ultralytics",
+      "license:agpl-3.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "microsoft/table-transformer-structure-recognition",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1124254,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "safetensors",
+      "table-transformer",
+      "object-detection",
+      "arxiv:2110.00061",
+      "license:mit",
+      "endpoints_compatible",
+      "region:us",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "nomic-ai/nomic-embed-text-v1",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1124143,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "onnx",
+      "safetensors",
+      "nomic_bert",
+      "feature-extraction",
+      "sentence-similarity",
+      "mteb",
+      "transformers",
+      "transformers.js",
+      "custom_code",
+      "en",
+      "arxiv:2402.01613",
+      "license:apache-2.0",
+      "model-index"
+    ]
+  },
+  {
+    "repo_id": "nlpaueb/legal-bert-base-uncased",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1117675,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "bert",
+      "pretraining",
+      "legal",
+      "fill-mask",
+      "en",
+      "license:cc-by-sa-4.0",
+      "endpoints_compatible",
+      "region:us",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "timm/efficientnetv2_rw_s.ra2_in1k",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1077147,
+    "tags": [
+      "timm",
+      "pytorch",
+      "safetensors",
+      "image-classification",
+      "transformers",
+      "dataset:imagenet-1k",
+      "arxiv:2110.00476",
+      "arxiv:2104.00298",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "sshleifer/tiny-gpt2",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1075665,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "gpt2",
+      "text-generation",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Salesforce/blip-image-captioning-base",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1057639,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "blip",
+      "image-text-to-text",
+      "image-captioning",
+      "image-to-text",
+      "arxiv:2201.12086",
+      "license:bsd-3-clause",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "SWivid/F5-TTS",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1048171,
+    "tags": [
+      "f5-tts",
+      "text-to-speech",
+      "dataset:amphion/Emilia-Dataset",
+      "arxiv:2410.06885",
+      "license:cc-by-nc-4.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "dslim/bert-base-NER",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1033648,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "onnx",
+      "safetensors",
+      "bert",
+      "token-classification",
+      "en",
+      "dataset:conll2003",
+      "arxiv:1810.04805",
+      "license:mit",
+      "model-index",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "openai/whisper-tiny",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1032730,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "safetensors",
+      "whisper",
+      "automatic-speech-recognition",
+      "audio",
+      "hf-asr-leaderboard",
+      "en",
+      "zh",
+      "de",
+      "es",
+      "ru",
+      "ko"
+    ]
+  },
+  {
+    "repo_id": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1013763,
+    "tags": [
+      "transformers.js",
+      "onnx",
+      "style_text_to_speech_2",
+      "text-to-speech",
+      "en",
+      "base_model:hexgrad/Kokoro-82M",
+      "base_model:quantized:hexgrad/Kokoro-82M",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "facebook/bart-large-cnn",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1013451,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "rust",
+      "safetensors",
+      "bart",
+      "text2text-generation",
+      "summarization",
+      "en",
+      "dataset:cnn_dailymail",
+      "arxiv:1910.13461",
+      "license:mit",
+      "model-index",
+      "endpoints_compatible"
+    ]
+  },
+  {
+    "repo_id": "sentence-transformers/LaBSE",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1011862,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "tf",
+      "jax",
+      "onnx",
+      "safetensors",
+      "bert",
+      "feature-extraction",
+      "sentence-similarity",
+      "multilingual",
+      "af",
+      "sq",
+      "am",
+      "ar",
+      "hy"
+    ]
+  },
+  {
+    "repo_id": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 1009287,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "onnx",
+      "safetensors",
+      "distilbert",
+      "text-classification",
+      "sentiment-analysis",
+      "zero-shot-distillation",
+      "distillation",
+      "zero-shot-classification",
+      "debarta-v3",
+      "en",
+      "ar",
+      "de",
+      "es"
+    ]
+  },
+  {
+    "repo_id": "laion/clap-htsat-unfused",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 999782,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "clap",
+      "feature-extraction",
+      "arxiv:2211.06687",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "jonatasgrosman/wav2vec2-large-xlsr-53-chinese-zh-cn",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 978556,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "jax",
+      "wav2vec2",
+      "automatic-speech-recognition",
+      "audio",
+      "speech",
+      "xlsr-fine-tuning-week",
+      "zh",
+      "dataset:common_voice",
+      "doi:10.57967/hf/3570",
+      "license:apache-2.0",
+      "model-index",
+      "endpoints_compatible",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "intfloat/e5-base-v2",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 959169,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "bert",
+      "mteb",
+      "Sentence Transformers",
+      "sentence-similarity",
+      "en",
+      "arxiv:2212.03533",
+      "arxiv:2104.08663",
+      "arxiv:2210.07316",
+      "license:mit",
+      "model-index"
+    ]
+  },
+  {
+    "repo_id": "sentence-transformers/distiluse-base-multilingual-cased-v2",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 954233,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "tf",
+      "onnx",
+      "safetensors",
+      "openvino",
+      "distilbert",
+      "feature-extraction",
+      "sentence-similarity",
+      "multilingual",
+      "ar",
+      "bg",
+      "ca",
+      "cs",
+      "da"
+    ]
+  },
+  {
+    "repo_id": "jinaai/jina-embeddings-v2-small-en",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 942838,
+    "tags": [
+      "sentence-transformers",
+      "pytorch",
+      "coreml",
+      "onnx",
+      "safetensors",
+      "bert",
+      "feature-extraction",
+      "sentence-similarity",
+      "mteb",
+      "custom_code",
+      "en",
+      "dataset:jinaai/negation-dataset",
+      "arxiv:2108.12409",
+      "arxiv:2310.19923",
+      "license:apache-2.0"
+    ]
+  },
+  {
+    "repo_id": "allenai/specter2_base",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 935220,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "bert",
+      "feature-extraction",
+      "en",
+      "dataset:allenai/scirepeval",
+      "license:apache-2.0",
+      "text-embeddings-inference",
+      "endpoints_compatible",
+      "region:us",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "kresnik/wav2vec2-large-xlsr-korean",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 929943,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "safetensors",
+      "wav2vec2",
+      "automatic-speech-recognition",
+      "speech",
+      "audio",
+      "ko",
+      "dataset:kresnik/zeroth_korean",
+      "license:apache-2.0",
+      "model-index",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "colbert-ir/colbertv2.0",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 925818,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "onnx",
+      "safetensors",
+      "bert",
+      "ColBERT",
+      "en",
+      "arxiv:2004.12832",
+      "arxiv:2007.00814",
+      "arxiv:2101.00436",
+      "arxiv:2112.01488",
+      "arxiv:2205.09707",
+      "license:mit",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "almanach/camembert-base",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 920777,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "tf",
+      "safetensors",
+      "camembert",
+      "fill-mask",
+      "fr",
+      "dataset:oscar",
+      "arxiv:1911.03894",
+      "license:mit",
+      "endpoints_compatible",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "neuralmind/bert-large-portuguese-cased",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 918659,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "jax",
+      "bert",
+      "fill-mask",
+      "pt",
+      "dataset:brWaC",
+      "license:mit",
+      "endpoints_compatible",
+      "region:us",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "BAAI/bge-base-en",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 915523,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "onnx",
+      "safetensors",
+      "bert",
+      "feature-extraction",
+      "mteb",
+      "en",
+      "arxiv:2310.07554",
+      "arxiv:2309.07597",
+      "license:mit",
+      "model-index",
+      "text-embeddings-inference",
+      "endpoints_compatible",
+      "deploy:sagemaker"
+    ]
+  },
+  {
+    "repo_id": "Musixmatch/umberto-commoncrawl-cased-v1",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 911768,
+    "tags": [
+      "transformers",
+      "pytorch",
+      "camembert",
+      "fill-mask",
+      "it",
+      "endpoints_compatible",
+      "region:us",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "facebook/VGGT-1B",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 908440,
+    "tags": [
+      "safetensors",
+      "model_hub_mixin",
+      "pytorch_model_hub_mixin",
+      "image-to-3d",
+      "en",
+      "arxiv:2503.11651",
+      "license:cc-by-nc-4.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "timm/vit_base_patch14_dinov2.lvd142m",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 890830,
+    "tags": [
+      "timm",
+      "pytorch",
+      "safetensors",
+      "image-feature-extraction",
+      "transformers",
+      "arxiv:2304.07193",
+      "arxiv:2010.11929",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "BVRA/MegaDescriptor-B-224",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 889488,
+    "tags": [
+      "wildlife-datasets",
+      "pytorch",
+      "image-classification",
+      "ecology",
+      "animals",
+      "re-identification",
+      "arxiv:2103.14030",
+      "arxiv:2304.07193",
+      "license:cc-by-nc-4.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "amunchet/rorshark-vit-base",
+    "stratum": "legacy_pickle_weights",
+    "downloads": 888422,
+    "tags": [
+      "transformers",
+      "tensorboard",
+      "safetensors",
+      "vit",
+      "image-classification",
+      "vision",
+      "generated_from_trainer",
+      "dataset:imagefolder",
+      "base_model:google/vit-base-patch16-224-in21k",
+      "base_model:finetune:google/vit-base-patch16-224-in21k",
+      "license:apache-2.0",
+      "model-index",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "autogluon/chronos-2",
+    "stratum": "safetensors_control",
+    "downloads": 76555612,
+    "tags": [
+      "chronos-forecasting",
+      "safetensors",
+      "t5",
+      "time series",
+      "forecasting",
+      "foundation models",
+      "pretrained models",
+      "time-series-forecasting",
+      "dataset:autogluon/chronos_datasets",
+      "dataset:Salesforce/GiftEvalPretrain",
+      "arxiv:2403.07815",
+      "arxiv:2510.15821",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Comfy-Org/MiniMax-H3",
+    "stratum": "safetensors_control",
+    "downloads": 32713228,
+    "tags": [
+      "diffusion-single-file",
+      "comfyui",
+      "base_model:MiniMaxAI/MiniMax-H3",
+      "base_model:finetune:MiniMaxAI/MiniMax-H3",
+      "license:other",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "stratum": "safetensors_control",
+    "downloads": 15653870,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3",
+      "text-generation",
+      "conversational",
+      "arxiv:2505.09388",
+      "license:apache-2.0",
+      "eval-results",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "region:us",
+      "deploy:sagemaker",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "BAAI/bge-reranker-v2-m3",
+    "stratum": "safetensors_control",
+    "downloads": 14300099,
+    "tags": [
+      "sentence-transformers",
+      "safetensors",
+      "xlm-roberta",
+      "text-classification",
+      "transformers",
+      "text-embeddings-inference",
+      "multilingual",
+      "arxiv:2312.15503",
+      "arxiv:2402.03216",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3-14B",
+    "stratum": "safetensors_control",
+    "downloads": 13356073,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3",
+      "text-generation",
+      "conversational",
+      "arxiv:2309.00071",
+      "arxiv:2505.09388",
+      "base_model:Qwen/Qwen3-14B-Base",
+      "base_model:finetune:Qwen/Qwen3-14B-Base",
+      "license:apache-2.0",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "deploy:sagemaker",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3-0.6B",
+    "stratum": "safetensors_control",
+    "downloads": 12852598,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3",
+      "text-generation",
+      "conversational",
+      "arxiv:2505.09388",
+      "base_model:Qwen/Qwen3-0.6B-Base",
+      "base_model:finetune:Qwen/Qwen3-0.6B-Base",
+      "license:apache-2.0",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "deploy:sagemaker",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Comfy-Org/Wan-2.2",
+    "stratum": "safetensors_control",
+    "downloads": 11074315,
+    "tags": [
+      "diffusion-single-file",
+      "comfyui",
+      "image-to-video",
+      "base_model:Wan-AI/Wan2.2-Animate-14B",
+      "base_model:finetune:Wan-AI/Wan2.2-Animate-14B",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "amazon/chronos-2",
+    "stratum": "safetensors_control",
+    "downloads": 11018078,
+    "tags": [
+      "chronos-forecasting",
+      "safetensors",
+      "t5",
+      "time series",
+      "forecasting",
+      "foundation models",
+      "pretrained models",
+      "time-series-forecasting",
+      "dataset:autogluon/chronos_datasets",
+      "dataset:Salesforce/GiftEvalPretrain",
+      "arxiv:2403.07815",
+      "arxiv:2510.15821",
+      "license:apache-2.0",
+      "deploy:sagemaker",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "nomic-ai/nomic-embed-text-v1.5",
+    "stratum": "safetensors_control",
+    "downloads": 10773892,
+    "tags": [
+      "sentence-transformers",
+      "onnx",
+      "safetensors",
+      "nomic_bert",
+      "feature-extraction",
+      "sentence-similarity",
+      "mteb",
+      "transformers",
+      "transformers.js",
+      "custom_code",
+      "en",
+      "arxiv:2402.01613",
+      "arxiv:2205.13147",
+      "license:apache-2.0",
+      "model-index"
+    ]
+  },
+  {
+    "repo_id": "Comfy-Org/Qwen-Image-2.1",
+    "stratum": "safetensors_control",
+    "downloads": 8775507,
+    "tags": [
+      "diffusion-single-file",
+      "comfyui",
+      "text-to-image",
+      "base_model:Qwen/Qwen-Image-2.1",
+      "base_model:finetune:Qwen/Qwen-Image-2.1",
+      "license:other",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Snowflake/snowflake-arctic-embed-l-v2.0",
+    "stratum": "safetensors_control",
+    "downloads": 6636905,
+    "tags": [
+      "sentence-transformers",
+      "onnx",
+      "safetensors",
+      "xlm-roberta",
+      "feature-extraction",
+      "sentence-similarity",
+      "mteb",
+      "arctic",
+      "snowflake-arctic-embed",
+      "transformers.js",
+      "af",
+      "ar",
+      "az",
+      "be",
+      "bg"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3.8-27B-FP8",
+    "stratum": "safetensors_control",
+    "downloads": 6527214,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3_5",
+      "image-text-to-text",
+      "conversational",
+      "base_model:Qwen/Qwen3.8-27B",
+      "base_model:quantized:Qwen/Qwen3.8-27B",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "fp8",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen2.5-7B-Instruct",
+    "stratum": "safetensors_control",
+    "downloads": 5820814,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen2",
+      "text-generation",
+      "chat",
+      "conversational",
+      "en",
+      "arxiv:2309.00071",
+      "arxiv:2407.10671",
+      "base_model:Qwen/Qwen2.5-7B",
+      "base_model:finetune:Qwen/Qwen2.5-7B",
+      "license:apache-2.0",
+      "eval-results",
+      "text-generation-inference",
+      "endpoints_compatible"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3-Embedding-0.6B",
+    "stratum": "safetensors_control",
+    "downloads": 5748699,
+    "tags": [
+      "sentence-transformers",
+      "safetensors",
+      "qwen3",
+      "text-generation",
+      "transformers",
+      "sentence-similarity",
+      "feature-extraction",
+      "text-embeddings-inference",
+      "arxiv:2506.05176",
+      "base_model:Qwen/Qwen3-0.6B-Base",
+      "base_model:finetune:Qwen/Qwen3-0.6B-Base",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "deploy:sagemaker",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "zai-org/GLM-5.3-Flash",
+    "stratum": "safetensors_control",
+    "downloads": 5699553,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "glm5_next",
+      "image-text-to-text",
+      "conversational",
+      "en",
+      "zh",
+      "arxiv:2602.15763",
+      "license:mit",
+      "eval-results",
+      "endpoints_compatible",
+      "fp8",
+      "deploy:azure",
+      "deploy:sagemaker",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Comfy-Org/Wan-2.1",
+    "stratum": "safetensors_control",
+    "downloads": 5574821,
+    "tags": [
+      "diffusion-single-file",
+      "comfyui",
+      "base_model:MAGREF-Video/MAGREF",
+      "base_model:finetune:MAGREF-Video/MAGREF",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Comfy-Org/MiniMax-H3-Image",
+    "stratum": "safetensors_control",
+    "downloads": 5520829,
+    "tags": [
+      "diffusion-single-file",
+      "comfyui",
+      "text-to-image",
+      "base_model:MiniMaxAI/MiniMax-H3-Image",
+      "base_model:finetune:MiniMaxAI/MiniMax-H3-Image",
+      "license:other",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3-8B",
+    "stratum": "safetensors_control",
+    "downloads": 5410511,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3",
+      "text-generation",
+      "conversational",
+      "arxiv:2309.00071",
+      "arxiv:2505.09388",
+      "base_model:Qwen/Qwen3-8B-Base",
+      "base_model:finetune:Qwen/Qwen3-8B-Base",
+      "license:apache-2.0",
+      "eval-results",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "deploy:sagemaker",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3.5-9B",
+    "stratum": "safetensors_control",
+    "downloads": 5389044,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3_5",
+      "image-text-to-text",
+      "conversational",
+      "base_model:Qwen/Qwen3.5-9B-Base",
+      "base_model:finetune:Qwen/Qwen3.5-9B-Base",
+      "license:apache-2.0",
+      "eval-results",
+      "endpoints_compatible",
+      "deploy:sagemaker",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "google/gemma-4-31B-it",
+    "stratum": "safetensors_control",
+    "downloads": 4978133,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "gemma4",
+      "image-text-to-text",
+      "conversational",
+      "arxiv:2607.02770",
+      "base_model:google/gemma-4-31B",
+      "base_model:finetune:google/gemma-4-31B",
+      "license:apache-2.0",
+      "eval-results",
+      "endpoints_compatible",
+      "deploy:sagemaker",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Comfy-Org/Krea-2",
+    "stratum": "safetensors_control",
+    "downloads": 4972218,
+    "tags": [
+      "diffusion-single-file",
+      "comfyui",
+      "text-to-image",
+      "base_model:krea/Krea-2-Raw",
+      "base_model:finetune:krea/Krea-2-Raw",
+      "license:other",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3.8-27B",
+    "stratum": "safetensors_control",
+    "downloads": 4953420,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3_5",
+      "image-text-to-text",
+      "conversational",
+      "license:apache-2.0",
+      "eval-results",
+      "endpoints_compatible",
+      "deploy:azure",
+      "deploy:sagemaker",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "dphn/dolphin-2.9.1-yi-1.5-34b",
+    "stratum": "safetensors_control",
+    "downloads": 4837304,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "llama",
+      "text-generation",
+      "generated_from_trainer",
+      "axolotl",
+      "conversational",
+      "dataset:cognitivecomputations/Dolphin-2.9",
+      "dataset:teknium/OpenHermes-2.5",
+      "dataset:m-a-p/CodeFeedback-Filtered-Instruction",
+      "dataset:cognitivecomputations/dolphin-coder",
+      "dataset:cognitivecomputations/samantha-data",
+      "dataset:microsoft/orca-math-word-problems-200k",
+      "dataset:Locutusque/function-calling-chatml",
+      "dataset:internlm/Agent-FLAN"
+    ]
+  },
+  {
+    "repo_id": "Comfy-Org/MOSS-Image",
+    "stratum": "safetensors_control",
+    "downloads": 4809915,
+    "tags": [
+      "diffusion-single-file",
+      "comfyui",
+      "base_model:OpenMOSS-Team/MOSS-Image-Base",
+      "base_model:finetune:OpenMOSS-Team/MOSS-Image-Base",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3.5-2B",
+    "stratum": "safetensors_control",
+    "downloads": 4804140,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3_5",
+      "image-text-to-text",
+      "conversational",
+      "base_model:Qwen/Qwen3.5-2B-Base",
+      "base_model:finetune:Qwen/Qwen3.5-2B-Base",
+      "license:apache-2.0",
+      "eval-results",
+      "endpoints_compatible",
+      "deploy:sagemaker",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "autogluon/chronos-bolt-small",
+    "stratum": "safetensors_control",
+    "downloads": 4772089,
+    "tags": [
+      "safetensors",
+      "t5",
+      "time series",
+      "forecasting",
+      "pretrained models",
+      "foundation models",
+      "time series foundation models",
+      "time-series",
+      "time-series-forecasting",
+      "arxiv:1910.10683",
+      "arxiv:2403.07815",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "stratum": "safetensors_control",
+    "downloads": 4398910,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen2",
+      "text-generation",
+      "chat",
+      "conversational",
+      "en",
+      "arxiv:2407.10671",
+      "base_model:Qwen/Qwen2.5-1.5B",
+      "base_model:finetune:Qwen/Qwen2.5-1.5B",
+      "license:apache-2.0",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "k2-fsa/OmniVoice",
+    "stratum": "safetensors_control",
+    "downloads": 4339009,
+    "tags": [
+      "omnivoice",
+      "safetensors",
+      "zero-shot",
+      "multilingual",
+      "voice-cloning",
+      "voice-design",
+      "text-to-speech",
+      "aae",
+      "aal",
+      "aao",
+      "ab",
+      "abb",
+      "abn",
+      "abr",
+      "abs"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "stratum": "safetensors_control",
+    "downloads": 4210410,
+    "tags": [
+      "safetensors",
+      "qwen3_tts",
+      "arxiv:2601.15621",
+      "license:apache-2.0",
+      "region:us",
+      "deploy:sagemaker"
+    ]
+  },
+  {
+    "repo_id": "openai/whisper-large-v3-turbo",
+    "stratum": "safetensors_control",
+    "downloads": 4206437,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "whisper",
+      "automatic-speech-recognition",
+      "audio",
+      "en",
+      "zh",
+      "de",
+      "es",
+      "ru",
+      "ko",
+      "fr",
+      "ja",
+      "pt",
+      "tr"
+    ]
+  },
+  {
+    "repo_id": "google/gemma-4-26B-A4B-it",
+    "stratum": "safetensors_control",
+    "downloads": 4080439,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "gemma4",
+      "image-text-to-text",
+      "conversational",
+      "arxiv:2607.02770",
+      "base_model:google/gemma-4-26B-A4B",
+      "base_model:finetune:google/gemma-4-26B-A4B",
+      "license:apache-2.0",
+      "eval-results",
+      "endpoints_compatible",
+      "deploy:sagemaker",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "NeoQuasar/Kronos-Tokenizer-base",
+    "stratum": "safetensors_control",
+    "downloads": 4006119,
+    "tags": [
+      "pytorch",
+      "safetensors",
+      "Finance",
+      "Candlestick",
+      "K-line",
+      "time-series-forecasting",
+      "arxiv:2508.02739",
+      "license:mit",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3-VL-8B-Instruct",
+    "stratum": "safetensors_control",
+    "downloads": 3963926,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3_vl",
+      "image-text-to-text",
+      "conversational",
+      "arxiv:2505.09388",
+      "arxiv:2502.13923",
+      "arxiv:2409.12191",
+      "arxiv:2308.12966",
+      "license:apache-2.0",
+      "eval-results",
+      "endpoints_compatible",
+      "deploy:sagemaker",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3-32B",
+    "stratum": "safetensors_control",
+    "downloads": 3936978,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3",
+      "text-generation",
+      "conversational",
+      "arxiv:2309.00071",
+      "arxiv:2505.09388",
+      "license:apache-2.0",
+      "eval-results",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "deploy:sagemaker",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "stratum": "safetensors_control",
+    "downloads": 3929583,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen2_5_vl",
+      "image-text-to-text",
+      "multimodal",
+      "conversational",
+      "en",
+      "arxiv:2309.00071",
+      "arxiv:2409.12191",
+      "arxiv:2308.12966",
+      "license:apache-2.0",
+      "eval-results",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "google/gemma-4-E4B-it",
+    "stratum": "safetensors_control",
+    "downloads": 3865878,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "gemma4",
+      "image-text-to-text",
+      "any-to-any",
+      "arxiv:2607.02770",
+      "base_model:google/gemma-4-E4B",
+      "base_model:finetune:google/gemma-4-E4B",
+      "license:apache-2.0",
+      "eval-results",
+      "endpoints_compatible",
+      "deploy:sagemaker",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "unsloth/MiniMax-H3-GGUF",
+    "stratum": "safetensors_control",
+    "downloads": 3765025,
+    "tags": [
+      "gguf",
+      "text-to-video",
+      "image-to-video",
+      "video-generation",
+      "stable-diffusion.cpp",
+      "unsloth",
+      "minimax",
+      "multimodal",
+      "image-text-to-video",
+      "en",
+      "zh",
+      "base_model:MiniMaxAI/MiniMax-H3",
+      "base_model:quantized:MiniMaxAI/MiniMax-H3",
+      "license:other",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "stratum": "safetensors_control",
+    "downloads": 3448865,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen2",
+      "text-generation",
+      "chat",
+      "conversational",
+      "en",
+      "arxiv:2407.10671",
+      "base_model:Qwen/Qwen2.5-0.5B",
+      "base_model:finetune:Qwen/Qwen2.5-0.5B",
+      "license:apache-2.0",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "nvidia/Qwen3.6-35B-A3B-NVFP4",
+    "stratum": "safetensors_control",
+    "downloads": 3238164,
+    "tags": [
+      "Model Optimizer",
+      "safetensors",
+      "qwen3_5_moe",
+      "nvidia",
+      "ModelOpt",
+      "Qwen3.6",
+      "quantized",
+      "FP4",
+      "fp4",
+      "text-generation",
+      "conversational",
+      "base_model:Qwen/Qwen3.6-35B-A3B",
+      "base_model:quantized:Qwen/Qwen3.6-35B-A3B",
+      "license:apache-2.0",
+      "8-bit"
+    ]
+  },
+  {
+    "repo_id": "Efficient-Large-Model/Open-H3-Regenerate-2K",
+    "stratum": "safetensors_control",
+    "downloads": 3233237,
+    "tags": [
+      "minimax-h3",
+      "diffusers",
+      "safetensors",
+      "lora",
+      "video-refinement",
+      "sol-engine",
+      "video-to-video",
+      "base_model:MiniMaxAI/MiniMax-H3",
+      "base_model:adapter:MiniMaxAI/MiniMax-H3",
+      "license:other",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3-4B",
+    "stratum": "safetensors_control",
+    "downloads": 3085956,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3",
+      "text-generation",
+      "conversational",
+      "arxiv:2309.00071",
+      "arxiv:2505.09388",
+      "base_model:Qwen/Qwen3-4B-Base",
+      "base_model:finetune:Qwen/Qwen3-4B-Base",
+      "license:apache-2.0",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "deploy:sagemaker",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3.5-4B",
+    "stratum": "safetensors_control",
+    "downloads": 3052533,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3_5",
+      "image-text-to-text",
+      "conversational",
+      "base_model:Qwen/Qwen3.5-4B-Base",
+      "base_model:finetune:Qwen/Qwen3.5-4B-Base",
+      "license:apache-2.0",
+      "eval-results",
+      "endpoints_compatible",
+      "deploy:sagemaker",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "mlx-community/parakeet-tdt-0.6b-v3",
+    "stratum": "safetensors_control",
+    "downloads": 2950880,
+    "tags": [
+      "mlx",
+      "safetensors",
+      "automatic-speech-recognition",
+      "speech",
+      "audio",
+      "FastConformer",
+      "Conformer",
+      "Parakeet",
+      "en",
+      "es",
+      "fr",
+      "de",
+      "bg",
+      "hr",
+      "cs"
+    ]
+  },
+  {
+    "repo_id": "Comfy-Org/Qwen-Image",
+    "stratum": "safetensors_control",
+    "downloads": 2912678,
+    "tags": [
+      "diffusion-single-file",
+      "comfyui",
+      "base_model:DiffSynth-Studio/Qwen-Image-Distill-Full",
+      "base_model:finetune:DiffSynth-Studio/Qwen-Image-Distill-Full",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3.6-35B-A3B",
+    "stratum": "safetensors_control",
+    "downloads": 2904166,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3_5_moe",
+      "image-text-to-text",
+      "conversational",
+      "license:apache-2.0",
+      "eval-results",
+      "endpoints_compatible",
+      "deploy:sagemaker",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "NeoQuasar/Kronos-small",
+    "stratum": "safetensors_control",
+    "downloads": 2694351,
+    "tags": [
+      "safetensors",
+      "Finance",
+      "Candlestick",
+      "K-line",
+      "time-series",
+      "time-series-forecasting",
+      "arxiv:2508.02739",
+      "license:mit",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "hindsight-ai/hs-rerank-1",
+    "stratum": "safetensors_control",
+    "downloads": 2664446,
+    "tags": [
+      "sentence-transformers",
+      "onnx",
+      "safetensors",
+      "modernbert",
+      "cross-encoder",
+      "reranker",
+      "multilingual",
+      "text-embeddings-inference",
+      "hindsight",
+      "text-ranking",
+      "en",
+      "es",
+      "fr",
+      "de",
+      "pt"
+    ]
+  },
+  {
+    "repo_id": "trl-internal-testing/tiny-Qwen3ForCausalLM",
+    "stratum": "safetensors_control",
+    "downloads": 2652437,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3",
+      "text-generation",
+      "trl",
+      "conversational",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3-Reranker-4B",
+    "stratum": "safetensors_control",
+    "downloads": 2563893,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3",
+      "text-generation",
+      "sentence-transformers",
+      "text-ranking",
+      "arxiv:2506.05176",
+      "base_model:Qwen/Qwen3-4B-Base",
+      "base_model:finetune:Qwen/Qwen3-4B-Base",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "deploy:sagemaker",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "stratum": "safetensors_control",
+    "downloads": 2513413,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3_5_moe",
+      "image-text-to-text",
+      "conversational",
+      "base_model:Qwen/Qwen3.6-35B-A3B",
+      "base_model:quantized:Qwen/Qwen3.6-35B-A3B",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "fp8",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "microsoft/TRELLIS-image-large",
+    "stratum": "safetensors_control",
+    "downloads": 2447350,
+    "tags": [
+      "trellis",
+      "image-to-3d",
+      "en",
+      "arxiv:2412.01506",
+      "license:mit",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "zai-org/GLM-OCR",
+    "stratum": "safetensors_control",
+    "downloads": 2439411,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "glm_ocr",
+      "image-text-to-text",
+      "conversational",
+      "image-to-text",
+      "zh",
+      "en",
+      "fr",
+      "es",
+      "ru",
+      "de",
+      "ja",
+      "ko",
+      "arxiv:2603.10910"
+    ]
+  },
+  {
+    "repo_id": "microsoft/TRELLIS.2-4B",
+    "stratum": "safetensors_control",
+    "downloads": 2432460,
+    "tags": [
+      "trellis2",
+      "image-to-3d",
+      "en",
+      "arxiv:2512.14692",
+      "license:mit",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "google/gemma-4-E2B-it",
+    "stratum": "safetensors_control",
+    "downloads": 2424863,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "gemma4",
+      "image-text-to-text",
+      "any-to-any",
+      "arxiv:2607.02770",
+      "base_model:google/gemma-4-E2B",
+      "base_model:finetune:google/gemma-4-E2B",
+      "license:apache-2.0",
+      "eval-results",
+      "endpoints_compatible",
+      "deploy:sagemaker",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3-1.7B",
+    "stratum": "safetensors_control",
+    "downloads": 2423199,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3",
+      "text-generation",
+      "conversational",
+      "arxiv:2505.09388",
+      "base_model:Qwen/Qwen3-1.7B-Base",
+      "base_model:finetune:Qwen/Qwen3-1.7B-Base",
+      "license:apache-2.0",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "region:us",
+      "deploy:sagemaker",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "lmstudio-community/Qwen3.8-27B-MLX-4bit",
+    "stratum": "safetensors_control",
+    "downloads": 2418920,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3_5",
+      "image-text-to-text",
+      "mlx",
+      "conversational",
+      "base_model:Qwen/Qwen3.8-27B",
+      "base_model:quantized:Qwen/Qwen3.8-27B",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "4-bit",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+    "stratum": "safetensors_control",
+    "downloads": 2387031,
+    "tags": [
+      "onnx",
+      "safetensors",
+      "gguf",
+      "vieneu_v3_turbo",
+      "voice-cloning",
+      "code-switching",
+      "podcast",
+      "emotion-control",
+      "48khz",
+      "text-to-speech",
+      "vi",
+      "en",
+      "dataset:pnnbao-ump/VieNeu-TTS-10k-ENVI",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "trl-internal-testing/tiny-Qwen2ForCausalLM-2.5",
+    "stratum": "safetensors_control",
+    "downloads": 2374595,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen2",
+      "text-generation",
+      "trl",
+      "conversational",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "nvidia/Cosmos3-Nano",
+    "stratum": "safetensors_control",
+    "downloads": 2327323,
+    "tags": [
+      "cosmos",
+      "diffusers",
+      "safetensors",
+      "cosmos3_omni",
+      "nvidia",
+      "cosmos3",
+      "vllm",
+      "vllm-omni",
+      "sglang",
+      "sglang-diffusion",
+      "text, image, video, audio, and action generation",
+      "omnimodel",
+      "license:other",
+      "deploy:azure",
+      "deploy:sagemaker"
+    ]
+  },
+  {
+    "repo_id": "lmstudio-community/Qwen3.8-27B-MLX-6bit",
+    "stratum": "safetensors_control",
+    "downloads": 2265806,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3_5",
+      "image-text-to-text",
+      "mlx",
+      "conversational",
+      "base_model:Qwen/Qwen3.8-27B",
+      "base_model:quantized:Qwen/Qwen3.8-27B",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "6-bit",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "lmstudio-community/Qwen3.8-27B-MLX-8bit",
+    "stratum": "safetensors_control",
+    "downloads": 2265354,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3_5",
+      "image-text-to-text",
+      "mlx",
+      "conversational",
+      "base_model:Qwen/Qwen3.8-27B",
+      "base_model:quantized:Qwen/Qwen3.8-27B",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "8-bit",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "lmstudio-community/Qwen3.8-27B-MLX-5bit",
+    "stratum": "safetensors_control",
+    "downloads": 2236477,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3_5",
+      "image-text-to-text",
+      "mlx",
+      "conversational",
+      "base_model:Qwen/Qwen3.8-27B",
+      "base_model:quantized:Qwen/Qwen3.8-27B",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "5-bit",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3-Embedding-8B",
+    "stratum": "safetensors_control",
+    "downloads": 2162428,
+    "tags": [
+      "sentence-transformers",
+      "safetensors",
+      "qwen3",
+      "text-generation",
+      "transformers",
+      "sentence-similarity",
+      "feature-extraction",
+      "text-embeddings-inference",
+      "arxiv:2506.05176",
+      "base_model:Qwen/Qwen3-8B-Base",
+      "base_model:finetune:Qwen/Qwen3-8B-Base",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "farbodtavakkoli/OTel-2.0-Decision-26B-A4B-4bit",
+    "stratum": "safetensors_control",
+    "downloads": 2145489,
+    "tags": [
+      "safetensors",
+      "gguf",
+      "gemma4",
+      "telecom",
+      "telecommunications",
+      "open-telco-ai",
+      "classification",
+      "typed-decisions",
+      "decision-engine",
+      "system-one",
+      "mixture-of-experts",
+      "awq",
+      "w4a16",
+      "compressed-tensors",
+      "4-bit"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3.6-27B",
+    "stratum": "safetensors_control",
+    "downloads": 2137695,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3_5",
+      "image-text-to-text",
+      "conversational",
+      "license:apache-2.0",
+      "eval-results",
+      "endpoints_compatible",
+      "deploy:sagemaker",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "google/siglip2-giant-opt-patch16-384",
+    "stratum": "safetensors_control",
+    "downloads": 2091228,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "siglip",
+      "vision",
+      "zero-shot-image-classification",
+      "arxiv:2502.14786",
+      "arxiv:2303.15343",
+      "arxiv:2209.06794",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "unsloth/Qwen3.8-27B-NVFP4",
+    "stratum": "safetensors_control",
+    "downloads": 2053745,
+    "tags": [
+      "safetensors",
+      "qwen3_5",
+      "unsloth",
+      "base_model:Qwen/Qwen3.8-27B",
+      "base_model:quantized:Qwen/Qwen3.8-27B",
+      "license:apache-2.0",
+      "compressed-tensors",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "circlestone-labs/Anima",
+    "stratum": "safetensors_control",
+    "downloads": 1989898,
+    "tags": [
+      "diffusion-single-file",
+      "comfyui",
+      "base_model:nvidia/Cosmos-Predict2-2B-Text2Image",
+      "base_model:finetune:nvidia/Cosmos-Predict2-2B-Text2Image",
+      "license:other",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "ibm-granite/granite-timeseries-patchtst-fm-r2",
+    "stratum": "safetensors_control",
+    "downloads": 1976995,
+    "tags": [
+      "safetensors",
+      "patchtst_fm",
+      "time series",
+      "forecasting",
+      "pretrained models",
+      "foundation models",
+      "time series foundation models",
+      "time-series",
+      "time-series-forecasting",
+      "arxiv:2211.14730",
+      "arxiv:2005.08100",
+      "arxiv:2508.02879",
+      "arxiv:2403.07815",
+      "arxiv:2602.06909",
+      "license:openmdw-1.0"
+    ]
+  },
+  {
+    "repo_id": "google/timesfm-2.5-200m-pytorch",
+    "stratum": "safetensors_control",
+    "downloads": 1956504,
+    "tags": [
+      "timesfm",
+      "safetensors",
+      "time-series-forecasting",
+      "arxiv:2310.10688",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Comfy-Org/Qwen-Image-Edit",
+    "stratum": "safetensors_control",
+    "downloads": 1946507,
+    "tags": [
+      "diffusion-single-file",
+      "comfyui",
+      "base_model:FireRedTeam/FireRed-Image-Edit-1.0",
+      "base_model:finetune:FireRedTeam/FireRed-Image-Edit-1.0",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "intfloat/multilingual-e5-large-instruct",
+    "stratum": "safetensors_control",
+    "downloads": 1917810,
+    "tags": [
+      "sentence-transformers",
+      "onnx",
+      "safetensors",
+      "xlm-roberta",
+      "feature-extraction",
+      "mteb",
+      "transformers",
+      "multilingual",
+      "af",
+      "am",
+      "ar",
+      "as",
+      "az",
+      "be",
+      "bg"
+    ]
+  },
+  {
+    "repo_id": "Alibaba-NLP/gte-large-en-v1.5",
+    "stratum": "safetensors_control",
+    "downloads": 1911578,
+    "tags": [
+      "transformers",
+      "onnx",
+      "safetensors",
+      "gte",
+      "feature-extraction",
+      "sentence-transformers",
+      "mteb",
+      "transformers.js",
+      "sentence-similarity",
+      "en",
+      "dataset:allenai/c4",
+      "arxiv:2407.19669",
+      "arxiv:2308.03281",
+      "license:apache-2.0",
+      "model-index"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "stratum": "safetensors_control",
+    "downloads": 1908841,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen2_5_vl",
+      "image-text-to-text",
+      "multimodal",
+      "conversational",
+      "en",
+      "arxiv:2309.00071",
+      "arxiv:2409.12191",
+      "arxiv:2308.12966",
+      "eval-results",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "region:us",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3-ASR-1.7B",
+    "stratum": "safetensors_control",
+    "downloads": 1902279,
+    "tags": [
+      "safetensors",
+      "qwen3_asr",
+      "automatic-speech-recognition",
+      "arxiv:2601.21337",
+      "license:apache-2.0",
+      "eval-results",
+      "deploy:sagemaker",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen2.5-3B-Instruct",
+    "stratum": "safetensors_control",
+    "downloads": 1901087,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen2",
+      "text-generation",
+      "chat",
+      "conversational",
+      "en",
+      "arxiv:2407.10671",
+      "base_model:Qwen/Qwen2.5-3B",
+      "base_model:finetune:Qwen/Qwen2.5-3B",
+      "license:other",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3-4B-Instruct-2507-FP8",
+    "stratum": "safetensors_control",
+    "downloads": 1864229,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3",
+      "text-generation",
+      "conversational",
+      "arxiv:2505.09388",
+      "base_model:Qwen/Qwen3-4B-Instruct-2507",
+      "base_model:quantized:Qwen/Qwen3-4B-Instruct-2507",
+      "license:apache-2.0",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "fp8",
+      "region:us",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "Kijai/WanVideo_comfy",
+    "stratum": "safetensors_control",
+    "downloads": 1848557,
+    "tags": [
+      "diffusion-single-file",
+      "comfyui",
+      "base_model:Wan-AI/Wan2.1-VACE-1.3B",
+      "base_model:finetune:Wan-AI/Wan2.1-VACE-1.3B",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "lightx2v/Minimax-h3-Turbo",
+    "stratum": "safetensors_control",
+    "downloads": 1844909,
+    "tags": [
+      "minimax-h3",
+      "video-generation",
+      "audio-video-generation",
+      "distillation",
+      "lora",
+      "lightx2v",
+      "base_model:MiniMaxAI/MiniMax-H3",
+      "base_model:adapter:MiniMaxAI/MiniMax-H3",
+      "license:other",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "autogluon/chronos-2-small",
+    "stratum": "safetensors_control",
+    "downloads": 1820939,
+    "tags": [
+      "chronos-forecasting",
+      "safetensors",
+      "t5",
+      "time series",
+      "forecasting",
+      "foundation models",
+      "pretrained models",
+      "time-series-forecasting",
+      "dataset:autogluon/chronos_datasets",
+      "dataset:Salesforce/GiftEvalPretrain",
+      "arxiv:2510.15821",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "docling-project/docling-layout-heron",
+    "stratum": "safetensors_control",
+    "downloads": 1804925,
+    "tags": [
+      "safetensors",
+      "rt_detr_v2",
+      "arxiv:2509.11720",
+      "arxiv:2408.09869",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "ibm-granite/granite-timeseries-ttm-r3",
+    "stratum": "safetensors_control",
+    "downloads": 1776036,
+    "tags": [
+      "safetensors",
+      "tinytimemixer",
+      "time series",
+      "forecasting",
+      "pretrained models",
+      "foundation models",
+      "time series foundation models",
+      "time-series",
+      "granite-ttm-r3",
+      "time-series-forecasting",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "nvidia/Gemma-4-26B-A4B-NVFP4",
+    "stratum": "safetensors_control",
+    "downloads": 1756687,
+    "tags": [
+      "Model Optimizer",
+      "safetensors",
+      "gemma4",
+      "nvidia",
+      "ModelOpt",
+      "quantized",
+      "NVFP4",
+      "nvfp4",
+      "gemma4-26b-A4B-it",
+      "text-generation",
+      "conversational",
+      "base_model:google/gemma-4-26B-A4B-it",
+      "base_model:quantized:google/gemma-4-26B-A4B-it",
+      "license:apache-2.0",
+      "8-bit"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3-14B-AWQ",
+    "stratum": "safetensors_control",
+    "downloads": 1726648,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3",
+      "text-generation",
+      "conversational",
+      "arxiv:2309.00071",
+      "arxiv:2505.09388",
+      "base_model:Qwen/Qwen3-14B",
+      "base_model:quantized:Qwen/Qwen3-14B",
+      "license:apache-2.0",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "4-bit",
+      "awq",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "fidel1234/Krea2",
+    "stratum": "safetensors_control",
+    "downloads": 1701401,
+    "tags": [
+      "diffusers",
+      "lora",
+      "base_model:krea/Krea-2-Raw",
+      "base_model:adapter:krea/Krea-2-Raw",
+      "license:mit",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3.5-0.8B",
+    "stratum": "safetensors_control",
+    "downloads": 1695471,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3_5",
+      "image-text-to-text",
+      "conversational",
+      "base_model:Qwen/Qwen3.5-0.8B-Base",
+      "base_model:finetune:Qwen/Qwen3.5-0.8B-Base",
+      "license:apache-2.0",
+      "eval-results",
+      "endpoints_compatible",
+      "deploy:sagemaker",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Comfy-Org/Flux-2-Klein-4B",
+    "stratum": "safetensors_control",
+    "downloads": 1691144,
+    "tags": [
+      "diffusion-single-file",
+      "comfyui",
+      "text-to-image",
+      "base_model:black-forest-labs/FLUX.2-klein-4B",
+      "base_model:finetune:black-forest-labs/FLUX.2-klein-4B",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "stratum": "safetensors_control",
+    "downloads": 1682246,
+    "tags": [
+      "vllm",
+      "safetensors",
+      "mistral",
+      "mistral-common",
+      "base_model:mistralai/Mistral-7B-v0.3",
+      "base_model:finetune:mistralai/Mistral-7B-v0.3",
+      "license:apache-2.0",
+      "deploy:sagemaker",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "autogluon/chronos-bolt-base",
+    "stratum": "safetensors_control",
+    "downloads": 1654380,
+    "tags": [
+      "safetensors",
+      "t5",
+      "time series",
+      "forecasting",
+      "pretrained models",
+      "foundation models",
+      "time series foundation models",
+      "time-series",
+      "time-series-forecasting",
+      "arxiv:1910.10683",
+      "arxiv:2403.07815",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "stratum": "safetensors_control",
+    "downloads": 1652559,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen2",
+      "text-generation",
+      "code",
+      "codeqwen",
+      "chat",
+      "qwen",
+      "qwen-coder",
+      "conversational",
+      "en",
+      "arxiv:2409.12186",
+      "arxiv:2309.00071",
+      "arxiv:2407.10671",
+      "base_model:Qwen/Qwen2.5-Coder-7B"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3-Embedding-4B",
+    "stratum": "safetensors_control",
+    "downloads": 1651385,
+    "tags": [
+      "sentence-transformers",
+      "safetensors",
+      "qwen3",
+      "text-generation",
+      "transformers",
+      "sentence-similarity",
+      "feature-extraction",
+      "text-embeddings-inference",
+      "arxiv:2506.05176",
+      "base_model:Qwen/Qwen3-4B-Base",
+      "base_model:finetune:Qwen/Qwen3-4B-Base",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+    "stratum": "safetensors_control",
+    "downloads": 1649800,
+    "tags": [
+      "transformers",
+      "onnx",
+      "safetensors",
+      "smolvlm",
+      "image-text-to-text",
+      "conversational",
+      "en",
+      "dataset:HuggingFaceM4/the_cauldron",
+      "dataset:HuggingFaceM4/Docmatix",
+      "dataset:lmms-lab/LLaVA-OneVision-Data",
+      "dataset:lmms-lab/M4-Instruct-Data",
+      "dataset:HuggingFaceFV/finevideo",
+      "dataset:MAmmoTH-VL/MAmmoTH-VL-Instruct-12M",
+      "dataset:lmms-lab/LLaVA-Video-178K",
+      "dataset:orrzohar/Video-STaR"
+    ]
+  },
+  {
+    "repo_id": "PrunaAI/P-Image-OSS-Comfy",
+    "stratum": "safetensors_control",
+    "downloads": 1600813,
+    "tags": [
+      "diffusion-single-file",
+      "comfyui",
+      "text-to-image",
+      "image-to-image",
+      "image-generation",
+      "image-editing",
+      "prompt-upsampling",
+      "lora",
+      "int8",
+      "4-bit",
+      "minimax-h3",
+      "pruna-ai",
+      "en",
+      "base_model:PrunaAI/P-Image-OSS",
+      "base_model:quantized:PrunaAI/P-Image-OSS"
+    ]
+  },
+  {
+    "repo_id": "google/gemma-4-12B-it",
+    "stratum": "safetensors_control",
+    "downloads": 1599724,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "gemma4_unified",
+      "image-text-to-text",
+      "any-to-any",
+      "arxiv:2607.02770",
+      "base_model:google/gemma-4-12B",
+      "base_model:finetune:google/gemma-4-12B",
+      "license:apache-2.0",
+      "eval-results",
+      "endpoints_compatible",
+      "deploy:sagemaker",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "amazon/chronos-bolt-mini",
+    "stratum": "safetensors_control",
+    "downloads": 1530483,
+    "tags": [
+      "chronos-forecasting",
+      "safetensors",
+      "t5",
+      "time series",
+      "forecasting",
+      "pretrained models",
+      "foundation models",
+      "time series foundation models",
+      "time-series",
+      "time-series-forecasting",
+      "arxiv:1910.10683",
+      "arxiv:2403.07815",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Lightricks/LTX-Video",
+    "stratum": "safetensors_control",
+    "downloads": 1498844,
+    "tags": [
+      "diffusers",
+      "safetensors",
+      "ltx-video",
+      "image-to-video",
+      "en",
+      "license:other",
+      "diffusers:LTXPipeline",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3-VL-4B-Instruct",
+    "stratum": "safetensors_control",
+    "downloads": 1486451,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3_vl",
+      "image-text-to-text",
+      "conversational",
+      "arxiv:2505.09388",
+      "arxiv:2502.13923",
+      "arxiv:2409.12191",
+      "arxiv:2308.12966",
+      "license:apache-2.0",
+      "eval-results",
+      "endpoints_compatible",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Comfy-Org/MiniMax-Music-3",
+    "stratum": "safetensors_control",
+    "downloads": 1465857,
+    "tags": [
+      "diffusion-single-file",
+      "comfyui",
+      "base_model:MiniMaxAI/MiniMax-Music3",
+      "base_model:finetune:MiniMaxAI/MiniMax-Music3",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Comfy-Org/Flux-1-Dev",
+    "stratum": "safetensors_control",
+    "downloads": 1453829,
+    "tags": [
+      "diffusion-single-file",
+      "comfyui",
+      "text-to-image",
+      "base_model:black-forest-labs/FLUX.1-Canny-dev",
+      "base_model:finetune:black-forest-labs/FLUX.1-Canny-dev",
+      "license:other",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "mistralai/Voxtral-Mini-4B-Realtime-2602",
+    "stratum": "safetensors_control",
+    "downloads": 1414998,
+    "tags": [
+      "vllm",
+      "safetensors",
+      "voxtral_realtime",
+      "mistral-common",
+      "automatic-speech-recognition",
+      "en",
+      "fr",
+      "es",
+      "de",
+      "ru",
+      "zh",
+      "ja",
+      "it",
+      "pt",
+      "nl"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3.5-27B",
+    "stratum": "safetensors_control",
+    "downloads": 1376432,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3_5",
+      "image-text-to-text",
+      "conversational",
+      "license:apache-2.0",
+      "eval-results",
+      "endpoints_compatible",
+      "deploy:sagemaker",
+      "deploy:azure",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Comfy-Org/Flux-2-Dev",
+    "stratum": "safetensors_control",
+    "downloads": 1374282,
+    "tags": [
+      "diffusion-single-file",
+      "comfyui",
+      "text-to-image",
+      "base_model:ByteZSzn/Flux.2-Turbo-ComfyUI",
+      "base_model:finetune:ByteZSzn/Flux.2-Turbo-ComfyUI",
+      "license:other",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3-14B-FP8",
+    "stratum": "safetensors_control",
+    "downloads": 1347324,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3",
+      "text-generation",
+      "conversational",
+      "arxiv:2309.00071",
+      "arxiv:2505.09388",
+      "base_model:Qwen/Qwen3-14B",
+      "base_model:quantized:Qwen/Qwen3-14B",
+      "license:apache-2.0",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "fp8",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Alibaba-NLP/gte-reranker-modernbert-base",
+    "stratum": "safetensors_control",
+    "downloads": 1334096,
+    "tags": [
+      "transformers",
+      "onnx",
+      "safetensors",
+      "modernbert",
+      "text-classification",
+      "sentence-transformers",
+      "transformers.js",
+      "text-embeddings-inference",
+      "text-ranking",
+      "en",
+      "arxiv:2308.03281",
+      "base_model:answerdotai/ModernBERT-base",
+      "base_model:finetune:answerdotai/ModernBERT-base",
+      "license:apache-2.0",
+      "endpoints_compatible"
+    ]
+  },
+  {
+    "repo_id": "SG161222/RealVisXL_V5.0",
+    "stratum": "safetensors_control",
+    "downloads": 1330073,
+    "tags": [
+      "diffusers",
+      "safetensors",
+      "license:openrail++",
+      "endpoints_compatible",
+      "diffusers:StableDiffusionXLPipeline",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "QuantStack/Wan2.2-I2V-A14B-GGUF",
+    "stratum": "safetensors_control",
+    "downloads": 1320409,
+    "tags": [
+      "gguf",
+      "image-to-video",
+      "en",
+      "zh",
+      "base_model:Wan-AI/Wan2.2-I2V-A14B",
+      "base_model:quantized:Wan-AI/Wan2.2-I2V-A14B",
+      "license:apache-2.0",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "amazon/chronos-bolt-small",
+    "stratum": "safetensors_control",
+    "downloads": 1318531,
+    "tags": [
+      "chronos-forecasting",
+      "safetensors",
+      "t5",
+      "time series",
+      "forecasting",
+      "pretrained models",
+      "foundation models",
+      "time series foundation models",
+      "time-series",
+      "time-series-forecasting",
+      "arxiv:1910.10683",
+      "arxiv:2403.07815",
+      "license:apache-2.0",
+      "deploy:sagemaker",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen3-Reranker-0.6B",
+    "stratum": "safetensors_control",
+    "downloads": 1312729,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen3",
+      "text-generation",
+      "sentence-transformers",
+      "text-ranking",
+      "arxiv:2506.05176",
+      "base_model:Qwen/Qwen3-0.6B-Base",
+      "base_model:finetune:Qwen/Qwen3-0.6B-Base",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "stratum": "safetensors_control",
+    "downloads": 1310428,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen2",
+      "text-generation",
+      "code",
+      "codeqwen",
+      "chat",
+      "qwen",
+      "qwen-coder",
+      "conversational",
+      "en",
+      "arxiv:2409.12186",
+      "arxiv:2309.00071",
+      "arxiv:2407.10671",
+      "base_model:Qwen/Qwen2.5-Coder-14B"
+    ]
+  },
+  {
+    "repo_id": "Qwen/Qwen2.5-0.5B",
+    "stratum": "safetensors_control",
+    "downloads": 1306956,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen2",
+      "text-generation",
+      "conversational",
+      "en",
+      "arxiv:2407.10671",
+      "license:apache-2.0",
+      "eval-results",
+      "text-generation-inference",
+      "endpoints_compatible",
+      "region:us",
+      "deploy:azure"
+    ]
+  },
+  {
+    "repo_id": "lmstudio-community/gemma-4-E4B-it-MLX-4bit",
+    "stratum": "safetensors_control",
+    "downloads": 1272546,
+    "tags": [
+      "transformers",
+      "safetensors",
+      "gemma4",
+      "image-text-to-text",
+      "mlx",
+      "any-to-any",
+      "base_model:google/gemma-4-E4B-it",
+      "base_model:quantized:google/gemma-4-E4B-it",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "4-bit",
+      "region:us"
+    ]
+  },
+  {
+    "repo_id": "docling-project/docling-models",
+    "stratum": "safetensors_control",
+    "downloads": 1258919,
+    "tags": [
+      "transformers",
+      "arxiv:2408.09869",
+      "arxiv:2206.01062",
+      "doi:10.57967/hf/3036",
+      "license:cdla-permissive-2.0",
+      "license:apache-2.0",
+      "eval-results",
+      "endpoints_compatible",
+      "region:us"
+    ]
+  }
+]

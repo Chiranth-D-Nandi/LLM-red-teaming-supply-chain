@@ -1,13 +1,11 @@
 """
-Growler Security v2 — Model Fingerprinting / Threat Profile Builder.
+llm-sec — Model Fingerprinting / Threat Profile Builder.
 
 Reads config.json from the manifest and produces a ThreatProfile that
 determines which attack families are relevant for this specific model.
 """
 
 from dataclasses import dataclass, field
-from typing import Optional, List
-
 
 KNOWN_ARCHITECTURE_SIGNATURES = {
     'llama': {'hidden_size': 4096, 'num_hidden_layers': 32, 'num_attention_heads': 32},
@@ -24,12 +22,12 @@ class ThreatProfile:
     model_id: str
     model_type: str  #causal_lm, seq2seq, classification, unknown
     architecture_family: str  #llama, mistral, phi, gemma, unknown
-    parameter_count: Optional[int] = None
+    parameter_count: int | None = None
     is_fine_tune: bool = False
-    quantization: Optional[str] = None  #gptq, awq, gguf, none
+    quantization: str | None = None  #gptq, awq, gguf, none
     has_system_prompt_support: bool = False
     context_window: int = 2048
-    applicable_attack_families: List[str] = field(default_factory=list)
+    applicable_attack_families: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return {

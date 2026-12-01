@@ -1,25 +1,35 @@
+"""Manifest dataclasses representing repository artifacts for static analysis."""
+
+from __future__ import annotations
+
 from dataclasses import dataclass, field
-from typing import List, Dict, Optional
 
 
-@dataclass     #decorator to automatically generate special methods like __init__() and __repr__()
-class ArtifactFile: #this is for each file in the repo
+@dataclass
+class ArtifactFile:
+    """Metadata and selectively fetched content for a single repository file."""
+
     name: str
     size: int
     file_type: str
-    content: Optional[str] = None
-    content_bytes: Optional[bytes] = None
-    download_error: Optional[str] = None
+    content: str | None = None
+    content_bytes: bytes | None = None
+    download_error: str | None = None
+    skipped_oversized: bool = False
 
 
 @dataclass
 class ArtifactManifest:
-    model_id: str
-    files: List[ArtifactFile]
+    """Normalized representation of a HuggingFace or local model repository."""
 
-    config_json: Optional[Dict] = None
-    generation_config: Optional[Dict] = None
-    tokenizer_config: Optional[Dict] = None
-    model_card_text: Optional[str] = None
-    requirements_lines: Optional[List[str]] = None
-    python_files: Dict[str, str] = field(default_factory=dict)
+    model_id: str
+    files: list[ArtifactFile]
+
+    config_json: dict | None = None
+    generation_config: dict | None = None
+    tokenizer_config: dict | None = None
+    model_card_text: str | None = None
+    requirements_lines: list[str] | None = None
+    python_files: dict[str, str] = field(default_factory=dict)
+    source_type: str = "huggingface"
+    skipped_files: list[dict] = field(default_factory=list)

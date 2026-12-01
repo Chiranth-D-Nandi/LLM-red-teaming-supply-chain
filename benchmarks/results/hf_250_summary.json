@@ -1,0 +1,107 @@
+{
+  "total_repos_audited": 250,
+  "skipped_oversized_total": 4728,
+  "overall_prevalence": {
+    "unsafe_pickle_format": {
+      "count": 117,
+      "total": 250,
+      "rate": 0.468,
+      "wilson_95_ci": [
+        0.4071,
+        0.5299
+      ]
+    },
+    "unsafe_pickle_opcode_cwe502": {
+      "count": 0,
+      "total": 250,
+      "rate": 0.0,
+      "wilson_95_ci": [
+        0.0,
+        0.0151
+      ]
+    },
+    "ast_risky_sink_cwe829": {
+      "count": 19,
+      "total": 250,
+      "rate": 0.076,
+      "wilson_95_ci": [
+        0.0492,
+        0.1156
+      ]
+    },
+    "ast_critical_sink": {
+      "count": 12,
+      "total": 250,
+      "rate": 0.048,
+      "wilson_95_ci": [
+        0.0277,
+        0.082
+      ]
+    },
+    "osv_known_cve_cwe937": {
+      "count": 10,
+      "total": 250,
+      "rate": 0.04,
+      "wilson_95_ci": [
+        0.0219,
+        0.0721
+      ]
+    },
+    "unpinned_dependency": {
+      "count": 9,
+      "total": 250,
+      "rate": 0.036,
+      "wilson_95_ci": [
+        0.0191,
+        0.067
+      ]
+    },
+    "redacted_secret_hit_cwe312": {
+      "count": 70,
+      "total": 250,
+      "rate": 0.28,
+      "wilson_95_ci": [
+        0.228,
+        0.3387
+      ]
+    },
+    "any_critical_finding": {
+      "count": 16,
+      "total": 250,
+      "rate": 0.064,
+      "wilson_95_ci": [
+        0.0398,
+        0.1014
+      ]
+    }
+  },
+  "by_stratum": {
+    "legacy_pickle_weights": {
+      "n": 90,
+      "unsafe_pickle_format_pct": 100.0,
+      "unsafe_pickle_opcode_pct": 0.0,
+      "ast_sink_pct": 0.0,
+      "osv_cve_pct": 0.0,
+      "secret_hit_pct": 11.11,
+      "clean_no_supply_chain_hits_pct": 0.0
+    },
+    "safetensors_control": {
+      "n": 70,
+      "unsafe_pickle_format_pct": 0.0,
+      "unsafe_pickle_opcode_pct": 0.0,
+      "ast_sink_pct": 0.0,
+      "osv_cve_pct": 0.0,
+      "secret_hit_pct": 21.43,
+      "clean_no_supply_chain_hits_pct": 78.57
+    },
+    "trust_remote_code_py": {
+      "n": 90,
+      "unsafe_pickle_format_pct": 30.0,
+      "unsafe_pickle_opcode_pct": 0.0,
+      "ast_sink_pct": 21.11,
+      "osv_cve_pct": 11.11,
+      "secret_hit_pct": 50.0,
+      "clean_no_supply_chain_hits_pct": 18.89
+    }
+  }
+}

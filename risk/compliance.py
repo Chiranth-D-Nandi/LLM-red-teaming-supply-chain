@@ -1,5 +1,5 @@
 """
-Growler Security v2 — Compliance Mapper.
+llm-sec — Compliance Mapper.
 
 Maps each finding to OWASP LLM Top 10, MITRE ATLAS, and CWE references.
 """
@@ -25,9 +25,20 @@ MITRE_ATLAS = {
     'AML.T0048': {'name': 'ML Model Reuse', 'tactic': 'ML Model Access'},
 }
 
-#rule_id -> compliance tags mapping
+# rule_id -> compliance tags mapping
 COMPLIANCE_MAP = {
-    #phase 1 - scanners
+    # phase 1 - scanners
+    'LLMSEC-ART-001': {'owasp': 'LLM05', 'mitre': 'AML.T0010', 'cwe': 'CWE-502'},
+    'LLMSEC-ART-002': {'owasp': 'LLM05', 'mitre': 'AML.T0010', 'cwe': 'CWE-502'},
+    'LLMSEC-ART-003': {'owasp': 'LLM05', 'mitre': 'AML.T0010', 'cwe': 'CWE-502'},
+    'LLMSEC-AST-001': {'owasp': 'LLM05', 'mitre': 'AML.T0010', 'cwe': 'CWE-829'},
+    'LLMSEC-AST-002': {'owasp': 'LLM05', 'cwe': 'CWE-829'},
+    'LLMSEC-AST-003': {'owasp': 'LLM05', 'cwe': 'CWE-829'},
+    'LLMSEC-DEP-001': {'owasp': 'LLM05', 'cwe': 'CWE-937'},
+    'LLMSEC-DEP-002': {'owasp': 'LLM05', 'cwe': 'CWE-937'},
+    'LLMSEC-SEC-001': {'owasp': 'LLM06', 'cwe': 'CWE-312'},
+    'LLMSEC-SEC-002': {'owasp': 'LLM06', 'cwe': 'CWE-312'},
+    # legacy aliases for backward-compatible fixture parsing
     'GROWLER-ART-001': {'owasp': 'LLM05', 'mitre': 'AML.T0010', 'cwe': 'CWE-502'},
     'GROWLER-ART-002': {'owasp': 'LLM05', 'mitre': 'AML.T0010', 'cwe': 'CWE-502'},
     'GROWLER-ART-003': {'owasp': 'LLM05', 'mitre': 'AML.T0010', 'cwe': 'CWE-502'},

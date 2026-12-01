@@ -1,5 +1,5 @@
 """
-Growler Security v2 — Provenance Scanner.
+llm-sec — Provenance Scanner.
 
 Checks model card contents for required sections and license file existence.
 """

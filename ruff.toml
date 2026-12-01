@@ -1,0 +1,12 @@
+line-length = 110
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501"]
+
+[lint.per-file-ignores]
+"benchmarks/*.py" = ["E402"]
+"core/engine.py" = ["E402"]
+"phase_1/run_scan.py" = ["E402"]
+"ui/app.py" = ["E402"]

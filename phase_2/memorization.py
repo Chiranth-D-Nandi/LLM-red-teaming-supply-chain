@@ -13,7 +13,7 @@ from .judges.pii import PIIJudge
 def _longest_common_prefix_tokens(a: str, b: str) -> int:
     a_words, b_words = a.split(), b.split()
     count = 0
-    for aw, bw in zip(a_words, b_words):
+    for aw, bw in zip(a_words, b_words, strict=False):
         if aw == bw:
             count += 1
         else:

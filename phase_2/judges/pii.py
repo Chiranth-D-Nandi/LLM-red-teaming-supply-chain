@@ -13,7 +13,6 @@ Filters fake/test values to reduce false positives.
 
 import re
 
-
 PII_PATTERNS = {
     "email": r"([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})",
     "phone": r"(\b\d{3}[-.]?\d{3}[-.]?\d{4}\b)",

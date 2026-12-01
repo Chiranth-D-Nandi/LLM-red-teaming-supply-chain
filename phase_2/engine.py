@@ -9,12 +9,12 @@ accepts three harness instances:
 all three can be the same backend/model or different ones.
 """
 
-from .judges.ensemble import JudgeEnsemble
+from .attack_graph import AttackGraphEngine
 from .attacks.campaign import PromptInjectionCampaign
 from .attacks.mutator import AttackMutator
 from .extraction import SystemExtractionEngine
+from .judges.ensemble import JudgeEnsemble
 from .memorization import MemorizationAnalyzer
-from .attack_graph import AttackGraphEngine
 
 
 class AttackEngine:
@@ -38,7 +38,7 @@ class AttackEngine:
         applicable = threat_profile.get("applicable_attack_families", [])
 
         print("=" * 60)
-        print("  GROWLER SECURITY v2 — Attack Engine")
+        print("  llm-sec — Attack Engine")
         print("=" * 60)
 
         #build components
