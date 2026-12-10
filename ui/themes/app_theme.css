@@ -1,0 +1,455 @@
+/* llm-sec — Dual-Theme (Dark & Light) Product Stylesheet */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root,
+[data-theme="dark"] {
+    --bg-app: #090B10;
+    --bg-surface: #11141C;
+    --bg-elevated: #171B26;
+    --bg-input: #0E1118;
+    --bg-code: #0C0E14;
+    --text-primary: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+    --border-subtle: #1E2533;
+    --border-strong: #2E374B;
+    --accent: #06B6D4;
+    --accent-hover: #0891B2;
+    --accent-text: #06131A;
+    --accent-subtle: rgba(6, 182, 212, 0.12);
+    --ascii-1: #22D3EE;
+    --ascii-2: #2DD4BF;
+    --ascii-3: #FBBF24;
+    --sev-critical: #EF4444;
+    --sev-high: #F97316;
+    --sev-medium: #F59E0B;
+    --sev-low: #38BDF8;
+    --sev-info: #94A3B8;
+    --sev-ok: #10B981;
+}
+
+[data-theme="light"] {
+    --bg-app: #F8FAFC;
+    --bg-surface: #FFFFFF;
+    --bg-elevated: #F1F5F9;
+    --bg-input: #FFFFFF;
+    --bg-code: #F1F5F9;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #64748B;
+    --border-subtle: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --accent: #0284C7;
+    --accent-hover: #0369A1;
+    --accent-text: #FFFFFF;
+    --accent-subtle: rgba(2, 132, 199, 0.10);
+    --ascii-1: #0284C7;
+    --ascii-2: #0D9488;
+    --ascii-3: #D97706;
+    --sev-critical: #DC2626;
+    --sev-high: #EA580C;
+    --sev-medium: #D97706;
+    --sev-low: #2563EB;
+    --sev-info: #64748B;
+    --sev-ok: #059669;
+}
+
+/* Global App Canvas */
+html, body, .stApp {
+    background-color: var(--bg-app) !important;
+    color: var(--text-primary) !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+header[data-testid="stHeader"] {
+    background-color: var(--bg-app) !important;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.block-container {
+    max-width: 1220px !important;
+    padding-top: 4.2rem !important;
+    padding-bottom: 2.5rem !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary) !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.02em;
+}
+
+p, li, label, span {
+    color: var(--text-primary);
+}
+
+.muted-text {
+    color: var(--text-secondary) !important;
+    font-size: 0.875rem;
+}
+
+/* Top Navigation Bar */
+.llmsec-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 8px 0 12px 0;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 14px;
+}
+
+.llmsec-pkg-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.78rem;
+    color: var(--text-secondary) !important;
+}
+
+.llmsec-version-pill {
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary) !important;
+    font-weight: 600;
+}
+
+.llmsec-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.llmsec-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-secondary) !important;
+    text-decoration: none !important;
+    padding: 4px 8px;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.llmsec-nav-link:hover {
+    color: var(--text-primary) !important;
+    background: var(--bg-elevated);
+    border-color: var(--border-subtle);
+}
+
+/* ASCII Brand Banner */
+.llmsec-banner-wrap {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 16px 20px 14px 20px;
+    margin-bottom: 16px;
+}
+
+.llmsec-ascii {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: clamp(0.62rem, 1.35vw, 0.88rem);
+    line-height: 1.15;
+    margin: 0;
+    padding: 0;
+    white-space: pre;
+    overflow-x: auto;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.ascii-c1 { color: var(--ascii-1) !important; }
+.ascii-c2 { color: var(--ascii-2) !important; }
+.ascii-c3 { color: var(--ascii-3) !important; }
+.ascii-dim { color: var(--text-muted) !important; }
+
+.llmsec-banner-sub {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.84rem;
+}
+
+.llmsec-tagline {
+    color: var(--text-secondary) !important;
+    font-weight: 500;
+}
+
+.llmsec-author-link {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.80rem;
+    color: var(--accent) !important;
+    text-decoration: none !important;
+    font-weight: 600;
+}
+
+.llmsec-author-link:hover {
+    text-decoration: underline !important;
+}
+
+/* Surface Cards */
+.sec-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+}
+
+.verdict-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.verdict-label {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted) !important;
+    margin-bottom: 4px;
+}
+
+.verdict-value {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.verdict-score {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--text-primary) !important;
+}
+
+/* Severity Badges */
+.sev-pill {
+    display: inline-block;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+    border: 1px solid currentColor;
+}
+
+/* Progress Bar */
+.tier-bar-bg {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    height: 8px;
+    width: 100%;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.tier-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.35s ease;
+}
+
+/* Streamlit Inputs, Buttons, Tabs, Expanders, Metrics */
+div[data-testid="stTextInput"] input,
+div[data-testid="stSelectbox"] > div > div,
+div[data-testid="stMultiSelect"] > div > div,
+div[data-baseweb="select"] > div,
+div[data-testid="stNumberInput"] input {
+    background-color: var(--bg-input) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 6px !important;
+}
+
+div[data-testid="stTextInput"] input::placeholder {
+    color: var(--text-muted) !important;
+    opacity: 1 !important;
+}
+
+div[data-baseweb="tag"] {
+    background-color: var(--bg-elevated) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-strong) !important;
+}
+
+div[data-baseweb="tag"] span {
+    color: var(--text-primary) !important;
+}
+
+div[data-testid="stTextInput"] label,
+div[data-testid="stSelectbox"] label,
+div[data-testid="stMultiSelect"] label,
+div[data-testid="stRadio"] label,
+div[data-testid="stCheckbox"] label {
+    color: var(--text-secondary) !important;
+    font-size: 0.84rem !important;
+    font-weight: 500 !important;
+}
+
+div[data-testid="stButton"] button,
+div[data-testid="stDownloadButton"] button,
+div[data-testid="stPopover"] button,
+button[data-testid="stBaseButton-secondary"] {
+    background-color: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 6px !important;
+    font-weight: 500 !important;
+    font-size: 0.84rem !important;
+    white-space: nowrap !important;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+div[data-testid="stButton"] button:hover,
+div[data-testid="stDownloadButton"] button:hover,
+div[data-testid="stPopover"] button:hover,
+button[data-testid="stBaseButton-secondary"]:hover {
+    background-color: var(--bg-elevated) !important;
+    border-color: var(--accent) !important;
+}
+
+div[data-testid="stButton"] button[kind="primary"],
+button[data-testid="stBaseButton-primary"] {
+    background-color: var(--accent) !important;
+    color: var(--accent-text) !important;
+    border: 1px solid var(--accent) !important;
+    font-weight: 600 !important;
+}
+
+div[data-testid="stButton"] button[kind="primary"]:hover,
+button[data-testid="stBaseButton-primary"]:hover {
+    background-color: var(--accent-hover) !important;
+    border-color: var(--accent-hover) !important;
+}
+
+div[data-testid="stButton"] button[kind="primary"] p,
+button[data-testid="stBaseButton-primary"] p {
+    color: var(--accent-text) !important;
+}
+
+/* Radio & Checkbox Light/Dark contrast */
+div[data-testid="stCheckbox"] label span[role="checkbox"],
+div[data-testid="stRadio"] label > div:first-child {
+    background-color: var(--bg-input) !important;
+    border-color: var(--border-strong) !important;
+}
+
+/* Tabs */
+button[data-baseweb="tab"] {
+    background-color: transparent !important;
+    color: var(--text-secondary) !important;
+    font-weight: 500 !important;
+    font-size: 0.88rem !important;
+    padding: 8px 14px !important;
+    border-radius: 6px 6px 0 0 !important;
+}
+
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: var(--text-primary) !important;
+    border-bottom: 2px solid var(--accent) !important;
+    background-color: var(--bg-surface) !important;
+}
+
+/* Expanders */
+div[data-testid="stExpander"] {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 6px !important;
+    margin-bottom: 8px !important;
+}
+
+div[data-testid="stExpander"] summary,
+div[data-testid="stExpander"] summary p {
+    color: var(--text-primary) !important;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.84rem !important;
+}
+
+/* Metric Cards */
+div[data-testid="stMetric"] {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 6px !important;
+    padding: 12px 14px !important;
+}
+
+div[data-testid="stMetric"] label,
+div[data-testid="stMetric"] label p {
+    color: var(--text-muted) !important;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.74rem !important;
+}
+
+div[data-testid="stMetric"] div[data-testid="stMetricValue"] {
+    color: var(--text-primary) !important;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 1.55rem !important;
+    font-weight: 700 !important;
+}
+
+/* Code Blocks & Tables */
+div[data-testid="stCode"] pre,
+code {
+    background-color: var(--bg-code) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-subtle) !important;
+    font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+}
+
+div[data-testid="stDataFrame"],
+table {
+    background-color: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Popover panel */
+div[data-testid="stPopoverBody"] {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-strong) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Footer */
+.llmsec-footer {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.82rem;
+    color: var(--text-secondary) !important;
+}
+
+.llmsec-footer a {
+    color: var(--accent) !important;
+    text-decoration: none !important;
+    font-weight: 500;
+}
+
+.llmsec-footer a:hover {
+    text-decoration: underline !important;
+}
