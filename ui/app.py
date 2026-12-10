@@ -18,7 +18,7 @@ from risk.compliance import map_compliance
 from risk.sarif_export import generate_sarif
 
 st.set_page_config(
-    page_title="llm-sec",
+    page_title="AI Model Supply-Chain Auditing & Red-Teaming PyPI CLI",
     page_icon="🛡️",
     layout="wide",
     initial_sidebar_state="expanded",
