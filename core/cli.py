@@ -156,7 +156,7 @@ def _cmd_ui(args: argparse.Namespace) -> int:
         import streamlit  # noqa: F401
     except ImportError:
         print(
-            'llm-sec ui requires optional UI dependencies. Install with: pip install "llm-sec[ui]"',
+            'llm-sec ui requires optional UI dependencies. Install with: pip install "llm-supply-sec[ui]"',
             file=sys.stderr,
         )
         return 1

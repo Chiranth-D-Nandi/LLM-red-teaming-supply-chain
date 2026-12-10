@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/p/llm-sec
+      url: https://pypi.org/p/llm-supply-sec
     permissions:
       id-token: write
       contents: read

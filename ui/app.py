@@ -24,7 +24,7 @@ from risk.sarif_export import generate_sarif
 
 GITHUB_URL = "https://github.com/Chiranth-D-Nandi/LLM-red-teaming-supply-chain"
 DOCS_URL = "https://github.com/Chiranth-D-Nandi/LLM-red-teaming-supply-chain/tree/main/docs"
-PYPI_URL = "https://pypi.org/project/llm-sec/"
+PYPI_URL = "https://pypi.org/project/llm-supply-sec/"
 AUTHOR_URL = "https://chiranth-nandi.vercel.app/"
 
 SAMPLE_REPORT_PATH = Path(_ROOT_DIR) / "tests" / "fixtures" / "sample_vulnerable_report.json"
@@ -38,10 +38,12 @@ st.set_page_config(
 
 
 def _get_package_version() -> str:
-    try:
-        return importlib.metadata.version("llm-sec")
-    except importlib.metadata.PackageNotFoundError:
-        return "0.2.0-dev"
+    for dist_name in ("llm-supply-sec", "llm-sec"):
+        try:
+            return importlib.metadata.version(dist_name)
+        except importlib.metadata.PackageNotFoundError:
+            continue
+    return "0.2.0-dev"
 
 
 def _init_theme() -> str:
@@ -191,7 +193,7 @@ LLM Supply Chain Security & Adversarial Red-Teaming.
 - **Stage 1:** `pickletools` VM stack, AST sinks, `OSV.dev` CVEs, Shannon entropy secrets, provenance, generation config.
 - **Stage 2:** 5-tier prompt injection, system extraction, memorization/PII probes.
 - **Stage 3:** Multidimensional scoring, attack-chain graph, OWASP LLM / MITRE ATLAS / CWE, SARIF 2.1.0.
-- **Target PyPI:** `pip install llm-sec` *(preparing for release)*
+- **Target PyPI:** `pip install llm-supply-sec` *(preparing for release)*
 
 Author: [Chiranth D Nandi]({AUTHOR_URL}) · [GitHub]({GITHUB_URL})
                 """

@@ -17,12 +17,12 @@
 
 ```bash
 # Lightweight static scanner + CLI (fast CI install, no PyTorch/Streamlit required)
-pip install llm-sec
+pip install llm-supply-sec
 
 # Optional extras:
-pip install "llm-sec[ui]"       # Streamlit + Plotly dashboard
-pip install "llm-sec[redteam]"  # Embedding/benchmark ML extras
-pip install "llm-sec[all]"      # Full installation
+pip install "llm-supply-sec[ui]"       # Streamlit + Plotly dashboard
+pip install "llm-supply-sec[redteam]"  # Embedding/benchmark ML extras
+pip install "llm-supply-sec[all]"      # Full installation
 ```
 
 For local development from source:

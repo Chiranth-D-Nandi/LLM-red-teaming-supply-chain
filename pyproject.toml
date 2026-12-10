@@ -3,7 +3,7 @@ requires = ["setuptools>=77.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "llm-sec"
+name = "llm-supply-sec"
 version = "0.2.0"
 description = "Local AI model supply-chain security auditor and 5-tier text red-teaming platform"
 readme = "README.md"
@@ -60,7 +60,7 @@ redteam = [
     "matplotlib>=3.8.0",
 ]
 all = [
-    "llm-sec[ui,redteam]",
+    "llm-supply-sec[ui,redteam]",
 ]
 dev = [
     "pytest>=8.0.0",
@@ -81,6 +81,7 @@ Issues = "https://github.com/Chiranth-D-Nandi/LLM-red-teaming-supply-chain/issue
 
 [project.scripts]
 llm-sec = "core.cli:main"
+llm-supply-sec = "core.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
