@@ -152,6 +152,15 @@ def _cmd_redteam(args: argparse.Namespace) -> int:
 
 
 def _cmd_ui(args: argparse.Namespace) -> int:
+    try:
+        import streamlit  # noqa: F401
+    except ImportError:
+        print(
+            'llm-sec ui requires optional UI dependencies. Install with: pip install "llm-sec[ui]"',
+            file=sys.stderr,
+        )
+        return 1
+
     ui_path = Path(__file__).resolve().parent.parent / "ui" / "app.py"
     if not ui_path.exists():
         print(f"UI entrypoint not found: {ui_path}", file=sys.stderr)
@@ -163,9 +172,19 @@ def _cmd_ui(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    root_epilog = (
+        "Examples:\n"
+        "  llm-sec scan Qwen/Qwen2.5-0.5B-Instruct --format table --fail-on HIGH\n"
+        "  llm-sec scan ./model_dir --format sarif --out results.sarif --fail-on HIGH\n"
+        "  llm-sec redteam --model llama3.2:latest --repeats 2\n"
+        "  llm-sec ui --port 8501\n\n"
+        "Docs: https://github.com/Chiranth-D-Nandi/LLM-red-teaming-supply-chain/tree/main/docs"
+    )
     parser = argparse.ArgumentParser(
         prog="llm-sec",
         description="llm-sec — Local AI Model Supply-Chain & Text Red-Teaming Auditor",
+        epilog=root_epilog,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("--version", action="version", version=f"llm-sec {__version__}")
 
@@ -174,6 +193,12 @@ def build_parser() -> argparse.ArgumentParser:
     scan_p = sub.add_parser(
         "scan",
         help="Run static supply-chain analysis on a local path or HuggingFace repo ID",
+        epilog=(
+            "Examples:\n"
+            "  llm-sec scan ./path/to/model --format sarif --out llm-sec-results.sarif\n"
+            "  llm-sec scan Qwen/Qwen2.5-0.5B-Instruct --format markdown --fail-on CRITICAL"
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     scan_p.add_argument("target", help="Local directory/file path or HuggingFace repo_id")
     scan_p.add_argument(

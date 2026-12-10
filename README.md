@@ -1,8 +1,15 @@
 # llm-sec
 
+[![CI](https://github.com/Chiranth-D-Nandi/LLM-red-teaming-supply-chain/actions/workflows/ci.yml/badge.svg)](https://github.com/Chiranth-D-Nandi/LLM-red-teaming-supply-chain/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/Chiranth-D-Nandi/LLM-red-teaming-supply-chain/blob/main/LICENSE)
+[![SARIF 2.1.0](https://img.shields.io/badge/SARIF-2.1.0-orange.svg)](https://json.schemastore.org/sarif-2.1.0.json)
+
 **Local AI Model Supply-Chain Auditor & Text Red-Teaming Platform**
 
 `llm-sec` audits HuggingFace repositories and local model files/directories for supply-chain security risks and evaluates text LLM prompt-injection resilience locally—at \$0 API cost using pure Python, `huggingface_hub`, `OSV.dev`, Pydantic v2, SARIF 2.1.0, Streamlit, and Ollama.
+
+- **Documentation:** [CLI Reference](https://github.com/Chiranth-D-Nandi/LLM-red-teaming-supply-chain/blob/main/docs/cli-reference.md) · [Rule Catalog](https://github.com/Chiranth-D-Nandi/LLM-red-teaming-supply-chain/blob/main/docs/rules.md) · [Python API](https://github.com/Chiranth-D-Nandi/LLM-red-teaming-supply-chain/blob/main/docs/python-api.md) · [Changelog](https://github.com/Chiranth-D-Nandi/LLM-red-teaming-supply-chain/blob/main/CHANGELOG.md)
 
 ---
 
@@ -10,15 +17,19 @@
 
 ```bash
 # Lightweight static scanner + CLI (fast CI install, no PyTorch/Streamlit required)
-pip install .
+pip install llm-sec
 
 # Optional extras:
-pip install ".[ui]"       # Streamlit + Plotly dashboard
-pip install ".[redteam]"  # Embedding/benchmark ML extras
-pip install ".[all,dev]"  # Everything + pytest/ruff/build
+pip install "llm-sec[ui]"       # Streamlit + Plotly dashboard
+pip install "llm-sec[redteam]"  # Embedding/benchmark ML extras
+pip install "llm-sec[all]"      # Full installation
 ```
 
-*(Alternatively: `pip install -r requirements.txt`)*
+For local development from source:
+
+```bash
+pip install -e ".[all,dev]"
+```
 
 ---
 
