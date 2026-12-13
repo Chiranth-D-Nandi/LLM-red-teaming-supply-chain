@@ -5,6 +5,13 @@ All notable changes to `llm-sec` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-12-14
+
+### Fixed
+- **Serialization Severity & Score Alignment (`LLMSEC-ART-001` / `003`):** Downgraded format-only pickle/checkpoint findings to `MEDIUM` (or `LOW` when SafeTensors coexists) and enforced canonical severity-to-score bands in `risk/scorer.py` so numeric scores never contradict Severity labels.
+- **Fail-Closed Ingestion & Verdicts:** Validated `owner/repo` HuggingFace IDs, captured `401`/`403`/`404`/network errors explicitly (`ERROR`), marked empty or 100%-skipped scans as `INCOMPLETE`, exited CLI with code `2` on failed/incomplete scans, and prevented fail-open `APPROVE` verdicts.
+- **Streamlit UI (`ui/app.py`):** Bundled `ui/fixtures/sample_vulnerable_report.json` for installed PyPI wheels, added left Stage 1/2 scope panel, hid misleading `unknown` `config.json` cards when absent, labeled `Adversarial (Not Run)`, and updated PyPI/Website links.
+
 ## [0.2.0] - 2026-12-01
 
 ### Added
