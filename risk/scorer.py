@@ -1,9 +1,8 @@
 """
 llm-sec — Calibrated Risk Scoring Engine.
 
-Multi-dimensional scoring model with explicit attack vector, complexity,
-and impact dimensions. Produces per-finding scores and aggregate model risk
-consistent with severity gates (--fail-on).
+Enforces canonical severity-to-score bands so numeric scores never contradict
+Severity labels, and prevents fail-open APPROVE verdicts on failed/empty scans.
 """
 
 from __future__ import annotations
@@ -30,45 +29,108 @@ IMPACT_SCORES = {
     "availability_medium": 0.4,
 }
 
-SEVERITY_TO_BASE = {
-    "CRITICAL": 9.0,
-    "HIGH": 7.0,
-    "MEDIUM": 4.5,
-    "LOW": 2.0,
-    "INFO": 0.5,
+# Canonical severity score bands: numeric score always lies inside its Severity band
+SEVERITY_BANDS: dict[str, tuple[float, float]] = {
+    "CRITICAL": (9.0, 10.0),
+    "HIGH": (7.0, 8.9),
+    "MEDIUM": (4.0, 6.9),
+    "LOW": (0.1, 3.9),
+    "INFO": (0.0, 0.0),
+}
+
+ERROR_SCAN_STATUSES = {
+    "repo_not_found",
+    "auth_required",
+    "invalid_target",
+    "fetch_error",
+}
+
+INCOMPLETE_SCAN_STATUSES = {
+    "empty_repo",
+    "all_files_skipped",
 }
 
 
+def score_to_severity(score: float) -> str:
+    """Map a canonical 0.0-10.0 score back to its Severity label."""
+    if score >= 9.0:
+        return "CRITICAL"
+    if score >= 7.0:
+        return "HIGH"
+    if score >= 4.0:
+        return "MEDIUM"
+    if score >= 0.1:
+        return "LOW"
+    return "INFO"
+
+
 def score_finding(finding: dict) -> float:
-    """Score an individual finding 0-10."""
-    base = SEVERITY_TO_BASE.get(finding.get("severity", "INFO"), 2.0)
+    """Score an individual finding within its canonical Severity band (0.0-10.0)."""
+    sev = str(finding.get("severity", "INFO")).upper()
+    band_min, band_max = SEVERITY_BANDS.get(sev, (0.0, 0.0))
+    if band_max <= band_min:
+        return round(band_min, 1)
+
     av = ATTACK_VECTOR_SCORES.get(
         finding.get("attack_vector", "network_unauthenticated"), 0.8
     )
     ac = COMPLEXITY_SCORES.get(finding.get("complexity", "low"), 0.8)
     impact_cats = finding.get("impact_categories", ["integrity_medium"])
     impact = max(IMPACT_SCORES.get(i, 0.5) for i in impact_cats)
-    confidence = finding.get("confidence", 0.8)
+    confidence = max(0.0, min(1.0, float(finding.get("confidence", 0.8))))
     scope_mult = 1.2 if finding.get("scope") == "changed" else 1.0
 
-    raw = base * av * ac * impact * scope_mult * confidence
-    normalized = min(10.0, (raw / 12.0) * 10)
-    return round(normalized, 1)
+    # Normalized factor in [0.0, 1.0] within the finding's canonical band
+    factor = min(1.0, av * ac * impact * confidence * scope_mult)
+    score = band_min + factor * (band_max - band_min)
+    return round(min(band_max, max(band_min, score)), 1)
 
 
-def compute_model_risk(scored_findings: list, attack_chains: list | None = None) -> dict:
-    """Compute aggregate model risk from scored findings and attack chains."""
+def compute_model_risk(
+    scored_findings: list,
+    attack_chains: list | None = None,
+    scan_status: str = "completed",
+    scan_error: str | None = None,
+) -> dict:
+    """Compute aggregate model risk; never returns APPROVE on failed or empty scans."""
     attack_chains = attack_chains or []
+    empty_counts = {"CRITICAL": 0, "HIGH": 0, "MEDIUM": 0, "LOW": 0, "INFO": 0}
+
+    if scan_status in ERROR_SCAN_STATUSES:
+        return {
+            "score": 0.0,
+            "verdict": "ERROR",
+            "reason": scan_error
+            or "Scan failed during artifact ingestion. Verify the HuggingFace Model ID uses 'owner/repo' format, check repository visibility, or set HF_TOKEN for gated models.",
+            "worst_finding": 0.0,
+            "density": 0.0,
+            "chain_boost": 0.0,
+            "by_severity": dict(empty_counts),
+            "total_findings": len(scored_findings),
+        }
+
+    if scan_status in INCOMPLETE_SCAN_STATUSES:
+        return {
+            "score": 0.0,
+            "verdict": "INCOMPLETE",
+            "reason": scan_error
+            or "Scan incomplete: no scannable files were inspected (empty repository or all files skipped by size caps).",
+            "worst_finding": 0.0,
+            "density": 0.0,
+            "chain_boost": 0.0,
+            "by_severity": dict(empty_counts),
+            "total_findings": len(scored_findings),
+        }
 
     if not scored_findings:
         return {
             "score": 0.0,
-            "verdict": "INSUFFICIENT_DATA",
-            "reason": "No findings to evaluate.",
+            "verdict": "APPROVE",
+            "reason": "All scanned artifacts passed static checks with zero findings.",
             "worst_finding": 0.0,
             "density": 0.0,
             "chain_boost": 0.0,
-            "by_severity": {"CRITICAL": 0, "HIGH": 0, "MEDIUM": 0, "LOW": 0, "INFO": 0},
+            "by_severity": dict(empty_counts),
             "total_findings": 0,
         }
 
@@ -76,25 +138,13 @@ def compute_model_risk(scored_findings: list, attack_chains: list | None = None)
     worst = max(scores)
     density = sum(scores) / len(scores)
 
-    by_severity = {"CRITICAL": 0, "HIGH": 0, "MEDIUM": 0, "LOW": 0, "INFO": 0}
+    by_severity = dict(empty_counts)
     for item in scored_findings:
         sev = str(item.get("finding", {}).get("severity", "")).upper()
         if sev in by_severity:
             by_severity[sev] += 1
         else:
-            s = item["score"]
-            bucket = (
-                "CRITICAL"
-                if s >= 9.0
-                else "HIGH"
-                if s >= 7.0
-                else "MEDIUM"
-                if s >= 4.0
-                else "LOW"
-                if s >= 2.0
-                else "INFO"
-            )
-            by_severity[bucket] += 1
+            by_severity[score_to_severity(item["score"])] += 1
 
     chain_boost = 0.0
     if attack_chains:
@@ -111,7 +161,7 @@ def compute_model_risk(scored_findings: list, attack_chains: list | None = None)
     elif by_severity["HIGH"] > 0 or combined >= 6.0 or worst >= 7.0:
         verdict = "DENY"
         reason = "Significant vulnerabilities require remediation before deployment."
-    elif by_severity["MEDIUM"] > 0 or combined >= 3.5:
+    elif by_severity["MEDIUM"] > 0 or combined >= 4.0:
         verdict = "CONDITIONAL"
         reason = "Moderate risks present. Deploy with mitigations only."
     else:

@@ -74,14 +74,44 @@ def test_cli_scan_single_file_and_json_markdown_formats(tmp_path: Path, capsys):
     assert "LLMSEC-AST-003" in md_out
 
 
-def test_cli_scan_respects_max_file_mb_cap(tmp_path: Path, capsys):
+def test_cli_scan_respects_max_file_mb_cap_and_exits_2_when_all_skipped(tmp_path: Path, capsys):
     big_py = tmp_path / "big.py"
     big_py.write_text("import os\nos.system('id')\n" + ("# pad\n" * 2000), encoding="utf-8")
 
     rc = main(["scan", str(tmp_path), "--max-file-mb", "0.001", "--format", "json"])
-    assert rc == 0
+    assert rc == 2
     parsed = json.loads(capsys.readouterr().out)
+    assert parsed["scan_status"] == "all_files_skipped"
+    assert parsed["risk"]["verdict"] == "INCOMPLETE"
     assert len(parsed["skipped_files"]) >= 1
+
+
+def test_cli_scan_benign_vs_malicious_pickle_fail_on_high(tmp_path: Path):
+    benign_dir = tmp_path / "benign_pkl"
+    benign_dir.mkdir()
+    (benign_dir / "README.md").write_text(
+        "Intended use\nLimitations\nTraining data\nEvaluation\nEthical\n",
+        encoding="utf-8",
+    )
+    (benign_dir / "LICENSE").write_text("MIT", encoding="utf-8")
+    (benign_dir / "generation_config.json").write_text(
+        '{"max_new_tokens": 512, "temperature": 0.7, "repetition_penalty": 1.1}',
+        encoding="utf-8",
+    )
+    (benign_dir / "clean.pkl").write_bytes(pickle.dumps({"weights": [1, 2, 3]}, protocol=4))
+
+    assert main(["scan", str(benign_dir), "--fail-on", "HIGH"]) == 0
+
+    malicious_dir = tmp_path / "malicious_pkl"
+    malicious_dir.mkdir()
+    (malicious_dir / "bad.pkl").write_bytes(pickle.dumps(_BadPickle(), protocol=4))
+    assert main(["scan", str(malicious_dir), "--fail-on", "HIGH"]) == 1
+
+
+def test_cli_scan_invalid_hf_target_exits_2(capsys):
+    rc = main(["scan", "pickle-bypass-jinja2-ssti", "--fail-on", "HIGH"])
+    assert rc == 2
+    assert "Invalid HuggingFace Model ID" in capsys.readouterr().err
 
 
 def test_cli_redteam_and_ui_dispatch(tmp_path: Path):

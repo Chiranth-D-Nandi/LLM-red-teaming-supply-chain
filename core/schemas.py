@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 from enum import StrEnum
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -103,6 +103,16 @@ class ScanReport(BaseModel):
     phase_scores: dict[str, float] = Field(default_factory=dict)
     skipped_files: list[SkippedArtifact] = Field(default_factory=list)
     total_repo_files: int = 0
+    scan_status: Literal[
+        "completed",
+        "repo_not_found",
+        "auth_required",
+        "invalid_target",
+        "empty_repo",
+        "all_files_skipped",
+        "fetch_error",
+    ] = "completed"
+    scan_error: str | None = None
     attack_results_raw: dict[str, Any] = Field(default_factory=dict)
 
     def to_legacy_dict(self) -> dict[str, Any]:

@@ -10,6 +10,7 @@ from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
 import pytest
+from huggingface_hub.errors import GatedRepoError, RepositoryNotFoundError
 
 from core.engine import run_full_assessment
 from core.schemas import ScanReport
@@ -103,3 +104,48 @@ def test_run_scan_cli_entrypoint(tmp_path: Path, capsys):
     assert run_scan_main([str(tmp_path)]) == 0
     out = capsys.readouterr().out
     assert "Scanning" in out
+
+
+def test_fail_closed_verdicts_for_invalid_not_found_gated_empty_and_skipped():
+    # 1. Missing owner/repo format
+    rep_invalid = run_full_assessment("pickle-bypass-jinja2-ssti", run_attacks=False)
+    assert rep_invalid["scan_status"] == "invalid_target"
+    assert rep_invalid["scan_error"]
+    assert rep_invalid["risk"]["verdict"] == "ERROR"
+
+    # 2. 404 RepositoryNotFoundError
+    resp_404 = MagicMock(status_code=404)
+    mock_api_404 = MagicMock()
+    mock_api_404.list_repo_tree.side_effect = RepositoryNotFoundError("not found", response=resp_404)
+    mock_api_404.model_info.side_effect = RepositoryNotFoundError("not found", response=resp_404)
+    with patch("phase_1.ingestion.huggingface_ingestor.HfApi", return_value=mock_api_404):
+        rep_404 = run_full_assessment("org/missing-repo", run_attacks=False)
+    assert rep_404["scan_status"] == "repo_not_found"
+    assert rep_404["risk"]["verdict"] == "ERROR"
+
+    # 3. 401/403 GatedRepoError
+    resp_401 = MagicMock(status_code=401)
+    mock_api_gated = MagicMock()
+    mock_api_gated.list_repo_tree.side_effect = GatedRepoError("gated", response=resp_401)
+    mock_api_gated.model_info.side_effect = GatedRepoError("gated", response=resp_401)
+    with patch("phase_1.ingestion.huggingface_ingestor.HfApi", return_value=mock_api_gated):
+        rep_gated = run_full_assessment("org/gated-repo", run_attacks=False)
+    assert rep_gated["scan_status"] == "auth_required"
+    assert rep_gated["risk"]["verdict"] == "ERROR"
+
+    # 4. Empty repo (0 listed files)
+    mock_api_empty = MagicMock()
+    mock_api_empty.list_repo_tree.return_value = []
+    mock_api_empty.model_info.return_value = SimpleNamespace(siblings=[])
+    with patch("phase_1.ingestion.huggingface_ingestor.HfApi", return_value=mock_api_empty):
+        rep_empty = run_full_assessment("org/empty-repo", run_attacks=False)
+    assert rep_empty["scan_status"] == "empty_repo"
+    assert rep_empty["risk"]["verdict"] == "INCOMPLETE"
+
+    # 5. All files skipped due to size cap
+    mock_api_big = MagicMock()
+    mock_api_big.list_repo_tree.return_value = [SimpleNamespace(path="huge.pkl", size=50_000_000)]
+    with patch("phase_1.ingestion.huggingface_ingestor.HfApi", return_value=mock_api_big):
+        rep_big = run_full_assessment("org/huge-repo", run_attacks=False, max_pickle_bytes=1024)
+    assert rep_big["scan_status"] == "all_files_skipped"
+    assert rep_big["risk"]["verdict"] == "INCOMPLETE"

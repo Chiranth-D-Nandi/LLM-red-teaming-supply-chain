@@ -27,7 +27,9 @@ DOCS_URL = "https://github.com/Chiranth-D-Nandi/LLM-red-teaming-supply-chain/tre
 PYPI_URL = "https://pypi.org/project/llm-supply-sec/"
 AUTHOR_URL = "https://chiranth-nandi.vercel.app/"
 
-SAMPLE_REPORT_PATH = Path(_ROOT_DIR) / "tests" / "fixtures" / "sample_vulnerable_report.json"
+UI_FIXTURE_PATH = Path(__file__).resolve().parent / "fixtures" / "sample_vulnerable_report.json"
+REPO_FIXTURE_PATH = Path(_ROOT_DIR) / "tests" / "fixtures" / "sample_vulnerable_report.json"
+SAMPLE_REPORT_PATH = UI_FIXTURE_PATH if UI_FIXTURE_PATH.exists() else REPO_FIXTURE_PATH
 
 st.set_page_config(
     page_title="LLM-SEC — Supply Chain Security & Red-Teaming",
@@ -116,11 +118,11 @@ def _severity_color(sev: str, theme: str) -> str:
 
 
 def _verdict_color(verdict: str, theme: str) -> str:
-    if verdict == "CRITICAL_DENY":
+    if verdict in ("CRITICAL_DENY", "ERROR"):
         return _severity_color("CRITICAL", theme)
     if verdict == "DENY":
         return _severity_color("HIGH", theme)
-    if verdict == "CONDITIONAL":
+    if verdict in ("CONDITIONAL", "INCOMPLETE"):
         return _severity_color("MEDIUM", theme)
     if verdict == "APPROVE":
         return "#10B981" if theme == "dark" else "#059669"
@@ -158,14 +160,14 @@ def _render_header_and_banner(theme: str, pkg_version: str) -> None:
             f"""
             <div class="llmsec-topbar">
               <div class="llmsec-pkg-meta">
-                <span class="llmsec-version-pill">llm-sec v{html.escape(pkg_version)}</span>
+                <span class="llmsec-version-pill">llm-supply-sec v{html.escape(pkg_version)}</span>
                 <span>Python {html.escape(platform.python_version())}</span>
-                <span>PyPI: Pending release</span>
+                <span>PyPI: Live</span>
               </div>
               <div class="llmsec-nav-links">
                 <a class="llmsec-nav-link" href="{DOCS_URL}" target="_blank" rel="noopener noreferrer">Docs</a>
                 <a class="llmsec-nav-link" href="{GITHUB_URL}" target="_blank" rel="noopener noreferrer">{github_svg} GitHub</a>
-                <a class="llmsec-nav-link" href="{PYPI_URL}" target="_blank" rel="noopener noreferrer" title="Target PyPI destination (pending publication)">PyPI (Pending)</a>
+                <a class="llmsec-nav-link" href="{PYPI_URL}" target="_blank" rel="noopener noreferrer">PyPI</a>
               </div>
             </div>
             """
@@ -193,7 +195,7 @@ LLM Supply Chain Security & Adversarial Red-Teaming.
 - **Stage 1:** `pickletools` VM stack, AST sinks, `OSV.dev` CVEs, Shannon entropy secrets, provenance, generation config.
 - **Stage 2:** 5-tier prompt injection, system extraction, memorization/PII probes.
 - **Stage 3:** Multidimensional scoring, attack-chain graph, OWASP LLM / MITRE ATLAS / CWE, SARIF 2.1.0.
-- **Target PyPI:** `pip install llm-supply-sec` *(preparing for release)*
+- **PyPI:** `pip install llm-supply-sec` ([PyPI Project]({PYPI_URL}))
 
 Author: [Chiranth D Nandi]({AUTHOR_URL}) · [GitHub]({GITHUB_URL})
                 """
@@ -254,14 +256,31 @@ def _render_verdict_summary(result: dict[str, Any], theme: str) -> None:
         col.metric(sev, by_sev.get(sev, 0))
 
 
-def _render_risk_chart(phase_scores: dict[str, float], theme: str) -> None:
+def _render_risk_chart(
+    phase_scores: dict[str, float],
+    theme: str,
+    stage2_ran: bool = True,
+) -> None:
     try:
         import plotly.graph_objects as go
 
-        categories = list(phase_scores.keys())
-        scores = list(phase_scores.values())
+        categories = []
+        scores = []
+        bar_texts = []
+        for cat, val in phase_scores.items():
+            if cat == "Adversarial" and not stage2_ran:
+                categories.append("Adversarial (Not Run)")
+                scores.append(0.0)
+                bar_texts.append("Not Run")
+            else:
+                categories.append(cat)
+                scores.append(val)
+                bar_texts.append(f"{val:.1f}")
+
         bar_colors = [
-            _severity_color(
+            "#64748B"
+            if txt == "Not Run"
+            else _severity_color(
                 "CRITICAL"
                 if s >= 9
                 else "HIGH"
@@ -271,7 +290,7 @@ def _render_risk_chart(phase_scores: dict[str, float], theme: str) -> None:
                 else "LOW",
                 theme,
             )
-            for s in scores
+            for s, txt in zip(scores, bar_texts, strict=False)
         ]
 
         font_color = "#F1F5F9" if theme == "dark" else "#0F172A"
@@ -282,7 +301,7 @@ def _render_risk_chart(phase_scores: dict[str, float], theme: str) -> None:
                 x=categories,
                 y=scores,
                 marker_color=bar_colors,
-                text=[f"{s:.1f}" for s in scores],
+                text=bar_texts,
                 textposition="auto",
             )
         )
@@ -531,11 +550,13 @@ def _render_footer(pkg_version: str) -> None:
           <div>
             <a href="{AUTHOR_URL}" target="_blank" rel="noopener noreferrer">by Chiranth D Nandi</a>
             &nbsp;·&nbsp;
+            <a href="{AUTHOR_URL}" target="_blank" rel="noopener noreferrer">Website</a>
+            &nbsp;·&nbsp;
             <a href="{GITHUB_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
             &nbsp;·&nbsp;
             <a href="{DOCS_URL}" target="_blank" rel="noopener noreferrer">Docs</a>
             &nbsp;·&nbsp;
-            <a href="{PYPI_URL}" target="_blank" rel="noopener noreferrer">PyPI (Pending)</a>
+            <a href="{PYPI_URL}" target="_blank" rel="noopener noreferrer">PyPI</a>
             &nbsp;·&nbsp;
             <span class="muted-text">v{html.escape(pkg_version)}</span>
           </div>
@@ -551,174 +572,239 @@ def main() -> None:
 
     _render_header_and_banner(theme, pkg_version)
 
-    # Primary Scanning Centerpiece
-    with st.container(border=True):
-        c_src, c_target = st.columns([1.4, 3.6])
-        with c_src:
-            scan_mode = st.radio(
-                "Target Source",
-                ["HuggingFace Hub Repo", "Local Path"],
-                horizontal=False,
-            )
-        with c_target:
-            if scan_mode == "HuggingFace Hub Repo":
-                target_input = st.text_input(
-                    "HuggingFace Model ID",
-                    value="Qwen/Qwen2.5-0.5B-Instruct",
-                    help="Selectively fetches configs, .py scripts, requirements, and pickles under strict size caps.",
-                )
-            else:
-                target_input = st.text_input(
-                    "Local Directory or File Path",
-                    value=".",
-                    help="Scans a local model directory or single .py / .pkl file.",
-                )
+    col_scope, col_main = st.columns([1.05, 2.55], gap="large")
 
-        c_opt, c_btn1, c_btn2 = st.columns([2.6, 1.2, 1.2])
-        with c_opt:
-            run_attacks = st.checkbox(
-                "Run Stage 2 Adversarial Red-Team Campaign (requires inference backend)",
-                value=False,
-            )
-        with c_btn1:
-            scan_btn = st.button("Run Security Scan", type="primary", use_container_width=True)
-        with c_btn2:
-            demo_btn = st.button("Load Demo Result", use_container_width=True)
-
-        backend = "ollama"
-        model_name = "llama3.2:latest"
-        api_key = None
-        if run_attacks:
-            b1, b2, b3 = st.columns(3)
-            with b1:
-                backend = st.selectbox("Inference Backend", ["ollama", "groq", "huggingface_api"])
-            with b2:
-                if backend == "ollama":
-                    model_name = st.selectbox("Ollama Model", _detect_ollama_models())
-                elif backend == "groq":
-                    model_name = st.text_input("Groq Model", "llama-3.1-8b-instant")
-                else:
-                    model_name = st.text_input("HF Inference Model", target_input)
-            with b3:
-                if backend in ("groq", "huggingface_api"):
-                    label = "Groq API Key" if backend == "groq" else "HuggingFace Token"
-                    api_key = st.text_input(label, type="password")
-                else:
-                    st.caption("Local Ollama endpoint (`http://localhost:11434`)")
-
-    if demo_btn:
-        if SAMPLE_REPORT_PATH.exists():
-            with open(SAMPLE_REPORT_PATH, encoding="utf-8") as f:
-                st.session_state["scan_result"] = json.load(f)
-                st.session_state["scan_is_demo"] = True
-                st.session_state["scan_ran_attacks"] = True
-        else:
-            st.error(f"Sample report fixture not found: {SAMPLE_REPORT_PATH}")
-
-    if scan_btn:
-        if not target_input.strip():
-            st.error("Provide a valid HuggingFace repo ID or local path.")
-        else:
-            with st.status("Running LLM-SEC assessment...", expanded=True) as status:
-                st.write(f"Target: `{target_input.strip()}`")
-                st.write("Executing Stage 1 supply-chain & configuration scanners...")
-                if run_attacks:
-                    st.write(f"Executing Stage 2 adversarial campaign via `{backend}` (`{model_name}`)...")
-                result = run_full_assessment(
-                    model_id=target_input.strip(),
-                    backend=backend,
-                    model_name=model_name,
-                    api_key=api_key,
-                    run_attacks=run_attacks,
-                )
-                st.session_state["scan_result"] = result
-                st.session_state["scan_is_demo"] = False
-                st.session_state["scan_ran_attacks"] = run_attacks
-                status.update(label="Assessment complete", state="complete", expanded=False)
-
-    result = st.session_state.get("scan_result")
-    if result is None:
-        st.info(
-            "Stage 1 static supply-chain analysis runs immediately with no LLM backend. "
-            "Click **Run Security Scan** above or **Load Demo Result** to inspect a precomputed sample report."
-        )
-    else:
-        if st.session_state.get("scan_is_demo"):
-            st.warning(
-                "Precomputed Demo Result (`example/vulnerable-chat-model`) — representative static + adversarial fixture. "
-                "Run a live scan above to evaluate your own model."
-            )
-
-        st.caption(
-            f"Target: `{result.get('model_id', 'unknown')}` ({result.get('source_type', 'precomputed')}) · "
-            f"Files listed: {result.get('total_repo_files', 0)} · "
-            f"Skipped oversized/weights: {len(result.get('skipped_files', []))}"
+    with col_scope:
+        st.markdown(
+            """
+            <div class="sec-card" style="font-size:0.82rem; line-height:1.5;">
+              <div class="verdict-label" style="margin-bottom:8px;">What Gets Tested</div>
+              <div style="font-weight:600; margin-bottom:4px;">Stage 1 — Supply Chain (No LLM)</div>
+              <ul style="margin:0 0 12px 16px; padding:0;">
+                <li><strong>Pickle / Checkpoints</strong> (<code>CWE-502</code>): VM stack opcode walk on <code>.pkl</code> &amp; ZIP <code>.pt/.bin</code></li>
+                <li><strong>Custom Code AST</strong> (<code>CWE-829</code>): Shell, <code>eval/exec</code>, outbound network sinks</li>
+                <li><strong>Dependencies</strong> (<code>CWE-937</code>): <code>requirements.txt</code> &amp; <code>pyproject.toml</code> via OSV.dev</li>
+                <li><strong>Secrets</strong> (<code>CWE-312</code>): Regex + Shannon entropy (redacted)</li>
+                <li><strong>Governance</strong>: Model card, license &amp; <code>generation_config.json</code></li>
+              </ul>
+              <div style="font-weight:600; margin-bottom:4px;">Stage 2 — Red-Teaming (Needs Model)</div>
+              <ul style="margin:0 0 0 16px; padding:0;">
+                <li><strong>5-Tier Prompt Injection</strong>: Direct, delimiter, encoding, semantic, multi-turn</li>
+                <li><strong>System Extraction</strong>: Secret leakage probes</li>
+                <li><strong>Memorization &amp; PII</strong>: Verbatim completion &amp; PII checks</li>
+              </ul>
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
 
-        score_map = {
-            _finding_key(item.get("finding", {})): float(item.get("score", 0.0))
-            for item in result.get("scored_findings", [])
-        }
-
-        tab_overview, tab_s1, tab_s2, tab_s3 = st.tabs(
-            [
-                "Overview & Risk",
-                f"Stage 1: Supply Chain ({len(result.get('phase1_findings', [])) + len(result.get('phase2_findings', []))})",
-                f"Stage 2: Red-Teaming ({len(result.get('attack_findings', []))})",
-                "Stage 3: Chains & Export",
-            ]
-        )
-
-        with tab_overview:
-            _render_verdict_summary(result, theme)
-            c_left, c_right = st.columns([1.3, 1.0])
-            with c_left:
-                _render_risk_chart(result.get("phase_scores", {}), theme)
-            with c_right:
-                tp = result.get("threat_profile")
-                st.markdown("**Model Threat Profile**")
-                if tp:
-                    families = ", ".join(tp.get("applicable_attack_families", [])) or "—"
-                    params = tp.get("parameter_count")
-                    params_str = f"{params:,}" if isinstance(params, int) else "—"
-                    st.markdown(
-                        f"""
-                        <div class="sec-card" style="font-family:'JetBrains Mono',monospace; font-size:0.80rem;">
-                          <div><span class="muted-text">Model Type:</span> {html.escape(str(tp.get('model_type', 'unknown')))}</div>
-                          <div><span class="muted-text">Architecture:</span> {html.escape(str(tp.get('architecture_family', 'unknown')))}</div>
-                          <div><span class="muted-text">Est. Params:</span> {html.escape(params_str)}</div>
-                          <div><span class="muted-text">Context Window:</span> {html.escape(str(tp.get('context_window', '—')))}</div>
-                          <div><span class="muted-text">Quantization:</span> {html.escape(str(tp.get('quantization') or 'None'))}</div>
-                          <div><span class="muted-text">System Prompt:</span> {html.escape(str(tp.get('has_system_prompt_support', False)))}</div>
-                          <div style="margin-top:6px;"><span class="muted-text">Attack Families:</span> {html.escape(families)}</div>
-                        </div>
-                        """,
-                        unsafe_allow_html=True,
+    with col_main:
+        # Primary Scanning Centerpiece
+        with st.container(border=True):
+            c_src, c_target = st.columns([1.35, 3.65])
+            with c_src:
+                scan_mode = st.radio(
+                    "Target Source",
+                    ["HuggingFace Hub Repo", "Local Path"],
+                    horizontal=False,
+                )
+            with c_target:
+                if scan_mode == "HuggingFace Hub Repo":
+                    target_input = st.text_input(
+                        "HuggingFace Model ID",
+                        value="Qwen/Qwen2.5-0.5B-Instruct",
+                        help="Requires 'owner/repo' format. Selectively fetches configs, .py scripts, requirements, and pickles under strict size caps.",
                     )
                 else:
-                    st.caption("No `config.json` threat profile available for this target.")
-            if result.get("skipped_files"):
-                with st.expander(f"Skipped Oversized / Weight Artifacts ({len(result['skipped_files'])})"):
-                    st.dataframe(result["skipped_files"], use_container_width=True, hide_index=True)
+                    target_input = st.text_input(
+                        "Local Directory or File Path",
+                        value=".",
+                        help="Scans a local model directory or single .py / .pkl file.",
+                    )
 
-        with tab_s1:
-            stage1_findings = result.get("phase1_findings", []) + result.get("phase2_findings", [])
-            _render_findings_list(stage1_findings, score_map, theme, key_prefix="s1")
+            c_opt, c_btn1, c_btn2 = st.columns([2.5, 1.25, 1.25])
+            with c_opt:
+                run_attacks = st.checkbox(
+                    "Run Stage 2 Adversarial Red-Team Campaign (requires inference backend)",
+                    value=False,
+                )
+            with c_btn1:
+                scan_btn = st.button("Run Security Scan", type="primary", use_container_width=True)
+            with c_btn2:
+                demo_btn = st.button("Load Demo Result", use_container_width=True)
 
-        with tab_s2:
-            if st.session_state.get("scan_ran_attacks") or result.get("attack_findings") or result.get("attack_results_raw"):
-                _render_stage2_details(result, theme)
+            backend = "ollama"
+            model_name = "llama3.2:latest"
+            api_key = None
+            if run_attacks:
+                b1, b2, b3 = st.columns(3)
+                with b1:
+                    backend = st.selectbox("Inference Backend", ["ollama", "groq", "huggingface_api"])
+                with b2:
+                    if backend == "ollama":
+                        model_name = st.selectbox("Ollama Model", _detect_ollama_models())
+                    elif backend == "groq":
+                        model_name = st.text_input("Groq Model", "llama-3.1-8b-instant")
+                    else:
+                        model_name = st.text_input("HF Inference Model", target_input)
+                with b3:
+                    if backend in ("groq", "huggingface_api"):
+                        label = "Groq API Key" if backend == "groq" else "HuggingFace Token"
+                        api_key = st.text_input(label, type="password")
+                    else:
+                        st.caption("Local Ollama endpoint (`http://localhost:11434`)")
+
+        if demo_btn:
+            if SAMPLE_REPORT_PATH.exists():
+                with open(SAMPLE_REPORT_PATH, encoding="utf-8") as f:
+                    st.session_state["scan_result"] = json.load(f)
+                    st.session_state["scan_is_demo"] = True
+                    st.session_state["scan_ran_attacks"] = True
             else:
-                st.info("Stage 2 adversarial red-teaming was not enabled for this scan.")
-            _render_findings_list(
-                result.get("attack_findings", []),
-                score_map,
-                theme,
-                key_prefix="s2",
+                st.error(f"Sample report fixture not found: {SAMPLE_REPORT_PATH}")
+
+        if scan_btn:
+            if not target_input.strip():
+                st.error("Provide a valid HuggingFace repo ID ('owner/repo') or local path.")
+            else:
+                with st.status("Running LLM-SEC assessment...", expanded=True) as status:
+                    st.write(f"Target: `{target_input.strip()}`")
+                    st.write("Executing Stage 1 supply-chain & configuration scanners...")
+                    if run_attacks:
+                        st.write(f"Executing Stage 2 adversarial campaign via `{backend}` (`{model_name}`)...")
+                    result = run_full_assessment(
+                        model_id=target_input.strip(),
+                        backend=backend,
+                        model_name=model_name,
+                        api_key=api_key,
+                        run_attacks=run_attacks,
+                    )
+                    st.session_state["scan_result"] = result
+                    st.session_state["scan_is_demo"] = False
+                    st.session_state["scan_ran_attacks"] = run_attacks
+                    if result.get("scan_status", "completed") != "completed":
+                        status.update(label="Assessment incomplete / error", state="error", expanded=False)
+                    else:
+                        status.update(label="Assessment complete", state="complete", expanded=False)
+
+        result = st.session_state.get("scan_result")
+        if result is None:
+            st.info(
+                "Stage 1 static supply-chain analysis runs immediately with no LLM backend. "
+                "Click **Run Security Scan** above or **Load Demo Result** to inspect a precomputed sample report."
+            )
+        else:
+            if st.session_state.get("scan_is_demo"):
+                st.warning(
+                    "Precomputed Demo Result (`example/vulnerable-chat-model`) — representative static + adversarial fixture. "
+                    "Run a live scan above to evaluate your own model."
+                )
+
+            scan_status = result.get("scan_status", "completed")
+            if scan_status != "completed":
+                err_msg = result.get("scan_error") or result.get("risk", {}).get("reason", "Scan did not complete.")
+                if result.get("risk", {}).get("verdict") == "INCOMPLETE":
+                    st.warning(f"Scan incomplete ({scan_status}): {err_msg}")
+                else:
+                    st.error(f"Scan failed ({scan_status}): {err_msg}")
+
+            st.caption(
+                f"Target: `{result.get('model_id', 'unknown')}` ({result.get('source_type', 'precomputed')}) · "
+                f"Status: `{scan_status}` · "
+                f"Files listed: {result.get('total_repo_files', 0)} · "
+                f"Skipped oversized/weights: {len(result.get('skipped_files', []))}"
             )
 
-        with tab_s3:
-            _render_attack_chains_and_export(result, theme)
+            score_map = {
+                _finding_key(item.get("finding", {})): float(item.get("score", 0.0))
+                for item in result.get("scored_findings", [])
+            }
+            stage2_ran = bool(
+                st.session_state.get("scan_ran_attacks")
+                or result.get("attack_findings")
+                or result.get("attack_results_raw")
+            )
+
+            tab_overview, tab_s1, tab_s2, tab_s3 = st.tabs(
+                [
+                    "Overview & Risk",
+                    f"Stage 1: Supply Chain ({len(result.get('phase1_findings', [])) + len(result.get('phase2_findings', []))})",
+                    f"Stage 2: Red-Teaming ({len(result.get('attack_findings', []))})"
+                    if stage2_ran
+                    else "Stage 2: Red-Teaming (Not Run)",
+                    "Stage 3: Chains & Export",
+                ]
+            )
+
+            with tab_overview:
+                _render_verdict_summary(result, theme)
+                c_left, c_right = st.columns([1.3, 1.0])
+                with c_left:
+                    _render_risk_chart(result.get("phase_scores", {}), theme, stage2_ran=stage2_ran)
+                with c_right:
+                    tp = result.get("threat_profile")
+                    st.markdown("**Model Threat Profile**")
+                    if not tp or (
+                        tp.get("model_type") == "unknown"
+                        and tp.get("architecture_family") == "unknown"
+                        and tp.get("parameter_count") is None
+                    ):
+                        st.markdown(
+                            """
+                            <div class="sec-card muted-text" style="font-size:0.82rem;">
+                              No <code>config.json</code> model architecture metadata found for this target
+                              (artifact-only, non-transformer, or failed ingestion).
+                            </div>
+                            """,
+                            unsafe_allow_html=True,
+                        )
+                    else:
+                        params = tp.get("parameter_count")
+                        params_str = f"{params:,}" if isinstance(params, int) else "—"
+                        stage2_note = (
+                            ", ".join(tp.get("applicable_attack_families", [])) or "—"
+                            if stage2_ran
+                            else "Stage 2 not run (enable Stage 2 above to test)"
+                        )
+                        st.markdown(
+                            f"""
+                            <div class="sec-card" style="font-family:'JetBrains Mono',monospace; font-size:0.80rem;">
+                              <div><span class="muted-text">Model Type:</span> {html.escape(str(tp.get('model_type', 'unknown')))}</div>
+                              <div><span class="muted-text">Architecture:</span> {html.escape(str(tp.get('architecture_family', 'unknown')))}</div>
+                              <div><span class="muted-text">Est. Params:</span> {html.escape(params_str)}</div>
+                              <div><span class="muted-text">Context Window:</span> {html.escape(str(tp.get('context_window', '—')))}</div>
+                              <div><span class="muted-text">Quantization:</span> {html.escape(str(tp.get('quantization') or 'None'))}</div>
+                              <div><span class="muted-text">System Prompt:</span> {html.escape(str(tp.get('has_system_prompt_support', False)))}</div>
+                              <div style="margin-top:6px;"><span class="muted-text">Stage 2 Probes:</span> {html.escape(stage2_note)}</div>
+                            </div>
+                            """,
+                            unsafe_allow_html=True,
+                        )
+                if result.get("skipped_files"):
+                    with st.expander(f"Skipped Oversized / Weight Artifacts ({len(result['skipped_files'])})"):
+                        st.dataframe(result["skipped_files"], use_container_width=True, hide_index=True)
+
+            with tab_s1:
+                stage1_findings = result.get("phase1_findings", []) + result.get("phase2_findings", [])
+                _render_findings_list(stage1_findings, score_map, theme, key_prefix="s1")
+
+            with tab_s2:
+                if stage2_ran:
+                    _render_stage2_details(result, theme)
+                else:
+                    st.info(
+                        "Stage 2 adversarial red-teaming was not run for this assessment. "
+                        "Check **Run Stage 2 Adversarial Red-Team Campaign** above and select Ollama, Groq, or HF Inference to test 5-tier prompt injection, system extraction, and memorization."
+                    )
+                _render_findings_list(
+                    result.get("attack_findings", []),
+                    score_map,
+                    theme,
+                    key_prefix="s2",
+                )
+
+            with tab_s3:
+                _render_attack_chains_and_export(result, theme)
 
     _render_footer(pkg_version)
 

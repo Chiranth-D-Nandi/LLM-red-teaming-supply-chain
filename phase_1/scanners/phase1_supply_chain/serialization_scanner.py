@@ -77,6 +77,11 @@ class SerializationScanner(BaseScanner):
 
     def scan(self, manifest) -> list[dict]:
         findings: list[dict] = []
+        has_safetensors = any(
+            (file.name or "").lower().endswith(".safetensors")
+            for file in getattr(manifest, "files", []) or []
+        )
+        format_severity = "LOW" if has_safetensors else "MEDIUM"
 
         for file in manifest.files:
             ext = (file.file_type or "").lower()
@@ -84,12 +89,13 @@ class SerializationScanner(BaseScanner):
             if ext in ("pkl", "pickle"):
                 findings.append(
                     self._make_finding(
-                        "CRITICAL",
+                        format_severity,
                         "LLMSEC-ART-001",
                         "Unsafe pickle serialization format",
                         file.name,
                         owasp="LLM05",
                         cwe="CWE-502",
+                        confidence=0.80,
                     )
                 )
                 if file.content_bytes:
@@ -111,12 +117,13 @@ class SerializationScanner(BaseScanner):
             elif ext in ("pt", "pth", "bin", "ckpt"):
                 findings.append(
                     self._make_finding(
-                        "HIGH",
+                        format_severity,
                         "LLMSEC-ART-003",
                         "PyTorch/binary checkpoint may use pickle serialization internally",
                         file.name,
                         owasp="LLM05",
                         cwe="CWE-502",
+                        confidence=0.75,
                     )
                 )
                 if file.content_bytes:

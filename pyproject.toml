@@ -97,4 +97,4 @@ include = [
 ]
 
 [tool.setuptools.package-data]
-ui = ["themes/*.css"]
+ui = ["themes/*.css", "fixtures/*.json"]

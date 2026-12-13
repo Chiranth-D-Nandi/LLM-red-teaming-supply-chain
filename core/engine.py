@@ -134,6 +134,8 @@ def run_full_assessment(
     attack_results_raw: dict[str, Any] = {}
     skipped_files: list[SkippedArtifact] = []
     total_repo_files = 0
+    scan_status = "completed"
+    scan_error: str | None = None
     source_type = "local" if os.path.exists(model_id) else "huggingface"
 
     try:
@@ -147,33 +149,30 @@ def run_full_assessment(
         source_type = manifest.source_type
         total_repo_files = len(manifest.files)
         skipped_files = [SkippedArtifact(**item) for item in manifest.skipped_files]
+        scan_status = getattr(manifest, "scan_status", "completed")
+        scan_error = getattr(manifest, "scan_error", None)
 
         orchestrator = ScanOrchestrator()
         static_findings, _old_profile = orchestrator.run_scan(manifest)
 
-        fingerprinter = ModelFingerprinter()
-        threat_profile = fingerprinter.build_profile(manifest)
-        threat_profile_dict = threat_profile.to_dict()
+        if scan_status == "completed" and total_repo_files > 0:
+            fingerprinter = ModelFingerprinter()
+            threat_profile = fingerprinter.build_profile(manifest)
+            threat_profile_dict = threat_profile.to_dict()
 
-        phase2_rules = {"GEN-000", "GEN-001", "GEN-002", "GEN-003"}
-        for f in static_findings:
-            if f.get("rule_id", "") in phase2_rules:
-                phase2_raw.append(f)
-            else:
-                phase1_raw.append(f)
+            phase2_rules = {"GEN-000", "GEN-001", "GEN-002", "GEN-003"}
+            for f in static_findings:
+                if f.get("rule_id", "") in phase2_rules:
+                    phase2_raw.append(f)
+                else:
+                    phase1_raw.append(f)
 
     except Exception as exc:
         logger.exception("Static analysis failed for %s", model_id)
-        phase1_raw.append(
-            {
-                "severity": "INFO",
-                "rule_id": "SCAN-ERR",
-                "issue": f"Static analysis error: {exc}",
-                "file": "orchestrator",
-            }
-        )
+        scan_status = "fetch_error"
+        scan_error = f"Static analysis error: {exc}"
 
-    if run_attacks:
+    if run_attacks and scan_status == "completed":
         try:
             from phase_2.engine import AttackEngine
             from shared.model_harness import ModelHarness
@@ -227,7 +226,12 @@ def run_full_assessment(
         f_dict = f.model_dump(mode="json")
         scored.append({"finding": f_dict, "score": score_finding(f_dict)})
 
-    risk_dict = compute_model_risk(scored, attack_chains)
+    risk_dict = compute_model_risk(
+        scored,
+        attack_chains,
+        scan_status=scan_status,
+        scan_error=scan_error,
+    )
     risk_summary = RiskSummary(**risk_dict)
 
     phase_scores: dict[str, float] = {}
@@ -257,6 +261,8 @@ def run_full_assessment(
         phase_scores=phase_scores,
         skipped_files=skipped_files,
         total_repo_files=total_repo_files,
+        scan_status=scan_status,
+        scan_error=scan_error,
         attack_results_raw=attack_results_raw,
     )
     return report.to_legacy_dict()

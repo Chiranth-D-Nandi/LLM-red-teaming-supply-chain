@@ -129,6 +129,14 @@ def _cmd_scan(args: argparse.Namespace) -> int:
     else:
         print(rendered)
 
+    if report.get("scan_status", "completed") != "completed" or report.get("risk", {}).get("verdict") in (
+        "ERROR",
+        "INCOMPLETE",
+    ):
+        err_msg = report.get("scan_error") or report.get("risk", {}).get("reason") or "Scan failed or incomplete."
+        print(f"llm-sec error: {err_msg}", file=sys.stderr)
+        return 2
+
     if _exceeds_fail_threshold(report.get("all_findings", []), args.fail_on):
         return 1
     return 0

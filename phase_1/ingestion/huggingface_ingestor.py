@@ -8,6 +8,11 @@ import os
 from pathlib import Path
 
 from huggingface_hub import HfApi, hf_hub_download
+from huggingface_hub.errors import (
+    GatedRepoError,
+    HfHubHTTPError,
+    RepositoryNotFoundError,
+)
 
 from phase_1.ingestion.artifact_manifest import ArtifactFile, ArtifactManifest
 
@@ -81,11 +86,95 @@ class HuggingFaceIngestor:
         if os.path.isfile(model_id):
             return self.build_manifest_from_file(model_id)
 
+        cleaned_id = model_id.strip()
+        parts = [p for p in cleaned_id.split("/") if p]
+        if "/" not in cleaned_id or len(parts) != 2:
+            return ArtifactManifest(
+                model_id=model_id,
+                files=[],
+                source_type="huggingface",
+                scan_status="invalid_target",
+                scan_error=(
+                    f"Invalid HuggingFace Model ID '{model_id}'. "
+                    "Verify the ID uses 'owner/repo' format (e.g. 'Qwen/Qwen2.5-0.5B-Instruct')."
+                ),
+            )
+
         api = HfApi(token=self.token)
-        entries = sorted(
-            self._list_repo_entries(api, model_id, revision=revision),
-            key=self._entry_priority,
-        )
+        try:
+            raw_entries = self._list_repo_entries(api, cleaned_id, revision=revision)
+        except GatedRepoError as exc:
+            return ArtifactManifest(
+                model_id=cleaned_id,
+                files=[],
+                source_type="huggingface",
+                scan_status="auth_required",
+                scan_error=(
+                    f"Repository '{cleaned_id}' is gated or requires authentication ({exc}). "
+                    "Set HF_TOKEN with approved access to scan this model."
+                ),
+            )
+        except RepositoryNotFoundError:
+            return ArtifactManifest(
+                model_id=cleaned_id,
+                files=[],
+                source_type="huggingface",
+                scan_status="repo_not_found",
+                scan_error=(
+                    f"HuggingFace repository '{cleaned_id}' was not found (404). "
+                    "Verify the 'owner/repo' spelling, repository visibility, or set HF_TOKEN for private models."
+                ),
+            )
+        except HfHubHTTPError as exc:
+            status_code = getattr(getattr(exc, "response", None), "status_code", None)
+            if status_code in (401, 403):
+                return ArtifactManifest(
+                    model_id=cleaned_id,
+                    files=[],
+                    source_type="huggingface",
+                    scan_status="auth_required",
+                    scan_error=(
+                        f"Authentication required or access denied for '{cleaned_id}' (HTTP {status_code}). "
+                        "Set HF_TOKEN or verify repository permissions."
+                    ),
+                )
+            if status_code == 404:
+                return ArtifactManifest(
+                    model_id=cleaned_id,
+                    files=[],
+                    source_type="huggingface",
+                    scan_status="repo_not_found",
+                    scan_error=(
+                        f"HuggingFace repository '{cleaned_id}' was not found (HTTP 404). "
+                        "Verify the 'owner/repo' spelling and visibility."
+                    ),
+                )
+            return ArtifactManifest(
+                model_id=cleaned_id,
+                files=[],
+                source_type="huggingface",
+                scan_status="fetch_error",
+                scan_error=f"HuggingFace Hub HTTP error for '{cleaned_id}': {exc}",
+            )
+        except Exception as exc:
+            return ArtifactManifest(
+                model_id=cleaned_id,
+                files=[],
+                source_type="huggingface",
+                scan_status="fetch_error",
+                scan_error=f"Failed to query HuggingFace Hub for '{cleaned_id}': {type(exc).__name__}: {exc}",
+            )
+
+        if not raw_entries:
+            return ArtifactManifest(
+                model_id=cleaned_id,
+                files=[],
+                source_type="huggingface",
+                scan_status="empty_repo",
+                scan_error=f"Repository '{cleaned_id}' listed 0 files.",
+            )
+
+        entries = sorted(raw_entries, key=self._entry_priority)
 
         artifact_files: list[ArtifactFile] = []
         skipped_files: list[dict] = []
@@ -306,11 +395,30 @@ class HuggingFaceIngestor:
         skipped_files: list[dict],
         source_type: str,
     ) -> ArtifactManifest:
+        scan_status = "completed"
+        scan_error: str | None = None
+
+        if not artifact_files:
+            scan_status = "empty_repo"
+            scan_error = f"Target '{model_id}' contains 0 files."
+        else:
+            any_fetched = any(
+                f.content is not None or f.content_bytes is not None for f in artifact_files
+            )
+            if not any_fetched and any(f.skipped_oversized for f in artifact_files):
+                scan_status = "all_files_skipped"
+                scan_error = (
+                    f"All {len(artifact_files)} file(s) in '{model_id}' exceeded size/fetch caps "
+                    "and were skipped; no artifact content could be inspected."
+                )
+
         manifest = ArtifactManifest(
             model_id=model_id,
             files=artifact_files,
             source_type=source_type,
             skipped_files=skipped_files,
+            scan_status=scan_status,
+            scan_error=scan_error,
         )
         manifest.config_json = self._parse_json(manifest, "config.json")
         manifest.generation_config = self._parse_json(manifest, "generation_config.json")

@@ -94,6 +94,22 @@ def test_no_opcode_false_positive_on_clean_dict_pickle():
     )
     findings = scanner.scan(_manifest_for("clean.pkl", "pkl", clean_data))
     assert [f["rule_id"] for f in findings] == ["LLMSEC-ART-001"]
+    assert findings[0]["severity"] == "MEDIUM"
+
+
+def test_format_only_pickle_downgrades_to_low_when_safetensors_exists():
+    scanner = SerializationScanner()
+    clean_data = pickle.dumps({"w": [1.0, 2.0]}, protocol=4)
+    m = ArtifactManifest(
+        model_id="test/mixed",
+        files=[
+            ArtifactFile(name="clean.pkl", size=len(clean_data), file_type="pkl", content_bytes=clean_data),
+            ArtifactFile(name="model.safetensors", size=1024, file_type="safetensors"),
+        ],
+    )
+    findings = scanner.scan(m)
+    assert [f["rule_id"] for f in findings] == ["LLMSEC-ART-001"]
+    assert findings[0]["severity"] == "LOW"
 
 
 def test_no_opcode_false_positive_on_clean_pytorch_like_zip():

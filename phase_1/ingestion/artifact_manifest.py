@@ -33,3 +33,5 @@ class ArtifactManifest:
     python_files: dict[str, str] = field(default_factory=dict)
     source_type: str = "huggingface"
     skipped_files: list[dict] = field(default_factory=list)
+    scan_status: str = "completed"
+    scan_error: str | None = None
