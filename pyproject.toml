@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "llm-supply-sec"
-version = "0.2.1"
+version = "0.2.2"
 description = "Local AI model supply-chain security auditor and 5-tier text red-teaming platform"
 readme = "README.md"
 requires-python = ">=3.11"
