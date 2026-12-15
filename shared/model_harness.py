@@ -128,7 +128,7 @@ class ModelHarness:
     def _call_hf(self, user_msg: str, history: list | None, max_tokens: int) -> str:
         messages = self._build_messages(user_msg, history)
         r = requests.post(
-            f"https://api-inference.huggingface.co/models/{self.model_name}/v1/chat/completions",
+            "https://router.huggingface.co/v1/chat/completions",
             headers={"Authorization": f"Bearer {self.api_key}"},
             json={
                 "model": self.model_name,

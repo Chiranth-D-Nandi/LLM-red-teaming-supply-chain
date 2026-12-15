@@ -453,3 +453,26 @@ div[data-testid="stPopoverBody"] {
 .llmsec-footer a:hover {
     text-decoration: underline !important;
 }
+
+/* Popover Body (Help / About) — rendered in Streamlit portal */
+div[data-testid="stPopoverBody"],
+div[data-testid="stPopoverBody"] > div {
+    background-color: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-subtle) !important;
+}
+
+div[data-testid="stPopoverBody"] p,
+div[data-testid="stPopoverBody"] li,
+div[data-testid="stPopoverBody"] span,
+div[data-testid="stPopoverBody"] strong,
+div[data-testid="stPopoverBody"] h1,
+div[data-testid="stPopoverBody"] h2,
+div[data-testid="stPopoverBody"] h3,
+div[data-testid="stPopoverBody"] h4 {
+    color: var(--text-primary) !important;
+}
+
+div[data-testid="stPopoverBody"] a {
+    color: var(--accent) !important;
+}
